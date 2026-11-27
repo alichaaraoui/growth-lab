@@ -213,3 +213,29 @@ canvas.spec{position:absolute;inset:0;width:100%;height:100%;transition:transfor
 .libthumbs.all{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:4px}
 .libthumbs.all{max-width:298px}
 .libthumbs.all .libthumb{flex:0 0 70px;scroll-snap-align:start}
+
+/* ---------- glass specimen boxes: the patterns sit behind lab glass ---------- */
+.tile,.cell.i,.cell.g,.libthumb,.tile.mini{
+  background:
+    radial-gradient(120% 90% at 18% 8%, rgba(255,255,255,.85), rgba(255,255,255,0) 55%),
+    linear-gradient(160deg, #f6f6f6 0%, #ebebeb 55%, #e4e4e4 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.95),          /* top rim catching the light */
+    inset 0 0 0 1px rgba(255,255,255,.55),        /* glass edge */
+    inset 0 -14px 28px -18px rgba(0,0,0,.10),     /* thickness at the bottom */
+    0 1px 2px rgba(0,0,0,.05),
+    0 10px 24px -14px rgba(0,0,0,.22);            /* resting on the bench */
+  border:1px solid rgba(0,0,0,.05);
+}
+/* the sheen across the glass, over the specimen */
+.tile::after,.cell.i::after,.cell.g::after,.libthumb::after,.tile.mini::after{
+  content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:1;
+  background:
+    linear-gradient(125deg, rgba(255,255,255,.42) 0%, rgba(255,255,255,.10) 26%, rgba(255,255,255,0) 40%),
+    linear-gradient(305deg, rgba(255,255,255,.18) 0%, rgba(255,255,255,0) 22%);
+}
+.tile .tag,.cell.i .tag,.zoombar,.tile.mini span,.libthumb span{z-index:2}
+.tile:hover,.cell.i:hover,.libthumb:hover{box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.95), inset 0 0 0 1px rgba(255,255,255,.6),
+    inset 0 -14px 28px -18px rgba(0,0,0,.10), 0 2px 4px rgba(0,0,0,.06), 0 16px 32px -14px rgba(0,0,0,.26)}
+.cell.g{opacity:.75}
