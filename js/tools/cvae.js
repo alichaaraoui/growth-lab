@@ -122,7 +122,7 @@ export function mountCVAE(panel, host) {
     <div class="h">Pattern</div>
     <div class="ctl"><span></span><span>Growth stage</span><input type="range" min="0.05" max="1" step="0.01" value="1" id="cvStage"><output>1</output></div>
     <div class="ctl"><span></span><span>Randomness</span><input type="range" min="0" max="1" step="0.01" value="0.4" id="cvTemp"><output>0.4</output></div>
-    <div class="h">Readout</div>
+    <div class="h ro">Readout</div>
     <dl><dt>Code:</dt><dd id="cvSeed">—</dd><dt>Pieces:</dt><dd id="cvPieces">—</dd><dt>Time:</dt><dd id="cvMs">—</dd><dt>Runs on:</dt><dd id="cvEp">—</dd></dl>
     <div class="acts">
       <button class="pill open-tool" id="cvNew">New pattern</button>

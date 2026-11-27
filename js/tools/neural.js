@@ -140,7 +140,7 @@ export function mountNeural(panel, host, opts = {}) {
     <div class="h">Playback</div>
     <div class="ctl"><span></span><span>Speed</span><input type="range" min="0.25" max="3" step="0.25" value="1" id="nnSpeed"><output>1×</output></div>
     ${CMP ? '<div class="ctl"><span></span><span>Stage</span><input type="range" min="0" max="0" step="1" value="0" id="nnScrub"><output>0</output></div>' : ''}
-    <div class="h">Readout</div>
+    <div class="h ro">Readout</div>
     <dl><dt>Step:</dt><dd id="nnStep">0</dd><dt>Simulator iterations:</dt><dd id="nnIters">0</dd><dt>Time per step:</dt><dd id="nnMs">—</dd><dt>Runs on:</dt><dd id="nnEp">—</dd></dl>
     <div class="acts">
       <button class="pill open-tool" id="nnGrow">Grow</button>

@@ -101,14 +101,8 @@ function tools(){
 let stopTool = null;
 function liveTool(t){
   showPane(head2(`Tool ${t.n} · ${t.name}`, '#tools', 'Back to tools') + `
-    <div class="panel simpanel">
-      <div class="h">Information</div>
-      ${dl([['Tool', t.n], ['Method', `<a href="#m-${t.method}"><u>${mBy(t.method).name}</u></a>`], ['By', mBy(t.method).by], ['Runs in', t.k === 'sim' ? 'This page' : 'This page, on your GPU or CPU']])}
-      <div class="h">Description</div>
-      <p class="p">${t.desc}</p>
-      <div id="simPanel"></div>
-    </div>`);
-  $('tiles').innerHTML = '<div id="simHost" style="grid-column:1/-1"></div>' + t.reps.slice(1).map(n => tile(byN(n), `Sample ${n}`, `#s${n}`)).join('');
+    <div class="panel simpanel"><div id="simPanel"></div></div>`);
+  $('tiles').innerHTML = '<div id="simHost" style="grid-column:1/-1"></div>';
   stopTool = LIVE[t.k]($('simPanel'), $('simHost'));
 }
 function tool(t){

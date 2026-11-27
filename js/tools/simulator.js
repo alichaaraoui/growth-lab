@@ -33,7 +33,7 @@ export function mountSimulator(panel, tileHost) {
     ${GEOMETRY.map(([label, key, lo, hi, st]) => `
       <div class="ctl"><span></span><span>${label}</span>
         <input type="range" min="${lo}" max="${hi}" step="${st}" value="${DEFAULTS[key]}" data-key="${key}"><output>${fmt(DEFAULTS[key])}</output></div>`).join('')}
-    <div class="h">Readout</div>
+    <div class="h ro">Readout</div>
     <dl><dt>Nodes:</dt><dd id="rNodes">0</dd><dt>Iteration:</dt><dd id="rIter">0</dd><dt>Longest edge:</dt><dd id="rEdge">0</dd></dl>
     <div class="acts">
       <button class="pill open-tool" id="simPlay"></button>
