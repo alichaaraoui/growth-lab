@@ -244,3 +244,10 @@ canvas.spec{z-index:2}
 .tile .tag,.cell.i .tag,.zoombar,.tile.mini span,.libthumb span{z-index:4}
 .cell.g{opacity:.7}
 .simtile canvas,.tile.mini canvas{position:absolute;z-index:2}
+
+/* control rows: a light grey a step darker than the panel, instead of white */
+.simpanel .rc,.simpanel .shapes,.simpanel .stains,.simpanel .seg,.simpanel .acts .pill:not(.open-tool),
+.stainbox .stains,.stainbox .seg{background:#e2e2e3}
+.simpanel .shapes button:hover,.stainbox .stains button:hover,.simpanel .stains button:hover{background:#d6d6d7}
+.simpanel .stains button.on,.stainbox .stains button.on{background:#d3d3d4}
+.simpanel .rc-rng::before{background:radial-gradient(circle,#b9b9ba 1.3px,transparent 1.6px) 0 0/32px 3px repeat-x}
