@@ -1,13 +1,13 @@
-// Stains: the colour of a specimen. Each one is a slide colour (the tile) and an age ramp,
+// Stains: the colour of a specimen. The slide (tile) is always the light grey of the site; each stain is an age ramp,
 // oldest growth first -> newest growth last. Palettes picked from the organism pins:
 //   Microscopy (dark field, pins 1 3 4 5) · Histology (H&E, pins 11 14 17 18)
 //   Coral (polyps, pins 33 34 35 39 40) · Magma (the neural-growth app's ramp) · Ink (plain black)
 
 export const STAINS = {
-  histology:  { name: 'Histology',  slide: '#f7eff4', stops: ['#2c1858', '#5f2f99', '#a93a95', '#e0569a', '#f6a3c4'] },
-  microscopy: { name: 'Microscopy', slide: '#070b14', stops: ['#163a8f', '#1795d1', '#22c9c0', '#62e07f', '#f2ea6b'] },
-  coral:      { name: 'Coral',      slide: '#0b1e23', stops: ['#11484f', '#2f9a7f', '#9fd39a', '#f5b086', '#ff6a5b'] },
-  magma:      { name: 'Magma',      slide: '#fbf8f6', stops: ['#1c1044', '#4f127b', '#812581', '#b5367a', '#e55064', '#fb8761', '#fec287'] },
+  histology:  { name: 'Histology',  slide: '#efefef', stops: ['#2c1858', '#5f2f99', '#a93a95', '#d9488f', '#ea85b2'] },
+  microscopy: { name: 'Microscopy', slide: '#efefef', stops: ['#163a8f', '#1580c4', '#13a7a0', '#3cb85e', '#b7b51c'] },
+  coral:      { name: 'Coral',      slide: '#efefef', stops: ['#11484f', '#2f9a7f', '#76b884', '#ec9467', '#e4503f'] },
+  magma:      { name: 'Magma',      slide: '#efefef', stops: ['#1c1044', '#4f127b', '#812581', '#b5367a', '#e55064', '#f57c55', '#f6a36a'] },
   ink:        { name: 'Ink',        slide: '#efefef', stops: ['#111111', '#111111'] },
 };
 export const DEFAULT_STAIN = 'histology';
