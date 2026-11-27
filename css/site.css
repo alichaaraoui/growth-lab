@@ -210,9 +210,6 @@ canvas.spec{position:absolute;inset:0;width:100%;height:100%;transition:transfor
 .libthumb{position:relative;aspect-ratio:1;border-radius:10px;background:var(--tile);overflow:hidden}
 .libthumb:hover{background:#e7e7e7}
 .libthumb span{position:absolute;left:6px;bottom:4px;font-size:9px;color:#999}
-.libthumbs.all{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:4px}
-.libthumbs.all{max-width:298px}
-.libthumbs.all .libthumb{flex:0 0 70px;scroll-snap-align:start}
 
 /* ---------- glass specimen boxes: the specimen's own colours glow through frosted glass ---------- */
 .tile,.cell.i,.cell.g,.libthumb,.tile.mini{
@@ -251,3 +248,8 @@ canvas.spec{z-index:2}
 .simpanel .shapes button:hover,.stainbox .stains button:hover,.simpanel .stains button:hover{background:#d6d6d7}
 .simpanel .stains button.on,.stainbox .stains button.on{background:#d3d3d4}
 .simpanel .rc-rng::before{background:radial-gradient(circle,#b9b9ba 1.3px,transparent 1.6px) 0 0/32px 3px repeat-x}
+
+.pager{display:flex;align-items:center;gap:6px;margin-top:4px;font-size:10.5px;color:#888}
+.pager button{width:24px;height:24px;border-radius:50%;background:#fff;color:#111;font-size:14px;line-height:1;text-align:center;box-shadow:0 0 0 1px rgba(0,0,0,.06)}
+.pager button:hover{background:#262626;color:#fff}
+.pager button:disabled{opacity:.3;pointer-events:none}
