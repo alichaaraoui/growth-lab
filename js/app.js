@@ -21,14 +21,14 @@ const L = [
  'g x x i x x i x x',
  'x x i x g x x x i',
  'i x x x i x g x x'];
-const ORDER = [48,0,33,3,28,51,22,9,45,53,12];
+const ORDER = [0,48,4,33,9,13,22,6,51,16,12];   // 7 simulator runs (aged) + 4 model outputs
 function home(){
-  let k = 0, h = '';
+  let k = 0, h = ''; mixAged = 0;
   for (const row of L) for (const c of row.split(' ')) {
     if (c === 'x') h += '<div class="cell x"></div>';
     else if (c === 'g') h += '<div class="cell g x"></div>';
     else { const s = S[ORDER[k++]];
-      h += `<a class="cell i" href="#s${s.n}" aria-label="Sample ${s.n}">${spec(s, null, { stain: MIX[(k - 1) % MIX.length][0], view: s.aged ? MIX[(k - 1) % MIX.length][1] : 'fill' })}<span class="tag">${s.n} · ${M[s.src].name}</span></a>`; }
+      h += `<a class="cell i" href="#s${s.n}" aria-label="Sample ${s.n}">${spec(s, null, { stain: MIX_STAIN[(k - 1) % 4], view: s.aged ? MIX_VIEW[mixAged++ % 3] : 'fill' })}<span class="tag">${s.n} · ${M[s.src].name}</span></a>`; }
   }
   $('home').innerHTML = h;
   const cells = [...document.querySelectorAll('.cell.i')];
@@ -38,7 +38,8 @@ function home(){
 /* ---------- helpers ---------- */
 const spec = (s, at, own) => `<canvas class="spec" data-n="${s.n}"${at != null ? ` data-at="${at}"` : ''}${own ? ` data-stain="${own.stain}" data-view="${own.view}"` : ''} role="img" aria-label="Sample ${s.n}"></canvas>`;
 // home grid: every specimen in its own stain and view, so the grid shows the range
-const MIX = [['histology', 'fill'], ['microscopy', 'fill'], ['coral', 'overlay'], ['magma', 'fill'], ['coral', 'fill'], ['histology', 'overlay'], ['microscopy', 'line'], ['magma', 'overlay'], ['coral', 'line'], ['microscopy', 'overlay'], ['histology', 'line']];
+const MIX_STAIN = ['histology', 'microscopy', 'coral', 'magma'], MIX_VIEW = ['fill', 'line', 'overlay'];
+let mixAged = 0;
 const tile = (s, label, href, at) => `<${href ? `a href="${href}"` : 'div'} class="tile">${spec(s, at)}<span class="tag">${label}</span></${href ? 'a' : 'div'}>`;
 const wide = (s, label) => `<div class="tile wide fixed">${spec(s)}<span class="tag">${label}</span></div>`;
 const stainBox = () => { const { stain, view } = specState(); return `<div class="stainbox">${stainPicker(stain, ['line', 'fill', 'overlay'], view)}</div>`; };

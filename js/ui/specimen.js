@@ -46,7 +46,10 @@ async function paint(cv) {
   const ageOf = v => s.aged ? Math.round(255 * Math.min(1, v / span)) : 115;
   for (let i = 0; i < S * S; i++) {
     let c = null, a = 0;
-    const finalLine = at >= 1 && G[i] === 254;           // the run's own last outline (keeps every fold)
+    // the run's own last outline (keeps every fold); thickened by a pixel so it reads at tile size
+    const isFinal = j => j >= 0 && j < S * S && G[j] === 254;
+    const finalLine = at >= 1 && (isFinal(i) || isFinal(i - 1) || isFinal(i + 1) || isFinal(i - S) || isFinal(i + S));
+    const nearR = j => { for (const t of [j - 1, j + 1, j - S, j + S]) if (t >= 0 && t < S * S && R[t] < 255) return R[t]; return 254; };
     const edge = () => { const x = i % S; return x === 0 || x === S - 1 || !inside(i - 1) || !inside(i + 1) || !inside(i - S) || !inside(i + S); };
     if (vw === 'fill') {
       if (inside(i)) {
@@ -55,8 +58,12 @@ async function paint(cv) {
         if (finalLine || (at < 1 && edge())) { c = base.map(v => Math.round(v * 0.55)); a = 255; } else { c = base; a = 210; }
       }
     }
-    else if (vw === 'overlay') { if (G[i] < 255 && G[i] <= lim) { c = lut[ageOf(G[i])]; a = 215; } }
-    else if (at >= 1 ? finalLine : inside(i) && edge()) { c = lut[ageOf(R[i] < 255 ? R[i] : 254)]; a = 255; }
+    else if (vw === 'overlay') {
+      // newest saved outline touching this pixel (thickened by a pixel)
+      let gv = 255; for (const j of [i, i - 1, i + 1, i - S, i + S]) if (j >= 0 && j < S * S && G[j] < 255 && G[j] <= lim && (gv === 255 || G[j] > gv)) gv = G[j];
+      if (gv < 255) { c = lut[ageOf(gv)]; a = 225; }
+    }
+    else if (at >= 1 ? finalLine : inside(i) && edge()) { c = lut[ageOf(R[i] < 255 ? R[i] : nearR(i))]; a = 255; }
     if (c) { px[i * 4] = c[0]; px[i * 4 + 1] = c[1]; px[i * 4 + 2] = c[2]; px[i * 4 + 3] = a; }
   }
   g.putImageData(img, 0, 0);
