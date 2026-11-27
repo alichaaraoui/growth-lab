@@ -28,7 +28,7 @@ function home(){
   L.forEach((row, r) => { h += `<div class="plab">${'ABCDE'[r]}</div>`; for (const c of row.split(' ')) {
     if (c === 'x' || c === 'g') h += '<div class="cell dish x"></div>';
     else { const s = S[ORDER[k++]];
-      h += `<a class="cell i dish" href="#s${s.n}" aria-label="Sample ${s.n}">${spec(s, null, { stain: MIX_STAIN[(k - 1) % 4], view: s.aged ? MIX_VIEW[mixAged++ % 2] : 'line' })}<span class="tag">${s.n} · ${M[s.src].name}</span></a>`; }
+      h += `<a class="cell i dish" href="#s${s.n}" aria-label="Sample ${s.n}">${spec(s, null, { stain: MIX_STAIN[(k - 1) % 4], view: s.aged ? MIX_VIEW[mixAged++ % 2] : 'line' })}<span class="tag">S-${s.n} · ${M[s.src].name}</span></a>`; }
   } });
   $('home').innerHTML = h;
   const cells = [...document.querySelectorAll('.cell.i')];
@@ -62,7 +62,7 @@ function fillSamples(){
       <span>${at + 1}–${at + show.length} of ${all.length}</span>
       <button type="button" data-pg="${k}" data-d="4" ${at + 4 >= all.length ? 'disabled' : ''} aria-label="Next samples">›</button></div>` : `<span class="soon">${all.length} samples</span>`;
     return `<div class="libgroup"><div class="libhead"><span>${name}</span>${pager}</div>
-      <div class="libthumbs">${show.map(s => `<a href="#s${s.n}" class="libthumb" title="Sample ${s.n} · ${cap(s.shape)}">${spec(s, null, { stain: specState().stain, view: 'line' })}<span>${s.n}</span></a>`).join('')}</div></div>`;
+      <div class="libthumbs">${show.map(s => `<a href="#s${s.n}" class="libthumb" title="Sample ${s.n} · ${cap(s.shape)}">${spec(s, null, { stain: specState().stain, view: 'line' })}<span>S-${s.n}</span></a>`).join('')}</div></div>`;
   }).join('');
 }
 const TOOL_OF = { sim: 'sim', v42: 'cvae', g65: 'neural' };   // methods that run live in the page
@@ -84,7 +84,7 @@ function openMenu(id, on){
 function sample(s){
   const m = M[s.src], st = s.stages.concat([{img: s.img, label: s.src === 'sim' ? 'Final state' : 'Output'}]);
   const meth = METH.find(x => x.src.includes(s.src));
-  showPane(head2(`Sample ${s.n} · ${m.name}`, menuPill('mSamples', 'All samples')) + `
+  showPane(head2(`S-${s.n} · ${m.name}`, menuPill('mSamples', 'All samples')) + `
     <div class="panel" style="width:50%;min-width:280px">
       <div class="h">Information</div>
       ${dl([['Sample', s.n], ['Method', `<a href="#m-${meth.k}"><u>${meth.name}</u></a>`], ['By', m.by], ['Start shape', cap(s.shape)]].concat(s.run ? [['Run', s.run]] : [], s.pieces != null ? [['Pieces', s.pieces]] : []))}
@@ -122,7 +122,7 @@ function method(m, compare){
       <div class="h">Tool</div><div class="soon">No live tool for this method yet</div>
       ${stainBox()}
     </div>`);
-  $('tiles').innerHTML = wide(byN(m.rep), `${m.name}`) + mine.filter(s => s.n !== m.rep).map(s => tile(s, `Sample ${s.n}`, `#s${s.n}`)).join('');
+  $('tiles').innerHTML = wide(byN(m.rep), `${m.name}`) + mine.filter(s => s.n !== m.rep).map(s => tile(s, `S-${s.n}`, `#s${s.n}`)).join('');
 }
 
 /* ---------- routing ---------- */
