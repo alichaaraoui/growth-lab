@@ -117,3 +117,24 @@ input[type=range]::-moz-range-thumb{width:11px;height:11px;border:0;border-radiu
 .tile.mini span{position:absolute;left:8px;bottom:6px;font-size:9px;color:#999}
 @media (max-width:820px){.wrap:has(.simtile) #tiles>.tile{display:none}}
 .cmp{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+
+/* ---------- row controls (js/ui/controls.js) ---------- */
+.simpanel{background:#fff;border:1px solid #ededed}
+.simpanel .h{border:0;padding:0;margin:24px 0 10px;font-size:10.5px;letter-spacing:.09em;color:#777}
+.simpanel #simPanel>.h:first-child{margin-top:2px}
+.rc{position:relative;display:flex;align-items:center;height:42px;margin-bottom:8px;padding:0 16px;border-radius:12px;background:#f2f2f2;border:1px solid #ebebeb;overflow:hidden;font-size:13px;color:#111;cursor:pointer;user-select:none;-webkit-user-select:none}
+.rc-l{position:relative;z-index:1;color:#8c8c8c}
+.rc-sel .rc-v{margin-left:auto;color:#1a1a1a}
+.rc-chev{width:10px;height:14px;margin-left:12px;color:#9a9a9a}
+.rc select{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;font-size:16px}
+.rc-rng::before{content:"";position:absolute;left:24px;right:64px;top:50%;height:3px;margin-top:-1.5px;
+  background:radial-gradient(circle,#c2c2c2 1.3px,transparent 1.6px) 0 0/32px 3px repeat-x}
+.rc-fill{position:absolute;left:0;top:0;bottom:0;width:calc(32px + var(--p,0) * (100% - 32px));background:#e2e2e2;border-radius:12px}
+.rc-fill::after{content:"";position:absolute;right:12px;top:50%;width:2px;height:16px;margin-top:-8px;border-radius:2px;background:#8f8f8f}
+.rc-n{position:relative;z-index:1;margin-left:auto;color:#1a1a1a;font-variant-numeric:tabular-nums}
+.rc input[type=range]{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize}
+.rc.off .rc-l{text-decoration:line-through}
+.rc:has(input:disabled){opacity:.5}
+.simpanel .acts{margin-top:18px}
+.simpanel .acts .pill{height:42px;border-radius:12px;padding:0 18px;background:#f2f2f2;border:1px solid #ebebeb;font-size:13px}
+.simpanel .acts .open-tool{background:var(--ink);border-color:var(--ink);color:#fff;min-width:96px}

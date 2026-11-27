@@ -1,5 +1,6 @@
 // Live CVAE v4.2: pick a start shape and growth stage, the network invents a pattern.
 // Same network, inputs and one-line cleanup as the cvae-growth app; drawn in the Growth Lab look.
+import { selectRow, rangeRow, bindRows, syncRow } from '../ui/controls.js';
 
 let META = null, worker = null, ready = null, jobs = new Map(), jobId = 0, ep = '';
 const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
@@ -117,11 +118,11 @@ export function mountCVAE(panel, host) {
   let main = null, strip = [], ms = 0, pieces = 0, token = 0;
 
   panel.innerHTML = `
-    <div class="h">Start shape</div>
-    <div class="chips" id="cvShapes"><span style="color:#999">Loading the model…</span></div>
+    <div class="h">Start</div>
+    ${selectRow('cvShape', 'Shape', [['', 'Loading…']], '')}
     <div class="h">Pattern</div>
-    <div class="ctl"><span></span><span>Growth stage</span><input type="range" min="0.05" max="1" step="0.01" value="1" id="cvStage"><output>1</output></div>
-    <div class="ctl"><span></span><span>Randomness</span><input type="range" min="0" max="1" step="0.01" value="0.4" id="cvTemp"><output>0.4</output></div>
+    ${rangeRow({ id: 'cvStage', label: 'Growth stage', min: 0.05, max: 1, step: 0.01, value: 1 })}
+    ${rangeRow({ id: 'cvTemp', label: 'Randomness', min: 0, max: 1, step: 0.01, value: 0.4 })}
     <div class="h ro">Readout</div>
     <dl><dt>Code:</dt><dd id="cvSeed">—</dd><dt>Pieces:</dt><dd id="cvPieces">—</dd><dt>Time:</dt><dd id="cvMs">—</dd><dt>Runs on:</dt><dd id="cvEp">—</dd></dl>
     <div class="acts">
@@ -133,6 +134,7 @@ export function mountCVAE(panel, host) {
     <div class="strip">${[0, 1, 2, 3, 4, 5].map(() => `<div class="tile mini"><canvas></canvas><span></span></div>`).join('')}</div>`;
   const q = s => panel.querySelector(s), mainCv = host.querySelector('.simtile canvas'), tag = host.querySelector('#cvTag');
   const minis = [...host.querySelectorAll('.mini')];
+  bindRows(panel);
 
   function readout(busy) {
     q('#cvSeed').textContent = seed;
@@ -168,15 +170,15 @@ export function mountCVAE(panel, host) {
 
   load(p => { if (alive) tag.textContent = `Loading the model · ${Math.round(p * 100)}%`; }).then(() => {
     if (!alive) return;
-    q('#cvShapes').innerHTML = META.shapes.map(s => `<button data-cv="${s}">${cap(s)}</button>`).join('');
+    const sel = q('#cvShape'); sel.innerHTML = META.shapes.map(s => `<option value="${s}"${s === shape ? ' selected' : ''}>${cap(s)}</option>`).join(''); syncRow(sel);
     temp = META.sample_temp ?? 0.4;
     run();
   }).catch(() => { tag.textContent = 'The model could not load in this browser'; });
 
-  panel.addEventListener('click', e => { const b = e.target.closest('[data-cv]'); if (b) { shape = b.dataset.cv; run(); } });
+  q('#cvShape').addEventListener('change', e => { if (!e.target.value) return; shape = e.target.value; run(); });
   let t = 0;
   const slide = (el, set) => el.addEventListener('input', () => {
-    set(+el.value); el.nextElementSibling.textContent = (+el.value).toFixed(2).replace(/0$/, '');
+    set(+el.value);
     clearTimeout(t); t = setTimeout(() => META && worker && run(), 120);
   });
   slide(q('#cvStage'), v => { stage = v; });

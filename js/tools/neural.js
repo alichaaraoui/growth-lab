@@ -2,6 +2,7 @@
 // one step (16 simulator iterations) at a time. Images only: input = the shape now and one
 // step ago, output = the shape one step later. Drawn as a black line in the Growth Lab look.
 import * as S from '../engine/v6sim.js';
+import { selectRow, rangeRow, bindRows, syncRow } from '../ui/controls.js';
 
 const R = S.RES, N = R * R, MAX_STEPS = 200;
 let worker = null, ready = null, jobs = new Map(), jobId = 0, ep = '', META = { iters_per_step: 16 };
@@ -136,10 +137,10 @@ export function mountNeural(panel, host, opts = {}) {
 
   panel.innerHTML = `
     <div class="h">Start</div>
-    <div class="chips" id="nnShapes">${Object.keys(SHAPES).map(k => `<button data-nn="${k}">${k}</button>`).join('')}<button data-nn="Points">Points</button><button data-nn="Draw">Draw</button><button data-nn="Random">Random</button></div>
+    ${selectRow('nnShape', 'Shape', Object.keys(SHAPES).map(k => [k, k]).concat([['Points', 'Place points'], ['Draw', 'Draw your own'], ['Random', 'Random']]), 'Circle')}
     <div class="h">Playback</div>
-    <div class="ctl"><span></span><span>Speed</span><input type="range" min="0.25" max="3" step="0.25" value="1" id="nnSpeed"><output>1×</output></div>
-    ${CMP ? '<div class="ctl"><span></span><span>Stage</span><input type="range" min="0" max="0" step="1" value="0" id="nnScrub"><output>0</output></div>' : ''}
+    ${rangeRow({ id: 'nnSpeed', label: 'Speed', min: 0.25, max: 3, step: 0.25, value: 1, suffix: '×' })}
+    ${CMP ? rangeRow({ id: 'nnScrub', label: 'Stage', min: 0, max: 0, step: 1, value: 0, dp: 0 }) : ''}
     <div class="h ro">Readout</div>
     <dl><dt>Step:</dt><dd id="nnStep">0</dd><dt>Simulator iterations:</dt><dd id="nnIters">0</dd><dt>Time per step:</dt><dd id="nnMs">—</dd><dt>Runs on:</dt><dd id="nnEp">—</dd></dl>
     <div class="acts">
@@ -208,7 +209,7 @@ export function mountNeural(panel, host, opts = {}) {
       const at = view >= 0 ? view : step, it = (at * (META.iters_per_step || 16)).toLocaleString();
       if (loaded && state !== 'input' && !done || view >= 0) tag.textContent = `V6.5 growth network · step ${at}`;
       tag2.textContent = `Simulator · ${it} iterations`;
-      const sc = q('#nnScrub'); sc.max = Math.max(0, hist.length - 1); sc.value = at; sc.nextElementSibling.textContent = at; sc.disabled = state === 'growing';
+      const sc = q('#nnScrub'); sc.max = Math.max(0, hist.length - 1); sc.value = at; sc.disabled = state === 'growing'; syncRow(sc);
     }
   }
 
@@ -258,8 +259,9 @@ export function mountNeural(panel, host, opts = {}) {
   }
 
   /* ---------- events ---------- */
-  panel.addEventListener('click', e => { const b = e.target.closest('[data-nn]'); if (b) choose(b.dataset.nn); });
-  q('#nnSpeed').addEventListener('input', e => { const v = +e.target.value; stepMs = 420 / v; e.target.nextElementSibling.textContent = v + '×'; });
+  bindRows(panel);
+  q('#nnShape').addEventListener('change', e => choose(e.target.value));
+  q('#nnSpeed').addEventListener('input', e => { const v = +e.target.value; stepMs = 420 / v; });
   q('#nnGrow').onclick = () => { if (!loaded || done) return; if (state === 'growing') { state = 'paused'; readout(); } else grow(); };
   q('#nnStepBtn').onclick = () => { if (!loaded || done || state === 'growing') return; grow(true); };
   q('#nnReset').onclick = () => choose(mode);

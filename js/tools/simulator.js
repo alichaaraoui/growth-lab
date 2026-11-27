@@ -2,6 +2,7 @@
 // black line on the grey tile, controls in the left panel.
 import { DifferentialGrowth, DEFAULTS } from '../engine/growth.js';
 import { SEEDS, fromStroke } from '../engine/seeds.js';
+import { selectRow, rangeRow, bindRows, syncRow } from '../ui/controls.js';
 
 const MAX_NODES = 8000;
 const RULES = [
@@ -14,7 +15,6 @@ const GEOMETRY = [
   ['Edge length', 'maxDistance', 0.5, 2, 0.05],
   ['Repulsion radius', 'repulsionRadius', 1, 4, 0.1],
 ];
-const fmt = v => (Math.abs(v) < 1 ? v.toFixed(3) : v.toFixed(2)).replace(/0+$/, '').replace(/\.$/, '');
 
 export function mountSimulator(panel, tileHost) {
   const sim = new DifferentialGrowth();
@@ -23,16 +23,12 @@ export function mountSimulator(panel, tileHost) {
 
   /* ---------- panel ---------- */
   panel.innerHTML = `
-    <div class="h">Start shape</div>
-    <div class="chips" id="simShapes">${Object.keys(SEEDS).map(k => `<button data-shape="${k}">${k[0].toUpperCase() + k.slice(1)}</button>`).join('')}<button data-shape="draw">Draw</button></div>
-    <div class="h">Rules</div>
-    ${RULES.map(([r, label, key, lo, hi, st]) => `
-      <div class="ctl"><button class="dot on" data-rule="${r}" aria-label="Toggle ${label}"></button><span>${label}</span>
-        <input type="range" min="${lo}" max="${hi}" step="${st}" value="${DEFAULTS[key]}" data-key="${key}"><output>${fmt(DEFAULTS[key])}</output></div>`).join('')}
+    <div class="h">Start</div>
+    ${selectRow('simShape', 'Shape', Object.keys(SEEDS).map(k => [k, k[0].toUpperCase() + k.slice(1)]).concat([['draw', 'Draw your own']]), 'circle')}
+    <div class="h">Forces</div>
+    ${RULES.map(([, label, key, lo, hi, st]) => rangeRow({ key, label, min: lo, max: hi, step: st, value: DEFAULTS[key], dp: 3 })).join('')}
     <div class="h">Geometry</div>
-    ${GEOMETRY.map(([label, key, lo, hi, st]) => `
-      <div class="ctl"><span></span><span>${label}</span>
-        <input type="range" min="${lo}" max="${hi}" step="${st}" value="${DEFAULTS[key]}" data-key="${key}"><output>${fmt(DEFAULTS[key])}</output></div>`).join('')}
+    ${GEOMETRY.map(([label, key, lo, hi, st]) => rangeRow({ key, label, min: lo, max: hi, step: st, value: DEFAULTS[key], dp: 2 })).join('')}
     <div class="h ro">Readout</div>
     <dl><dt>Nodes:</dt><dd id="rNodes">0</dd><dt>Iteration:</dt><dd id="rIter">0</dd><dt>Longest edge:</dt><dd id="rEdge">0</dd></dl>
     <div class="acts">
@@ -42,6 +38,8 @@ export function mountSimulator(panel, tileHost) {
       <button class="pill" id="simSave">Download</button>
     </div>`;
   const q = s => panel.querySelector(s);
+  bindRows(panel);
+  q('#simShape').addEventListener('change', e => choose(e.target.value));
 
   /* ---------- tile ---------- */
   tileHost.innerHTML = `<div class="tile wide fixed simtile"><canvas></canvas><span class="tag" id="simTag"></span></div>`;
@@ -94,6 +92,7 @@ export function mountSimulator(panel, tileHost) {
   }
   function choose(k) {
     shape = k;
+    const sel = q('#simShape'); if (sel && sel.value !== k) { sel.value = k; syncRow(sel); }
     if (k === 'draw') { drawing = true; stroke = null; running = false; sim.nodes = []; view = { cx: 0, cy: 0, half: 30 }; draw(); readout(); return; }
     drawing = false; const s = SEEDS[k](); seed(s.points, s.closed);
   }
@@ -105,7 +104,7 @@ export function mountSimulator(panel, tileHost) {
     if (running && !done && !document.hidden) {
       const t0 = performance.now();
       do sim.step(); while (performance.now() - t0 < 10 && sim.nodes.length < MAX_NODES);
-      if (sim.nodes.length >= MAX_NODES) { done = true; running = false; }
+      if (sim.nodes.length >= MAX_NODES) { done = true; running = false; view = null; }
       fit(); draw();
     }
     if (t - lastRead > 250) { readout(); lastRead = t; }
@@ -120,7 +119,7 @@ export function mountSimulator(panel, tileHost) {
   });
   panel.addEventListener('input', e => {
     const k = e.target.dataset.key; if (!k) return;
-    sim.params[k] = +e.target.value; e.target.nextElementSibling.textContent = fmt(+e.target.value);
+    sim.params[k] = +e.target.value;
   });
   q('#simPlay').onclick = () => { if (done) return; if (!sim.nodes.length) return; running = !running; readout(); };
   q('#simStep').onclick = () => { if (!sim.nodes.length || done) return; running = false; sim.step(); fit(); draw(); readout(); };
