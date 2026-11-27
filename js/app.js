@@ -51,12 +51,17 @@ const menuPill = (id, label) => `<button type="button" class="pill dim" data-men
 function showPane(html){ $('pane').innerHTML = html; }
 
 /* ---------- menus (Samples, Methods, About): dropdowns over the page ---------- */
-let filter = 'all';
-const FILTERS = [['all','All'],['sim','Simulator'],['v42','v4.2 prior'],['v5','V5 prior'],['kept','V5 kept'],['mask','Masked prior'],['rep','Masked + repair'],['g65','V6.5 growth net']];
+// the Samples menu is a small library: a few specimens per method, "See all" opens the rest of a group
+const GROUPS = [['sim', 'Simulator', ['sim']], ['v42', 'v4.2 prior', ['v42']], ['v5', 'V5 prior', ['v5', 'kept']],
+  ['mask', 'Masked prior', ['mask']], ['rep', 'Masked + repair', ['rep']], ['g65', 'V6.5 growth network', ['g65']]];
+let openGroup = null;
 function fillSamples(){
-  $('filters').innerHTML = FILTERS.map(([k,n]) => `<button data-f="${k}" class="${k===filter?'on':''}">${n}</button>`).join('');
-  $('list').innerHTML = S.filter(s => filter === 'all' || s.src === filter).map(s =>
-    `<a class="row srow" href="#s${s.n}" data-n="${s.n}"><span>${s.n}</span><span>${M[s.src].name}</span><span>${cap(s.shape)}</span></a>`).join('');
+  $('lib').innerHTML = GROUPS.map(([k, name, srcs]) => {
+    const all = S.filter(s => srcs.includes(s.src)), show = openGroup === k ? all : all.slice(0, 4);
+    return `<div class="libgroup"><div class="libhead"><span>${name}</span><span class="soon">${all.length} samples</span>
+        ${all.length > 4 ? `<button type="button" data-g="${k}">${openGroup === k ? 'Show less' : 'See all →'}</button>` : ''}</div>
+      <div class="libthumbs${openGroup === k ? ' all' : ''}">${show.map(s => `<a href="#s${s.n}" class="libthumb" title="Sample ${s.n} · ${cap(s.shape)}">${spec(s, null, { stain: specState().stain, view: 'line' })}<span>${s.n}</span></a>`).join('')}</div></div>`;
+  }).join('');
 }
 const TOOL_OF = { sim: 'sim', v42: 'cvae', g65: 'neural' };   // methods that run live in the page
 function fillMethods(){
@@ -153,7 +158,7 @@ document.addEventListener('click', e => {
   if (v) { box.querySelectorAll('[data-view]').forEach(b => b.classList.toggle('on', b === v)); setSpecState({ view: v.dataset.view }); }
 });
 document.addEventListener('click', e => {
-  const f = e.target.closest('[data-f]'); if (f) { filter = f.dataset.f; fillSamples(); return; }
+  const g = e.target.closest('[data-g]'); if (g) { openGroup = openGroup === g.dataset.g ? null : g.dataset.g; fillSamples(); return; }
   const b = e.target.closest('[data-menu]'); if (b) { openMenu(b.dataset.menu); return; }
   if (!e.target.closest('.menu')) closeMenus();
 });
