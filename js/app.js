@@ -28,7 +28,7 @@ function home(){
     if (c === 'x') h += '<div class="cell x"></div>';
     else if (c === 'g') h += '<div class="cell g x"></div>';
     else { const s = S[ORDER[k++]];
-      h += `<a class="cell i" href="#s${s.n}" aria-label="Sample ${s.n}"><span class="glab"><b>S-${s.n}</b></span>${spec(s, null, { stain: MIX_STAIN[(k - 1) % 4], view: s.aged ? MIX_VIEW[mixAged++ % 2] : 'line' })}<span class="tag">${s.n} · ${M[s.src].name}</span></a>`; }
+      h += `<a class="cell i" href="#s${s.n}" aria-label="Sample ${s.n}">${spec(s, null, { stain: MIX_STAIN[(k - 1) % 4], view: s.aged ? MIX_VIEW[mixAged++ % 2] : 'line' })}<span class="tag">${s.n} · ${M[s.src].name}</span></a>`; }
   }
   $('home').innerHTML = h;
   const cells = [...document.querySelectorAll('.cell.i')];
@@ -40,11 +40,10 @@ const spec = (s, at, own) => `<canvas class="glow" aria-hidden="true"></canvas><
 // home grid: every specimen in its own stain and view, so the grid shows the range
 const MIX_STAIN = ['histology', 'microscopy', 'coral', 'magma'], MIX_VIEW = ['line', 'overlay'];   // the landing shows linework only, no filled bodies
 let mixAged = 0;
-const glab = s => `<span class="glab"><b>S-${s.n}</b>${M[s.src].name}</span>`;
-const tile = (s, label, href, at) => `<${href ? `a href="${href}"` : 'div'} class="tile">${spec(s, at)}${glab(s)}<span class="tag">${label}</span></${href ? 'a' : 'div'}>`;
+const tile = (s, label, href, at) => `<${href ? `a href="${href}"` : 'div'} class="tile">${spec(s, at)}<span class="tag">${label}</span></${href ? 'a' : 'div'}>`;
 const wide = (s, label) => `<div class="tile wide fixed zoom">${spec(s).replace('<canvas ', '<canvas data-zoom ')}
   <div class="zoombar"><button type="button" data-z="out" aria-label="Zoom out">−</button><button type="button" class="zk" data-z="reset" aria-label="Reset zoom">100%</button><button type="button" data-z="in" aria-label="Zoom in">+</button></div>
-  ${glab(s)}<span class="tag">${label} · scroll or pinch to zoom</span></div>`;
+  <span class="tag">${label} · scroll or pinch to zoom</span></div>`;
 const stainBox = () => { const { stain, view } = specState(); return `<div class="stainbox">${stainPicker(stain, ['line', 'fill', 'overlay'], view)}</div>`; };
 const dl = rows => `<dl>${rows.map(([a,b]) => `<dt>${a}:</dt><dd>${b}</dd>`).join('')}</dl>`;
 const head2 = (name, right) => `<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><div class="pill">${name}</div>${right}</div>`;
