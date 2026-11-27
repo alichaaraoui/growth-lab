@@ -28,7 +28,7 @@ function home(){
     if (c === 'x') h += '<div class="cell x"></div>';
     else if (c === 'g') h += '<div class="cell g x"></div>';
     else { const s = S[ORDER[k++]];
-      h += `<a class="cell i" href="#s${s.n}" aria-label="Sample ${s.n}">${spec(s)}<span class="tag">${s.n} · ${M[s.src].name}</span></a>`; }
+      h += `<a class="cell i" href="#s${s.n}" aria-label="Sample ${s.n}">${spec(s, null, { stain: MIX[(k - 1) % MIX.length][0], view: s.aged ? MIX[(k - 1) % MIX.length][1] : 'fill' })}<span class="tag">${s.n} · ${M[s.src].name}</span></a>`; }
   }
   $('home').innerHTML = h;
   const cells = [...document.querySelectorAll('.cell.i')];
@@ -36,7 +36,9 @@ function home(){
 }
 
 /* ---------- helpers ---------- */
-const spec = (s, at) => `<canvas class="spec" data-n="${s.n}"${at != null ? ` data-at="${at}"` : ''} role="img" aria-label="Sample ${s.n}"></canvas>`;
+const spec = (s, at, own) => `<canvas class="spec" data-n="${s.n}"${at != null ? ` data-at="${at}"` : ''}${own ? ` data-stain="${own.stain}" data-view="${own.view}"` : ''} role="img" aria-label="Sample ${s.n}"></canvas>`;
+// home grid: every specimen in its own stain and view, so the grid shows the range
+const MIX = [['histology', 'fill'], ['microscopy', 'fill'], ['coral', 'overlay'], ['magma', 'fill'], ['coral', 'fill'], ['histology', 'overlay'], ['microscopy', 'line'], ['magma', 'overlay'], ['coral', 'line'], ['microscopy', 'overlay'], ['histology', 'line']];
 const tile = (s, label, href, at) => `<${href ? `a href="${href}"` : 'div'} class="tile">${spec(s, at)}<span class="tag">${label}</span></${href ? 'a' : 'div'}>`;
 const wide = (s, label) => `<div class="tile wide fixed">${spec(s)}<span class="tag">${label}</span></div>`;
 const stainBox = () => { const { stain, view } = specState(); return `<div class="stainbox">${stainPicker(stain, ['line', 'fill', 'overlay'], view)}</div>`; };
