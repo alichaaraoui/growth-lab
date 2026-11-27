@@ -1,4 +1,4 @@
-import { METH, TOOLS } from './data/methods.js';
+import { METH } from './data/methods.js';
 import { mountSimulator } from './tools/simulator.js';
 import { startSpecimens, specState, setSpecState } from './ui/specimen.js';
 import { stainPicker, STAINS } from './ui/stains.js';
@@ -36,35 +36,53 @@ function home(){
 }
 
 /* ---------- helpers ---------- */
-const spec = (s, at, own) => `<canvas class="spec" data-n="${s.n}"${at != null ? ` data-at="${at}"` : ''}${own ? ` data-stain="${own.stain}" data-view="${own.view}"` : ''} role="img" aria-label="Sample ${s.n}"></canvas>`;
+const spec = (s, at, own) => `<canvas class="glow" aria-hidden="true"></canvas><canvas class="spec" data-n="${s.n}"${at != null ? ` data-at="${at}"` : ''}${own ? ` data-stain="${own.stain}" data-view="${own.view}"` : ''} role="img" aria-label="Sample ${s.n}"></canvas>`;
 // home grid: every specimen in its own stain and view, so the grid shows the range
 const MIX_STAIN = ['histology', 'microscopy', 'coral', 'magma'], MIX_VIEW = ['line', 'overlay'];   // the landing shows linework only, no filled bodies
 let mixAged = 0;
 const tile = (s, label, href, at) => `<${href ? `a href="${href}"` : 'div'} class="tile">${spec(s, at)}<span class="tag">${label}</span></${href ? 'a' : 'div'}>`;
-const wide = (s, label) => `<div class="tile wide fixed zoom">${spec(s).replace('<canvas ', '<canvas data-zoom ')}
+const wide = (s, label) => `<div class="tile wide fixed zoom">${spec(s).replace('<canvas class="spec"', '<canvas data-zoom class="spec"')}
   <div class="zoombar"><button type="button" data-z="out" aria-label="Zoom out">−</button><button type="button" class="zk" data-z="reset" aria-label="Reset zoom">100%</button><button type="button" data-z="in" aria-label="Zoom in">+</button></div>
   <span class="tag">${label} · scroll or pinch to zoom</span></div>`;
 const stainBox = () => { const { stain, view } = specState(); return `<div class="stainbox">${stainPicker(stain, ['line', 'fill', 'overlay'], view)}</div>`; };
 const dl = rows => `<dl>${rows.map(([a,b]) => `<dt>${a}:</dt><dd>${b}</dd>`).join('')}</dl>`;
-const head2 = (name, back, label) => `<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><div class="pill">${name}</div><a class="pill dim" href="${back}">${label}<span class="tri">▼</span></a></div>`;
-function showPane(html){ $('overview').classList.add('hide'); const p = $('pane'); p.classList.remove('hide'); p.innerHTML = html; }
+const head2 = (name, right) => `<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><div class="pill">${name}</div>${right}</div>`;
+const menuPill = (id, label) => `<button type="button" class="pill dim" data-menu="${id}">${label}<span class="tri">▼</span></button>`;
+function showPane(html){ $('pane').innerHTML = html; }
 
-/* ---------- samples ---------- */
-let filter = 'all';
-const FILTERS = [['all','All'],['sim','Simulator'],['v42','v4.2 prior'],['v5','V5 prior'],['kept','V5 kept'],['mask','Masked prior'],['rep','Masked + repair'],['g65','V6.5 growth net']];
-function overview(){
-  $('overview').classList.remove('hide'); $('pane').classList.add('hide');
-  $('stainBox').innerHTML = stainBox();
-  $('filters').innerHTML = FILTERS.map(([k,n]) => `<button data-f="${k}" class="${k===filter?'on':''}">${n}</button>`).join('');
-  const list = S.filter(s => filter === 'all' || s.src === filter);
-  $('list').innerHTML = list.map(s =>
-    `<a class="row" href="#s${s.n}" data-n="${s.n}"><span>${s.n}</span><span>${M[s.src].name}</span><span>${cap(s.shape)}</span><span class="c4">${s.pieces ?? '—'}</span><span>2026</span></a>`).join('');
-  $('tiles').innerHTML = list.map(s => tile(s, `Sample ${s.n} · ${M[s.src].name}`, `#s${s.n}`)).join('');
+/* ---------- menus (Samples, Methods, About): dropdowns over the page ---------- */
+// the Samples menu is a small library: a few specimens per method, "See all" opens the rest of a group
+const GROUPS = [['sim', 'Simulator', ['sim']], ['v42', 'v4.2 prior', ['v42']], ['v5', 'V5 prior', ['v5', 'kept']],
+  ['mask', 'Masked prior', ['mask']], ['rep', 'Masked + repair', ['rep']], ['g65', 'V6.5 growth network', ['g65']]];
+let openGroup = null;
+function fillSamples(){
+  $('lib').innerHTML = GROUPS.map(([k, name, srcs]) => {
+    const all = S.filter(s => srcs.includes(s.src)), show = openGroup === k ? all : all.slice(0, 4);
+    return `<div class="libgroup"><div class="libhead"><span>${name}</span><span class="soon">${all.length} samples</span>
+        ${all.length > 4 ? `<button type="button" data-g="${k}">${openGroup === k ? 'Show less' : 'See all →'}</button>` : ''}</div>
+      <div class="libthumbs${openGroup === k ? ' all' : ''}">${show.map(s => `<a href="#s${s.n}" class="libthumb" title="Sample ${s.n} · ${cap(s.shape)}">${spec(s, null, { stain: specState().stain, view: 'line' })}<span>${s.n}</span></a>`).join('')}</div></div>`;
+  }).join('');
 }
+const TOOL_OF = { sim: 'sim', v42: 'cvae', g65: 'neural' };   // methods that run live in the page
+function fillMethods(){
+  $('mlist').innerHTML = METH.map(m => `<a class="row mrow" href="#m-${m.k}" data-n="${m.rep}"><span>${m.n}</span><span>${m.name}</span>
+    <span class="${TOOL_OF[m.k] ? '' : 'soon'}">${TOOL_OF[m.k] ? 'Live tool' : S.filter(s => m.src.includes(s.src)).length + ' samples'}</span></a>`).join('');
+}
+function closeMenus(except){
+  document.querySelectorAll('.menu.open').forEach(m => { if (m.id !== except) m.classList.remove('open'); });
+  document.querySelectorAll('[data-menu]').forEach(b => b.setAttribute('aria-expanded', !!except && b.dataset.menu === except && $(except).classList.contains('open')));
+}
+function openMenu(id, on){
+  const m = $(id), o = on ?? !m.classList.contains('open');
+  if (id === 'mSamples') fillSamples(); if (id === 'mMethods') fillMethods();
+  m.classList.toggle('open', o); closeMenus(o ? id : null);
+}
+
+/* ---------- a sample ---------- */
 function sample(s){
   const m = M[s.src], st = s.stages.concat([{img: s.img, label: s.src === 'sim' ? 'Final state' : 'Output'}]);
   const meth = METH.find(x => x.src.includes(s.src));
-  showPane(head2(`Sample ${s.n} · ${m.name}`, '#index', 'Back to samples') + `
+  showPane(head2(`Sample ${s.n} · ${m.name}`, menuPill('mSamples', 'All samples')) + `
     <div class="panel" style="width:50%;min-width:280px">
       <div class="h">Information</div>
       ${dl([['Sample', s.n], ['Method', `<a href="#m-${meth.k}"><u>${meth.name}</u></a>`], ['By', m.by], ['Start shape', cap(s.shape)]].concat(s.run ? [['Run', s.run]] : [], s.pieces != null ? [['Pieces', s.pieces]] : []))}
@@ -77,77 +95,50 @@ function sample(s){
   $('tiles').innerHTML = wide(s, st[st.length-1].label) + st.slice(0,-1).map((x, k) => tile(s, x.label, null, s.stageAt?.[k])).join('');
 }
 
-/* ---------- methods ---------- */
-function methods(){
-  showPane(`<div class="panel">
-    <div class="row mrow head"><span>#</span><span>Method</span><span>By</span><span class="c4">Samples</span></div>
-    <div class="list">${METH.map(m => `<a class="row mrow" href="#m-${m.k}" data-n="${m.rep}"><span>${m.n}</span><span>${m.name}</span><span>${m.by.replace(/ \(.*?\)/g,'')}</span><span class="c4">${S.filter(s => m.src.includes(s.src)).length}</span></a>`).join('')}</div>
-  </div>`);
-  $('tiles').innerHTML = METH.map(m => tile(byN(m.rep), `${m.n} · ${m.name}`, `#m-${m.k}`)).join('');
-}
-function method(m){
-  const t = TOOLS.find(x => x.k === m.tool);
-  const mine = S.filter(s => m.src.includes(s.src));
-  showPane(head2(`Method ${m.n} · ${m.name}`, '#methods', 'Back to methods') + `
-    <div class="panel" style="width:50%;min-width:280px">
-      <div class="h">Information</div>
-      ${dl([['Method', m.n], ['By', m.by], ['Type', m.type], ['Samples', mine.length], ['Year', '2026']])}
-      <div class="h">Description</div>
-      <p class="p">${m.desc}</p>
-      <div class="h">Results${m.k === 'sim' ? '' : ' · test runs'}</div>
-      ${dl(m.res)}
-      <div class="h">Tool</div>
-      ${t ? (t.status !== 'Coming soon' ? `<a class="lines" href="#t-${t.k}"><u>${t.name}</u> · ${t.status}</a>` : `<div class="soon">${t.name} · ${t.status}</div>`) : '<div class="soon">No public tool yet</div>'}
+/* ---------- a method: its live tool when it has one, with the method behind "About this method" ---------- */
+let stopTool = null;
+const aboutMethod = m => `
+  <div class="h">By</div><div class="lines"><div>${m.by}</div></div>
+  <div class="h">Type</div><div class="lines"><div>${m.type}</div></div>
+  <div class="h">Description</div><p class="p">${m.desc}</p>
+  <div class="h">Results${m.k === 'sim' ? '' : ' · test runs'}</div>${dl(m.res)}`;
+function method(m, compare){
+  const live = TOOL_OF[m.k], mine = S.filter(s => m.src.includes(s.src));
+  if (live) {
+    showPane(head2(`${m.name}`, `<button type="button" class="pill dim" id="bAboutM" aria-expanded="false">About this method<span class="tri">▼</span></button>`) + `
+      <div class="drop" id="dAboutM"><div><div class="panel">${aboutMethod(m)}</div></div></div>
+      ${m.k === 'g65' ? `<div class="seg modeseg"><a href="#m-g65" class="${compare ? '' : 'on'}">Network</a><a href="#m-g65:compare" class="${compare ? 'on' : ''}">Compare with simulator</a></div>` : ''}
+      <div class="panel simpanel"><div id="simPanel"></div></div>`);
+    $('tiles').innerHTML = '<div id="simHost" style="grid-column:1/-1"></div>';
+    const key = m.k === 'g65' && compare ? 'compare' : live;
+    stopTool = LIVE[key]($('simPanel'), $('simHost'));
+    $('bAboutM').onclick = () => { const d = $('dAboutM'), o = !d.classList.contains('open'); d.classList.toggle('open', o); $('bAboutM').setAttribute('aria-expanded', o); };
+    return;
+  }
+  showPane(head2(`${m.name}`, menuPill('mMethods', 'All methods')) + `
+    <div class="panel" style="width:50%;min-width:280px">${aboutMethod(m)}
+      <div class="h">Tool</div><div class="soon">No live tool for this method yet</div>
+      ${stainBox()}
     </div>`);
   $('tiles').innerHTML = wide(byN(m.rep), `${m.name}`) + mine.filter(s => s.n !== m.rep).map(s => tile(s, `Sample ${s.n}`, `#s${s.n}`)).join('');
 }
 
-/* ---------- tools ---------- */
-function tools(){
-  showPane(`<div class="panel">
-    <div class="row mrow head"><span>#</span><span>Tool</span><span>Method</span><span class="c4">Status</span></div>
-    <div class="list">${TOOLS.map(t => `<a class="row mrow" href="#t-${t.k}" data-n="${t.reps[0]}"><span>${t.n}</span><span>${t.name}</span><span>${t.method ? mBy(t.method).name : 'All methods'}</span><span class="c4 ${t.status === 'Coming soon' ? 'soon' : ''}">${t.status}</span></a>`).join('')}</div>
-  </div>`);
-  $('tiles').innerHTML = TOOLS.map(t => tile(byN(t.reps[0]), `${t.n} · ${t.name}`, `#t-${t.k}`)).join('');
-}
-let stopTool = null;
-function liveTool(t){
-  showPane(head2(`Tool ${t.n} · ${t.name}`, '#tools', 'Back to tools') + `
-    <div class="panel simpanel"><div id="simPanel"></div></div>`);
-  $('tiles').innerHTML = '<div id="simHost" style="grid-column:1/-1"></div>';
-  stopTool = LIVE[t.k]($('simPanel'), $('simHost'));
-}
-function tool(t){
-  if (LIVE[t.k]) return liveTool(t);
-  const ext = t.url && t.url.startsWith('http');
-  showPane(head2(`Tool ${t.n} · ${t.name}`, '#tools', 'Back to tools') + `
-    <div class="panel" style="width:50%;min-width:280px">
-      <div class="h">Information</div>
-      ${dl([['Tool', t.n], ['Method', t.method ? `<a href="#m-${t.method}"><u>${mBy(t.method).name}</u></a>` : 'All methods'], ['Runs in', 'Your browser'], ['Status', t.status]])}
-      <div class="h">Description</div>
-      <p class="p">${t.desc}</p>
-      ${t.url ? `<a class="pill open-tool" href="${t.url}" ${ext ? 'target="_blank" rel="noopener"' : ''}>Open ${t.name} ${ext ? '↗' : '→'}</a>` : '<div class="pill open-tool" style="background:var(--pill);color:var(--mute);cursor:default">Coming soon</div>'}
-    </div>`);
-  $('tiles').innerHTML = wide(byN(t.reps[0]), t.name) + t.reps.slice(1).map(n => tile(byN(n), `Sample ${n}`, `#s${n}`)).join('');
-}
-
 /* ---------- routing ---------- */
-function setAbout(o){ $('dAbout').classList.toggle('open', o); $('bAbout').setAttribute('aria-expanded', o); }
+const OLD = { index: ['', 'mSamples'], methods: ['', 'mMethods'], tools: ['', 'mMethods'], about: ['', 'mAbout'],
+  't-sim': ['m-sim'], 't-cvae': ['m-v42'], 't-neural': ['m-g65'], 't-compare': ['m-g65:compare'], 't-archive': ['', 'mSamples'] };
 function route(){
-  const h = location.hash.slice(1);
+  let h = location.hash.slice(1);
+  if (OLD[h]) { const [to, menu] = OLD[h]; history.replaceState(null, '', '#' + to); h = to; if (menu) setTimeout(() => openMenu(menu, true)); }
   if (stopTool) { stopTool(); stopTool = null; }
-  const sec = !h || h === 'about' && false ? '' : /^(index|s\d+)$/.test(h) ? 'samples' : /^(methods|m-)/.test(h) ? 'methods' : /^(tools|t-)/.test(h) ? 'tools' : 'samples';
-  document.querySelectorAll('.pill.nav').forEach(p => p.setAttribute('aria-expanded', !!h && p.dataset.sec === sec));
-  if (!h) { $('arch').classList.add('hide'); $('home').classList.remove('hide'); setAbout(false); home(); scrollTo(0,0); return; }
+  closeMenus();
+  const sec = /^s\d+$/.test(h) ? 'mSamples' : /^m-/.test(h) ? 'mMethods' : '';
+  document.querySelectorAll('.top [data-menu]').forEach(b => b.classList.toggle('here', b.dataset.menu === sec));
+  if (!h) { $('arch').classList.add('hide'); $('home').classList.remove('hide'); home(); scrollTo(0,0); return; }
   $('home').classList.add('hide'); $('arch').classList.remove('hide');
   let m;
   if ((m = h.match(/^s(\d+)$/)) && byN(m[1])) sample(byN(m[1]));
-  else if (h === 'methods') methods();
-  else if ((m = h.match(/^m-(\w+)$/)) && mBy(m[1])) method(mBy(m[1]));
-  else if (h === 'tools') tools();
-  else if ((m = h.match(/^t-(\w+)$/)) && TOOLS.find(x => x.k === m[1])) tool(TOOLS.find(x => x.k === m[1]));
-  else overview();
-  setAbout(h === 'about');
+  else if ((m = h.match(/^m-(\w+)(:compare)?$/)) && mBy(m[1])) method(mBy(m[1]), !!m[2]);
+  else { location.hash = ''; return; }
   scrollTo(0,0);
 }
 addEventListener('hashchange', route);
@@ -167,17 +158,16 @@ document.addEventListener('click', e => {
   if (v) { box.querySelectorAll('[data-view]').forEach(b => b.classList.toggle('on', b === v)); setSpecState({ view: v.dataset.view }); }
 });
 document.addEventListener('click', e => {
-  const f = e.target.closest('[data-f]'); if (f) { filter = f.dataset.f; overview(); }
+  const g = e.target.closest('[data-g]'); if (g) { openGroup = openGroup === g.dataset.g ? null : g.dataset.g; fillSamples(); return; }
+  const b = e.target.closest('[data-menu]'); if (b) { openMenu(b.dataset.menu); return; }
+  if (!e.target.closest('.menu')) closeMenus();
 });
-$('bAbout').onclick = () => {
-  if (!location.hash) { location.hash = 'about'; return; }
-  setAbout(!$('dAbout').classList.contains('open'));
-};
+addEventListener('keydown', e => { if (e.key === 'Escape') closeMenus(); });
 
 /* hover preview on any table row */
 const peek = $('peek'), pimg = peek.querySelector('img');
 document.addEventListener('mousemove', e => {
-  const r = e.target.closest('.list [data-n]');
+  const r = e.target.closest('.menu .list [data-n]');
   if (!r) { peek.classList.remove('on'); return; }
   pimg.src = byN(r.dataset.n).img;
   peek.style.left = (e.clientX + 70) + 'px'; peek.style.top = e.clientY + 'px'; peek.classList.add('on');

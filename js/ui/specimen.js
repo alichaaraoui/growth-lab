@@ -79,6 +79,12 @@ async function draw(cv) {
   } else {
     g.lineWidth = px(1.1); g.strokeStyle = css(tone(at)); g.stroke(last.p);
   }
+  // the colour glow behind the glass: a small copy of the specimen, blurred by CSS
+  const glow = cv.previousElementSibling;
+  if (glow && glow.classList.contains('glow')) {
+    glow.width = Math.max(1, Math.round(W / 6)); glow.height = Math.max(1, Math.round(H / 6));
+    const gg = glow.getContext('2d'); gg.clearRect(0, 0, glow.width, glow.height); gg.drawImage(cv, 0, 0, glow.width, glow.height);
+  }
 }
 
 /* ---------- zoom: wheel / pinch zoom around the pointer, drag to pan, double-click resets ---------- */
