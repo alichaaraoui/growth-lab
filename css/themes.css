@@ -1,0 +1,68 @@
+/* Style studies (switch with ?theme=instrument | glass | notebook). Layouts are untouched. */
+
+/* ============ A · INSTRUMENT: hairlines only, ruler sliders, inverted active states ============ */
+body.t-instrument{--line:#141414}
+.t-instrument .pill,.t-instrument .pill:hover{background:#fff;box-shadow:inset 0 0 0 1px var(--line);color:#141414}
+.t-instrument .pill[aria-expanded=true],.t-instrument .top .pill.nav.here{background:#141414;color:#fff;box-shadow:none}
+.t-instrument .pill .tri{opacity:1}
+.t-instrument .panel,.t-instrument .menu,.t-instrument .simpanel{background:#fff;border-radius:22px;box-shadow:inset 0 0 0 1px var(--line)}
+.t-instrument .h{color:#141414;border-bottom:1px solid var(--line)}
+.t-instrument .simpanel .h{border:0}
+.t-instrument .simpanel .rc,.t-instrument .simpanel .shapes,.t-instrument .simpanel .stains,.t-instrument .simpanel .seg,.t-instrument .stainbox .stains,.t-instrument .stainbox .seg{background:#fff;box-shadow:inset 0 0 0 1px var(--line)}
+.t-instrument .rc-fill{background:none;box-shadow:none}
+.t-instrument .rc-fill::after{right:0;width:1.5px;height:100%;top:0;margin:0;background:#141414;border-radius:0}
+.t-instrument .rc-rng::before{left:0;right:0;top:auto;bottom:0;height:9px;margin:0;
+  background:repeating-linear-gradient(90deg,#141414 0 1px,transparent 1px 12px),repeating-linear-gradient(90deg,#141414 0 1px,transparent 1px 60px);background-size:100% 5px,100% 9px;background-repeat:no-repeat;background-position:bottom,bottom}
+.t-instrument .rc-l,.t-instrument .rc-n{color:#141414;mix-blend-mode:normal}
+.t-instrument .shapes button{color:#141414}
+.t-instrument .shapes button.on,.t-instrument .seg button.on,.t-instrument .filters button.on{background:#141414;color:#fff;box-shadow:none}
+.t-instrument .stains button.on{background:#fff;box-shadow:inset 0 0 0 1px var(--line)}
+.t-instrument .simpanel .acts .pill:not(.open-tool){background:#fff;box-shadow:inset 0 0 0 1px var(--line)}
+.t-instrument .acts .open-tool,.t-instrument .simpanel .acts .open-tool{background:#141414;box-shadow:none}
+.t-instrument .tile,.t-instrument .cell.dish.x,.t-instrument .cell.i,.t-instrument .libthumb,.t-instrument .tile.mini{background:#fff;box-shadow:inset 0 0 0 1px var(--line)}
+.t-instrument .tile::before,.t-instrument .tile::after,.t-instrument .cell.i::before,.t-instrument .cell.i::after,.t-instrument .libthumb::before,.t-instrument .libthumb::after,.t-instrument .tile.mini::before,.t-instrument .tile.mini::after{display:none}
+.t-instrument canvas.glow{display:none}
+.t-instrument #home{background:#fff;box-shadow:inset 0 0 0 1px var(--line)}
+.t-instrument .cell.dish.x{box-shadow:inset 0 0 0 1px rgba(20,20,20,.35)}
+.t-instrument .plab{color:#141414}
+.t-instrument .tag{background:#fff;box-shadow:inset 0 0 0 1px var(--line)}
+
+/* ============ B · GLASS LAB: translucent glass over a soft field of the stain colours ============ */
+body.t-glass{background:
+  radial-gradient(40% 50% at 12% 18%, rgba(169,58,149,.18), transparent 70%),
+  radial-gradient(35% 45% at 88% 30%, rgba(21,128,196,.16), transparent 70%),
+  radial-gradient(45% 50% at 60% 95%, rgba(236,148,103,.18), transparent 70%), #f4f4f6;background-attachment:fixed}
+.t-glass .pill,.t-glass .pill:hover{background:rgba(255,255,255,.5);-webkit-backdrop-filter:blur(14px) saturate(1.4);backdrop-filter:blur(14px) saturate(1.4);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.9), inset 0 0 0 1px rgba(255,255,255,.6), 0 6px 18px -10px rgba(40,20,60,.25)}
+.t-glass .pill[aria-expanded=true],.t-glass .top .pill.nav.here{background:rgba(255,255,255,.85)}
+.t-glass .panel,.t-glass .menu,.t-glass .simpanel{background:rgba(255,255,255,.42);-webkit-backdrop-filter:blur(22px) saturate(1.5);backdrop-filter:blur(22px) saturate(1.5);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.95), inset 0 0 0 1px rgba(255,255,255,.65), 0 24px 60px -30px rgba(40,20,60,.30)}
+.t-glass .simpanel .rc,.t-glass .simpanel .shapes,.t-glass .simpanel .stains,.t-glass .simpanel .seg,.t-glass .stainbox .stains,.t-glass .stainbox .seg{background:rgba(255,255,255,.55);box-shadow:inset 0 0 0 1px rgba(255,255,255,.7)}
+.t-glass .rc-fill,.t-glass .shapes button.on,.t-glass .seg button.on,.t-glass .filters button.on,.t-glass .acts .open-tool,.t-glass .simpanel .acts .open-tool{background:rgba(30,24,40,.78);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.t-glass .simpanel .acts .pill:not(.open-tool){background:rgba(255,255,255,.6)}
+.t-glass .tile,.t-glass .cell.i,.t-glass .libthumb{background:rgba(255,255,255,.35)}
+.t-glass #home{background:rgba(255,255,255,.35);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);box-shadow:inset 0 1px 0 rgba(255,255,255,.95), inset 0 0 0 1px rgba(255,255,255,.6), 0 30px 70px -40px rgba(40,20,60,.35)}
+.t-glass .cell.dish.x{background:rgba(255,255,255,.35)}
+
+/* ============ C · LAB NOTEBOOK: paper, graph grid, ink, serif labels ============ */
+body.t-notebook{background:#f3efe6;background-image:linear-gradient(rgba(60,80,120,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(60,80,120,.07) 1px,transparent 1px);background-size:24px 24px;color:#1d2433}
+.t-notebook .pill,.t-notebook .pill:hover{background:#fbf8f1;box-shadow:inset 0 0 0 1px rgba(29,36,51,.35);color:#1d2433;font-family:Newsreader,Georgia,serif;font-size:13px}
+.t-notebook .pill[aria-expanded=true],.t-notebook .top .pill.nav.here{background:#1d2433;color:#fbf8f1;box-shadow:none}
+.t-notebook .mark{font-family:Newsreader,Georgia,serif;font-weight:500;font-size:15px;letter-spacing:.02em;font-stretch:normal}
+.t-notebook .panel,.t-notebook .menu,.t-notebook .simpanel{background:#fbf8f1;border-radius:6px;box-shadow:inset 0 0 0 1px rgba(29,36,51,.25), 3px 3px 0 rgba(29,36,51,.08)}
+.t-notebook .h{font-family:Newsreader,Georgia,serif;text-transform:none;letter-spacing:0;font-size:14px;font-style:italic;color:#1d2433;border-bottom:1px solid rgba(29,36,51,.3)}
+.t-notebook .simpanel .rc,.t-notebook .simpanel .shapes,.t-notebook .simpanel .stains,.t-notebook .simpanel .seg,.t-notebook .stainbox .stains,.t-notebook .stainbox .seg{background:transparent;border-radius:3px;box-shadow:inset 0 -1px 0 rgba(29,36,51,.3)}
+.t-notebook .rc-fill{background:rgba(29,36,51,.12);box-shadow:none;border-radius:2px}
+.t-notebook .rc-fill::after{background:#1d2433}
+.t-notebook .rc-l,.t-notebook .rc-n{color:#1d2433;mix-blend-mode:normal}
+.t-notebook .shapes button.on,.t-notebook .seg button.on,.t-notebook .filters button.on{background:#1d2433;color:#fbf8f1;border-radius:3px}
+.t-notebook .acts .pill,.t-notebook .simpanel .acts .pill:not(.open-tool){background:#fbf8f1;border-radius:3px;box-shadow:inset 0 0 0 1px rgba(29,36,51,.35)}
+.t-notebook .acts .open-tool,.t-notebook .simpanel .acts .open-tool{background:#1d2433;border-radius:3px;box-shadow:none}
+.t-notebook .tile,.t-notebook .cell.i,.t-notebook .libthumb,.t-notebook .tile.mini{background:#fbf8f1;border-radius:4px;box-shadow:inset 0 0 0 1px rgba(29,36,51,.22), 3px 3px 0 rgba(29,36,51,.06)}
+.t-notebook .tile::before,.t-notebook .tile::after,.t-notebook .cell.i::after,.t-notebook .libthumb::after{display:none}
+.t-notebook canvas.glow{display:none}
+.t-notebook #home{background:transparent;box-shadow:none}
+.t-notebook .cell.dish.x{background:transparent;box-shadow:inset 0 0 0 1px rgba(29,36,51,.25)}
+.t-notebook .cell.i.dish{border-radius:50%;box-shadow:inset 0 0 0 1px rgba(29,36,51,.35)}
+.t-notebook .cell.i.dish::before{display:none}
+.t-notebook .plab{font-family:Newsreader,Georgia,serif;font-size:12px;color:#1d2433;font-style:italic}
