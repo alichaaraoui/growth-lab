@@ -25,7 +25,7 @@ button,a{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text
 
 /* ---------- archive ---------- */
 #shell{padding:8px 8px 40px}
-.top{display:grid;grid-template-columns:2fr 1fr 1fr 1fr 1fr;gap:8px;position:sticky;top:8px;z-index:20}
+.top{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:8px;position:sticky;top:8px;z-index:20}
 .pill{background:var(--pill);border-radius:999px;height:26px;padding:0 14px;display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;white-space:nowrap}
 .pill .tri{font-size:8px;transition:transform .25s}
 .pill[aria-expanded=true] .tri{transform:rotate(180deg)}
@@ -180,3 +180,22 @@ canvas.spec{position:absolute;inset:0;width:100%;height:100%;transition:transfor
 .zoombar button{height:30px;min-width:30px;padding:0 10px;border-radius:999px;background:rgba(255,255,255,.88);backdrop-filter:blur(8px);font-size:13px;text-align:center}
 .zoombar button:hover{background:#fff}
 .zoombar .zk{min-width:52px;color:#777;font-variant-numeric:tabular-nums}
+
+/* nav dropdowns */
+.navwrap{position:relative}
+.top .pill.nav.here{background:#e6e6e6}
+.menu{display:none;position:absolute;top:32px;left:0;width:max(100%,440px);max-height:min(72vh,620px);overflow:auto;z-index:40;
+  background:#f6f6f6;border-radius:18px;padding:14px 16px 16px;box-shadow:0 18px 50px rgba(0,0,0,.10),0 0 0 1px rgba(0,0,0,.04)}
+.menu.open{display:block}
+.menu.right{left:auto;right:0;width:max(100%,360px)}
+.menu .filters{margin-bottom:10px}
+.row.srow{grid-template-columns:34px 1.2fr 1fr}
+.menu .mrow{grid-template-columns:34px 1.6fr 1fr}
+.menu .h:first-child{margin-top:0}
+.modeseg{margin:0}
+.modeseg a{flex:1;height:34px;border-radius:9px;color:#8a8a8a;font-size:13px;display:grid;place-items:center}
+.modeseg a.on{background:#262626;color:#fff}
+@media (max-width:820px){
+  .top{grid-template-columns:1fr 1fr 1fr}.top .brand{grid-column:1/-1}
+  .menu,.menu.right{position:fixed;top:84px;left:8px;right:8px;width:auto;max-height:70vh}
+}

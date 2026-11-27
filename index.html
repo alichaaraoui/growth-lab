@@ -12,11 +12,35 @@
 
 <div id="shell">
 <header class="top">
-  <a class="pill brand" href="#"><span class="mark">GROWTH LAB</span><span>Differential growth · Samples, methods, tools</span></a>
-  <a class="pill nav" data-sec="samples" href="#index">Samples<span class="tri">▼</span></a>
-  <a class="pill nav" data-sec="methods" href="#methods">Methods<span class="tri">▼</span></a>
-  <a class="pill nav" data-sec="tools" href="#tools">Tools<span class="tri">▼</span></a>
-  <button class="pill" id="bAbout" aria-expanded="false">About<span class="tri">▼</span></button>
+  <a class="pill brand" href="#"><span class="mark">GROWTH LAB</span><span>Differential growth · Samples and methods</span></a>
+  <div class="navwrap">
+    <button class="pill nav" data-menu="mSamples" aria-expanded="false">Samples<span class="tri">▼</span></button>
+    <div class="menu" id="mSamples" role="menu">
+      <div class="filters" id="filters"></div>
+      <div class="row srow head"><span>#</span><span>Method</span><span>Start shape</span></div>
+      <div class="list" id="list"></div>
+    </div>
+  </div>
+  <div class="navwrap">
+    <button class="pill nav" data-menu="mMethods" aria-expanded="false">Methods<span class="tri">▼</span></button>
+    <div class="menu" id="mMethods" role="menu">
+      <div class="row mrow head"><span>#</span><span>Method</span><span>In the lab</span></div>
+      <div class="list" id="mlist"></div>
+    </div>
+  </div>
+  <div class="navwrap">
+    <button class="pill nav" data-menu="mAbout" aria-expanded="false">About<span class="tri">▼</span></button>
+    <div class="menu right" id="mAbout">
+      <div class="h">Information</div>
+      <p class="p">Growth Lab studies differential growth, the rule behind coral, brain folds and lettuce leaves. Every pattern here is kept as a sample, grown by the simulator or invented by one of our models. Methods with a live tool run right in the page.</p>
+      <div class="h">Data</div>
+      <div class="lines"><div>2,500 simulator runs</div><div>21 start shapes</div><div>2,000 / 250 / 250 split</div></div>
+      <div class="h">Team</div>
+      <div class="lines"><div>Ali Chaaraoui</div><div>Jay Anupoju</div><div>Dr. Ferdousi, advisor</div></div>
+      <div class="h">Contact</div>
+      <div class="lines"><div>alichaaraoui.com</div></div>
+    </div>
+  </div>
 </header>
 
 <main id="home"></main>
@@ -24,15 +48,7 @@
 <div id="arch" class="hide">
 <main class="wrap">
   <section class="col">
-    <div id="overview" class="col">
-      <div class="panel">
-        <div id="stainBox"></div>
-        <div class="filters" id="filters"></div>
-        <div class="row head"><span>#</span><span>Method</span><span>Start shape</span><span class="c4">Pieces</span><span>Year</span></div>
-        <div class="list" id="list"></div>
-      </div>
-    </div>
-    <div id="pane" class="col hide"></div>
+    <div id="pane" class="col"></div>
     <div class="foot">
       <div class="pill">© 2026 Growth Lab</div>
       <div class="pill">A research project at UNC Charlotte</div>
@@ -40,18 +56,6 @@
   </section>
 
   <section class="col">
-    <div class="drop" id="dAbout"><div>
-      <div class="panel">
-        <div class="h">Information</div>
-        <p class="p">Growth Lab studies differential growth, the rule behind coral, brain folds and lettuce leaves. Every pattern here is kept as a sample, grown by the simulator or invented by one of our models, then logged, measured and compared. The tools we build are published here too.</p>
-        <div class="h">Data</div>
-        <div class="lines"><div>2,500 simulator runs</div><div>21 start shapes</div><div>2,000 / 250 / 250 split</div></div>
-        <div class="h">Team</div>
-        <div class="lines"><div>Ali Chaaraoui</div><div>Jay Anupoju</div><div>Dr. Ferdousi, advisor</div></div>
-        <div class="h">Contact</div>
-        <div class="lines"><div>alichaaraoui.com</div></div>
-      </div>
-    </div>
     <div class="tiles" id="tiles"></div>
   </section>
 </main>
