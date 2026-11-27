@@ -28,7 +28,7 @@ function home(){
     if (c === 'x') h += '<div class="cell x"></div>';
     else if (c === 'g') h += '<div class="cell g x"></div>';
     else { const s = S[ORDER[k++]];
-      h += `<a class="cell i" href="#s${s.n}" aria-label="Sample ${s.n}">${spec(s, null, { stain: MIX_STAIN[(k - 1) % 4], view: s.aged ? MIX_VIEW[mixAged++ % 3] : 'fill' })}<span class="tag">${s.n} · ${M[s.src].name}</span></a>`; }
+      h += `<a class="cell i" href="#s${s.n}" aria-label="Sample ${s.n}">${spec(s, null, { stain: MIX_STAIN[(k - 1) % 4], view: s.aged ? MIX_VIEW[mixAged++ % 2] : 'line' })}<span class="tag">${s.n} · ${M[s.src].name}</span></a>`; }
   }
   $('home').innerHTML = h;
   const cells = [...document.querySelectorAll('.cell.i')];
@@ -38,7 +38,7 @@ function home(){
 /* ---------- helpers ---------- */
 const spec = (s, at, own) => `<canvas class="spec" data-n="${s.n}"${at != null ? ` data-at="${at}"` : ''}${own ? ` data-stain="${own.stain}" data-view="${own.view}"` : ''} role="img" aria-label="Sample ${s.n}"></canvas>`;
 // home grid: every specimen in its own stain and view, so the grid shows the range
-const MIX_STAIN = ['histology', 'microscopy', 'coral', 'magma'], MIX_VIEW = ['fill', 'line', 'overlay'];
+const MIX_STAIN = ['histology', 'microscopy', 'coral', 'magma'], MIX_VIEW = ['line', 'overlay'];   // the landing shows linework only, no filled bodies
 let mixAged = 0;
 const tile = (s, label, href, at) => `<${href ? `a href="${href}"` : 'div'} class="tile">${spec(s, at)}<span class="tag">${label}</span></${href ? 'a' : 'div'}>`;
 const wide = (s, label) => `<div class="tile wide fixed">${spec(s)}<span class="tag">${label}</span></div>`;

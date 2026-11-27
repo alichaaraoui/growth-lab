@@ -59,9 +59,8 @@ async function paint(cv) {
       }
     }
     else if (vw === 'overlay') {
-      // newest saved outline touching this pixel (thickened by a pixel)
-      let gv = 255; for (const j of [i, i - 1, i + 1, i - S, i + S]) if (j >= 0 && j < S * S && G[j] < 255 && G[j] <= lim && (gv === 255 || G[j] > gv)) gv = G[j];
-      if (gv < 255) { c = lut[ageOf(gv)]; a = 225; }
+      // every saved outline at its own fine width, so the stacked lines stay readable
+      if (G[i] < 255 && G[i] <= lim) { c = lut[ageOf(G[i])]; a = 225; }
     }
     else if (at >= 1 ? finalLine : inside(i) && edge()) { c = lut[ageOf(R[i] < 255 ? R[i] : nearR(i))]; a = 255; }
     if (c) { px[i * 4] = c[0]; px[i * 4 + 1] = c[1]; px[i * 4 + 2] = c[2]; px[i * 4 + 3] = a; }
