@@ -23,13 +23,13 @@ const L = [
  'i x x x i x g x x'];
 const ORDER = [0,48,4,33,9,13,22,6,51,16,12];   // 7 simulator runs (aged) + 4 model outputs
 function home(){
-  let k = 0, h = ''; mixAged = 0;
-  for (const row of L) for (const c of row.split(' ')) {
-    if (c === 'x') h += '<div class="cell x"></div>';
-    else if (c === 'g') h += '<div class="cell g x"></div>';
+  // a well plate: column numbers across the top, row letters down the side, every position a dish
+  let k = 0, h = '<div class="plab"></div>' + Array.from({ length: 9 }, (_, i) => `<div class="plab">${i + 1}</div>`).join(''); mixAged = 0;
+  L.forEach((row, r) => { h += `<div class="plab">${'ABCDE'[r]}</div>`; for (const c of row.split(' ')) {
+    if (c === 'x' || c === 'g') h += '<div class="cell dish x"></div>';
     else { const s = S[ORDER[k++]];
-      h += `<a class="cell i" href="#s${s.n}" aria-label="Sample ${s.n}">${spec(s, null, { stain: MIX_STAIN[(k - 1) % 4], view: s.aged ? MIX_VIEW[mixAged++ % 2] : 'line' })}<span class="tag">${s.n} · ${M[s.src].name}</span></a>`; }
-  }
+      h += `<a class="cell i dish" href="#s${s.n}" aria-label="Sample ${s.n}">${spec(s, null, { stain: MIX_STAIN[(k - 1) % 4], view: s.aged ? MIX_VIEW[mixAged++ % 2] : 'line' })}<span class="tag">${s.n} · ${M[s.src].name}</span></a>`; }
+  } });
   $('home').innerHTML = h;
   const cells = [...document.querySelectorAll('.cell.i')];
   cells.forEach((c, i) => setTimeout(() => c.classList.add('on'), 120 + ((i * 7919) % cells.length) * 55));
