@@ -1,0 +1,12 @@
+b005_d011_final.png	circle
+b005_d001_final.png	pentagon
+b005_d003_final.png	star (5-point)
+b005_d014_final.png	cross
+b005_d008_final.png	crescent
+b005_d006_final.png	L-shape
+b005_d002_final.png	hexagon
+b005_d010_final.png	random blob
+b005_d017_final.png	star (8-point)
+b005_d004_final.png	ellipse
+b005_d012_final.png	triangle
+b005_d018_final.png	random polygon

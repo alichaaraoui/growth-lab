@@ -1,0 +1,698 @@
+{
+ "samples": [
+  {
+   "src": "sim",
+   "shape": "circle",
+   "img": "assets/samples/003.png",
+   "run": "b005_d011",
+   "stages": [
+    {
+     "img": "assets/samples/001.png",
+     "label": "Iteration 40"
+    },
+    {
+     "img": "assets/samples/002.png",
+     "label": "Iteration 135"
+    }
+   ],
+   "pieces": null,
+   "n": "01"
+  },
+  {
+   "src": "sim",
+   "shape": "pentagon",
+   "img": "assets/samples/004.png",
+   "run": "b005_d001",
+   "stages": [],
+   "pieces": null,
+   "n": "02"
+  },
+  {
+   "src": "sim",
+   "shape": "star (5-point)",
+   "img": "assets/samples/005.png",
+   "run": "b005_d003",
+   "stages": [],
+   "pieces": null,
+   "n": "03"
+  },
+  {
+   "src": "sim",
+   "shape": "cross",
+   "img": "assets/samples/008.png",
+   "run": "b005_d014",
+   "stages": [
+    {
+     "img": "assets/samples/006.png",
+     "label": "Iteration 40"
+    },
+    {
+     "img": "assets/samples/007.png",
+     "label": "Iteration 80"
+    }
+   ],
+   "pieces": null,
+   "n": "04"
+  },
+  {
+   "src": "sim",
+   "shape": "crescent",
+   "img": "assets/samples/011.png",
+   "run": "b005_d008",
+   "stages": [
+    {
+     "img": "assets/samples/009.png",
+     "label": "Iteration 40"
+    },
+    {
+     "img": "assets/samples/010.png",
+     "label": "Iteration 85"
+    }
+   ],
+   "pieces": null,
+   "n": "05"
+  },
+  {
+   "src": "sim",
+   "shape": "L-shape",
+   "img": "assets/samples/014.png",
+   "run": "b005_d006",
+   "stages": [
+    {
+     "img": "assets/samples/012.png",
+     "label": "Iteration 40"
+    },
+    {
+     "img": "assets/samples/013.png",
+     "label": "Iteration 65"
+    }
+   ],
+   "pieces": null,
+   "n": "06"
+  },
+  {
+   "src": "sim",
+   "shape": "hexagon",
+   "img": "assets/samples/015.png",
+   "run": "b005_d002",
+   "stages": [],
+   "pieces": null,
+   "n": "07"
+  },
+  {
+   "src": "sim",
+   "shape": "random blob",
+   "img": "assets/samples/018.png",
+   "run": "b005_d010",
+   "stages": [
+    {
+     "img": "assets/samples/016.png",
+     "label": "Iteration 40"
+    },
+    {
+     "img": "assets/samples/017.png",
+     "label": "Iteration 130"
+    }
+   ],
+   "pieces": null,
+   "n": "08"
+  },
+  {
+   "src": "sim",
+   "shape": "star (8-point)",
+   "img": "assets/samples/021.png",
+   "run": "b005_d017",
+   "stages": [
+    {
+     "img": "assets/samples/019.png",
+     "label": "Iteration 40"
+    },
+    {
+     "img": "assets/samples/020.png",
+     "label": "Iteration 140"
+    }
+   ],
+   "pieces": null,
+   "n": "09"
+  },
+  {
+   "src": "sim",
+   "shape": "ellipse",
+   "img": "assets/samples/024.png",
+   "run": "b005_d004",
+   "stages": [
+    {
+     "img": "assets/samples/022.png",
+     "label": "Iteration 40"
+    },
+    {
+     "img": "assets/samples/023.png",
+     "label": "Iteration 90"
+    }
+   ],
+   "pieces": null,
+   "n": "10"
+  },
+  {
+   "src": "sim",
+   "shape": "triangle",
+   "img": "assets/samples/027.png",
+   "run": "b005_d012",
+   "stages": [
+    {
+     "img": "assets/samples/025.png",
+     "label": "Iteration 40"
+    },
+    {
+     "img": "assets/samples/026.png",
+     "label": "Iteration 125"
+    }
+   ],
+   "pieces": null,
+   "n": "11"
+  },
+  {
+   "src": "sim",
+   "shape": "random polygon",
+   "img": "assets/samples/030.png",
+   "run": "b005_d018",
+   "stages": [
+    {
+     "img": "assets/samples/028.png",
+     "label": "Iteration 40"
+    },
+    {
+     "img": "assets/samples/029.png",
+     "label": "Iteration 70"
+    }
+   ],
+   "pieces": null,
+   "n": "12"
+  },
+  {
+   "src": "sim",
+   "shape": "heptagon",
+   "img": "assets/samples/033.png",
+   "run": "b031_d083",
+   "stages": [
+    {
+     "img": "assets/samples/031.png",
+     "label": "Iteration 40"
+    },
+    {
+     "img": "assets/samples/032.png",
+     "label": "Iteration 100"
+    }
+   ],
+   "pieces": null,
+   "n": "13"
+  },
+  {
+   "src": "sim",
+   "shape": "octagon",
+   "img": "assets/samples/036.png",
+   "run": "b031_d084",
+   "stages": [
+    {
+     "img": "assets/samples/034.png",
+     "label": "Iteration 40"
+    },
+    {
+     "img": "assets/samples/035.png",
+     "label": "Iteration 100"
+    }
+   ],
+   "pieces": null,
+   "n": "14"
+  },
+  {
+   "src": "sim",
+   "shape": "rectangle",
+   "img": "assets/samples/039.png",
+   "run": "b005_d015",
+   "stages": [
+    {
+     "img": "assets/samples/037.png",
+     "label": "Iteration 40"
+    },
+    {
+     "img": "assets/samples/038.png",
+     "label": "Iteration 120"
+    }
+   ],
+   "pieces": null,
+   "n": "15"
+  },
+  {
+   "src": "sim",
+   "shape": "square",
+   "img": "assets/samples/042.png",
+   "run": "b031_d090",
+   "stages": [
+    {
+     "img": "assets/samples/040.png",
+     "label": "Iteration 40"
+    },
+    {
+     "img": "assets/samples/041.png",
+     "label": "Iteration 100"
+    }
+   ],
+   "pieces": null,
+   "n": "16"
+  },
+  {
+   "src": "sim",
+   "shape": "star (6-point)",
+   "img": "assets/samples/045.png",
+   "run": "b029_d041",
+   "stages": [
+    {
+     "img": "assets/samples/043.png",
+     "label": "Iteration 40"
+    },
+    {
+     "img": "assets/samples/044.png",
+     "label": "Iteration 100"
+    }
+   ],
+   "pieces": null,
+   "n": "17"
+  },
+  {
+   "src": "sim",
+   "shape": "circle",
+   "img": "assets/samples/048.png",
+   "run": "b031_d098",
+   "stages": [
+    {
+     "img": "assets/samples/046.png",
+     "label": "Iteration 40"
+    },
+    {
+     "img": "assets/samples/047.png",
+     "label": "Iteration 100"
+    }
+   ],
+   "pieces": null,
+   "n": "18"
+  },
+  {
+   "src": "sim",
+   "shape": "crescent",
+   "img": "assets/samples/051.png",
+   "run": "b031_d095",
+   "stages": [
+    {
+     "img": "assets/samples/049.png",
+     "label": "Iteration 40"
+    },
+    {
+     "img": "assets/samples/050.png",
+     "label": "Iteration 100"
+    }
+   ],
+   "pieces": null,
+   "n": "19"
+  },
+  {
+   "src": "sim",
+   "shape": "cross",
+   "img": "assets/samples/054.png",
+   "run": "b031_d081",
+   "stages": [
+    {
+     "img": "assets/samples/052.png",
+     "label": "Iteration 40"
+    },
+    {
+     "img": "assets/samples/053.png",
+     "label": "Iteration 100"
+    }
+   ],
+   "pieces": null,
+   "n": "20"
+  },
+  {
+   "src": "v42",
+   "shape": "star (6-point)",
+   "img": "assets/samples/055.png",
+   "run": "",
+   "stages": [],
+   "pieces": 10,
+   "n": "21"
+  },
+  {
+   "src": "v42",
+   "shape": "random polygon",
+   "img": "assets/samples/056.png",
+   "run": "",
+   "stages": [],
+   "pieces": 2,
+   "n": "22"
+  },
+  {
+   "src": "v42",
+   "shape": "pentagon",
+   "img": "assets/samples/057.png",
+   "run": "",
+   "stages": [],
+   "pieces": 10,
+   "n": "23"
+  },
+  {
+   "src": "v42",
+   "shape": "cross",
+   "img": "assets/samples/058.png",
+   "run": "",
+   "stages": [],
+   "pieces": 7,
+   "n": "24"
+  },
+  {
+   "src": "v42",
+   "shape": "ellipse",
+   "img": "assets/samples/059.png",
+   "run": "",
+   "stages": [],
+   "pieces": 6,
+   "n": "25"
+  },
+  {
+   "src": "v42",
+   "shape": "L-shape",
+   "img": "assets/samples/060.png",
+   "run": "",
+   "stages": [],
+   "pieces": 14,
+   "n": "26"
+  },
+  {
+   "src": "v5",
+   "shape": "star (6-point)",
+   "img": "assets/samples/061.png",
+   "run": "",
+   "stages": [],
+   "pieces": 1,
+   "n": "27"
+  },
+  {
+   "src": "v5",
+   "shape": "random polygon",
+   "img": "assets/samples/062.png",
+   "run": "",
+   "stages": [],
+   "pieces": 7,
+   "n": "28"
+  },
+  {
+   "src": "v5",
+   "shape": "pentagon",
+   "img": "assets/samples/063.png",
+   "run": "",
+   "stages": [],
+   "pieces": 7,
+   "n": "29"
+  },
+  {
+   "src": "v5",
+   "shape": "cross",
+   "img": "assets/samples/064.png",
+   "run": "",
+   "stages": [],
+   "pieces": 12,
+   "n": "30"
+  },
+  {
+   "src": "v5",
+   "shape": "ellipse",
+   "img": "assets/samples/065.png",
+   "run": "",
+   "stages": [],
+   "pieces": 2,
+   "n": "31"
+  },
+  {
+   "src": "v5",
+   "shape": "L-shape",
+   "img": "assets/samples/066.png",
+   "run": "",
+   "stages": [],
+   "pieces": 1,
+   "n": "32"
+  },
+  {
+   "src": "mask",
+   "shape": "star (6-point)",
+   "img": "assets/samples/067.png",
+   "run": "",
+   "stages": [],
+   "pieces": 2,
+   "n": "33"
+  },
+  {
+   "src": "mask",
+   "shape": "random polygon",
+   "img": "assets/samples/068.png",
+   "run": "",
+   "stages": [],
+   "pieces": 9,
+   "n": "34"
+  },
+  {
+   "src": "mask",
+   "shape": "pentagon",
+   "img": "assets/samples/069.png",
+   "run": "",
+   "stages": [],
+   "pieces": 16,
+   "n": "35"
+  },
+  {
+   "src": "mask",
+   "shape": "cross",
+   "img": "assets/samples/070.png",
+   "run": "",
+   "stages": [],
+   "pieces": 32,
+   "n": "36"
+  },
+  {
+   "src": "mask",
+   "shape": "ellipse",
+   "img": "assets/samples/071.png",
+   "run": "",
+   "stages": [],
+   "pieces": 20,
+   "n": "37"
+  },
+  {
+   "src": "mask",
+   "shape": "L-shape",
+   "img": "assets/samples/072.png",
+   "run": "",
+   "stages": [],
+   "pieces": 2,
+   "n": "38"
+  },
+  {
+   "src": "rep",
+   "shape": "star (6-point)",
+   "img": "assets/samples/073.png",
+   "run": "",
+   "stages": [],
+   "pieces": 1,
+   "n": "39"
+  },
+  {
+   "src": "rep",
+   "shape": "random polygon",
+   "img": "assets/samples/074.png",
+   "run": "",
+   "stages": [],
+   "pieces": 3,
+   "n": "40"
+  },
+  {
+   "src": "rep",
+   "shape": "pentagon",
+   "img": "assets/samples/075.png",
+   "run": "",
+   "stages": [],
+   "pieces": 1,
+   "n": "41"
+  },
+  {
+   "src": "rep",
+   "shape": "cross",
+   "img": "assets/samples/076.png",
+   "run": "",
+   "stages": [],
+   "pieces": 15,
+   "n": "42"
+  },
+  {
+   "src": "rep",
+   "shape": "ellipse",
+   "img": "assets/samples/077.png",
+   "run": "",
+   "stages": [],
+   "pieces": 20,
+   "n": "43"
+  },
+  {
+   "src": "rep",
+   "shape": "L-shape",
+   "img": "assets/samples/078.png",
+   "run": "",
+   "stages": [],
+   "pieces": 1,
+   "n": "44"
+  },
+  {
+   "src": "kept",
+   "shape": "random code",
+   "img": "assets/samples/079.png",
+   "run": "v5_051",
+   "stages": [],
+   "pieces": 1,
+   "n": "45"
+  },
+  {
+   "src": "kept",
+   "shape": "random code",
+   "img": "assets/samples/080.png",
+   "run": "v5_094",
+   "stages": [],
+   "pieces": 1,
+   "n": "46"
+  },
+  {
+   "src": "kept",
+   "shape": "random code",
+   "img": "assets/samples/081.png",
+   "run": "v5_109",
+   "stages": [],
+   "pieces": 1,
+   "n": "47"
+  },
+  {
+   "src": "kept",
+   "shape": "random code",
+   "img": "assets/samples/082.png",
+   "run": "v5_171",
+   "stages": [],
+   "pieces": 1,
+   "n": "48"
+  },
+  {
+   "src": "g65",
+   "shape": "star (5-point)",
+   "img": "assets/samples/083.png",
+   "run": "",
+   "stages": [],
+   "pieces": null,
+   "n": "49"
+  },
+  {
+   "src": "g65",
+   "shape": "rectangle",
+   "img": "assets/samples/084.png",
+   "run": "",
+   "stages": [],
+   "pieces": null,
+   "n": "50"
+  },
+  {
+   "src": "g65",
+   "shape": "star (6-point)",
+   "img": "assets/samples/085.png",
+   "run": "",
+   "stages": [],
+   "pieces": null,
+   "n": "51"
+  },
+  {
+   "src": "g65",
+   "shape": "random points",
+   "img": "assets/samples/086.png",
+   "run": "",
+   "stages": [],
+   "pieces": null,
+   "n": "52"
+  },
+  {
+   "src": "g65",
+   "shape": "circle",
+   "img": "assets/samples/087.png",
+   "run": "",
+   "stages": [],
+   "pieces": null,
+   "n": "53"
+  },
+  {
+   "src": "g65",
+   "shape": "cross",
+   "img": "assets/samples/088.png",
+   "run": "",
+   "stages": [],
+   "pieces": null,
+   "n": "54"
+  },
+  {
+   "src": "g65",
+   "shape": "star (8-point)",
+   "img": "assets/samples/089.png",
+   "run": "",
+   "stages": [],
+   "pieces": null,
+   "n": "55"
+  },
+  {
+   "src": "g65",
+   "shape": "random polygon",
+   "img": "assets/samples/090.png",
+   "run": "",
+   "stages": [],
+   "pieces": null,
+   "n": "56"
+  }
+ ],
+ "methods": {
+  "sim": {
+   "name": "Simulator",
+   "by": "Ali Chaaraoui & Jay Anupoju",
+   "desc": "Final state of a differential growth simulator run started from a {s}. The line lengthens, pushes against itself and folds until it fills the dish."
+  },
+  "v42": {
+   "name": "v4.2 prior",
+   "by": "Ali Chaaraoui & Jay Anupoju",
+   "desc": "Invented by the v4.2 CVAE from its own learned prior for a {s} start. The model draws the filled inside of the shape; broken-off pieces are counted."
+  },
+  "v5": {
+   "name": "V5 prior",
+   "by": "Ali Chaaraoui & Jay Anupoju",
+   "desc": "The V5 prior writes the code grid square by square, then the v4.2 decoder draws a {s}."
+  },
+  "mask": {
+   "name": "Masked prior",
+   "by": "Ali Chaaraoui & Jay Anupoju",
+   "desc": "The masked prior fills the whole code grid in a few passes: much faster than V5 (0.23 s vs 3.27 s per pattern) but more broken. Start shape: {s}."
+  },
+  "rep": {
+   "name": "Masked + repair",
+   "by": "Ali Chaaraoui & Jay Anupoju",
+   "desc": "Masked prior output after repair passes, which refill the squares under broken-off pieces. Start shape: {s}."
+  },
+  "kept": {
+   "name": "V5 prior, kept",
+   "by": "Ali Chaaraoui & Jay Anupoju",
+   "desc": "An invented V5 pattern that passed the generate-and-filter check: one clean closed line."
+  },
+  "g65": {
+   "name": "V6.5 growth net",
+   "by": "Ali Chaaraoui & Jay Anupoju",
+   "desc": "Grown step by step by the V6.5 growth network, trained on images only, from a {s} start. No simulator involved."
+  }
+ }
+}

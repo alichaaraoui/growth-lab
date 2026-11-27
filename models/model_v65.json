@@ -1,0 +1,17 @@
+{
+ "label": "V6.5 growth network (images only, width 48)",
+ "onnx": "v6_5.onnx",
+ "iters_per_step": 16,
+ "n_params": 0,
+ "size": 256,
+ "window": 36,
+ "inputs": [
+  "fill",
+  "prev"
+ ],
+ "output": "logits",
+ "check": {
+  "max_abs_diff": 0.0005445480346679688,
+  "pixels_agree": 1.0
+ }
+}

@@ -1,0 +1,4 @@
+tools/.thick/
+.DS_Store
+tools/v65_export/*.zip
+tools/v65_export/v65_part_*
