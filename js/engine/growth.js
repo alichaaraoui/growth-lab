@@ -38,7 +38,7 @@ export class DifferentialGrowth {
 
   /** Replace the curve. `points` is [{x, y}, ...] in curve order. */
   seed(points, closed = true) {
-    this.nodes = points.map((p) => ({ x: p.x, y: p.y }));
+    this.nodes = points.map((p) => ({ x: p.x, y: p.y, b: 0 }));   // b = iteration the node was born (Growth Lab: colour by age)
     this.closed = closed;
     this.iteration = 0;
   }
@@ -90,7 +90,7 @@ export class DifferentialGrowth {
       if (distance(nodes[i], next) >= maxDistance) {
         // Appending the node first and the midpoint second puts the new node
         // in the right place with no insertion index to compute.
-        out.push({ x: (nodes[i].x + next.x) / 2, y: (nodes[i].y + next.y) / 2 });
+        out.push({ x: (nodes[i].x + next.x) / 2, y: (nodes[i].y + next.y) / 2, b: this.iteration });
       }
     }
     this.nodes = out;

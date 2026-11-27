@@ -2,6 +2,9 @@
 // one step (16 simulator iterations) at a time. Images only: input = the shape now and one
 // step ago, output = the shape one step later. Drawn as a black line in the Growth Lab look.
 import * as S from '../engine/v6sim.js';
+import { rangeRow, bindRows, syncRow } from '../ui/controls.js';
+import { SHAPES, shapePicker, onPick, setPicked } from '../ui/shapes.js';
+import { stainPicker, onStain, applySlide, rampCSS, rampLUT, rampRGB, DEFAULT_STAIN, STAINS } from '../ui/stains.js';
 
 const R = S.RES, N = R * R, MAX_STEPS = 200;
 let worker = null, ready = null, jobs = new Map(), jobId = 0, ep = '', META = { iters_per_step: 16 };
@@ -106,41 +109,23 @@ function touchesEdge(fill, m = 3) {
   return false;
 }
 
-/* ---------- start shapes (world units; the canvas spans +/-54, same scale as training) ---------- */
-const ring = (n, f) => Array.from({ length: n }, (_, i) => f(i * 2 * Math.PI / n));
-const poly = (n, r, rot = -Math.PI / 2) => ring(n, a => [r * Math.cos(a + rot), r * Math.sin(a + rot)]);
-const star = (k, r1, r2) => ring(2 * k, a => { const i = Math.round(a / (Math.PI / k)), r = i % 2 ? r2 : r1; return [r * Math.cos(a - Math.PI / 2), r * Math.sin(a - Math.PI / 2)]; });
-function crescent() {
-  const out = [], d = Math.PI / 180;
-  for (let t = 36; t <= 324; t += 12) out.push([18 * Math.cos(t * d), 18 * Math.sin(t * d)]);
-  for (let t = 305; t >= 55; t -= 12) out.push([7 + 13 * Math.cos(t * d), 13 * Math.sin(t * d)]);
-  return out;
-}
-const SHAPES = {
-  Circle: poly(24, 16), Ellipse: ring(24, a => [21 * Math.cos(a), 11 * Math.sin(a)]), Triangle: poly(3, 19),
-  Square: [[-14, -14], [14, -14], [14, 14], [-14, 14]], Rectangle: [[-21, -10], [21, -10], [21, 10], [-21, 10]],
-  Pentagon: poly(5, 18), Hexagon: poly(6, 18), Heptagon: poly(7, 18), Octagon: poly(8, 18, -Math.PI / 8),
-  'Star 5': star(5, 20, 8), 'Star 6': star(6, 20, 10), 'Star 8': star(8, 20, 11),
-  Cross: [[-5, -18], [5, -18], [5, -5], [18, -5], [18, 5], [5, 5], [5, 18], [-5, 18], [-5, 5], [-18, 5], [-18, -5], [-5, -5]],
-  'L-shape': [[-14, -19], [-4, -19], [-4, 8], [16, 8], [16, 18], [-14, 18]],
-  Crescent: crescent(),
-  Blob: ring(32, a => { const r = 16 + 3 * Math.sin(3 * a) + 2 * Math.cos(5 * a + 1); return [r * Math.cos(a), r * Math.sin(a)]; }),
-};
-
 export function mountNeural(panel, host, opts = {}) {
   const CMP = !!opts.compare;   // M4: grow the real simulator beside the network from the same start
   let startPts = null, simGen = null, curve = null, hist = [], view = -1, viewField = null;
   let alive = true, mode = 'Circle', state = 'input', run = 0, stepMs = 420;
   let points = [], stroke = null, fill = null, prev = null, step = 0, msAvg = 0, done = '';
   let fieldA = null, fieldB = null, t0 = 0, raf = 0, loaded = false;
+  let stain = DEFAULT_STAIN, viewMode = 'line', born = null, segHist = [], ageKey = '';
+  const ageCv = document.createElement('canvas'); ageCv.width = ageCv.height = R; const ageG = ageCv.getContext('2d'), ageImg = ageG.createImageData(R, R);
 
   panel.innerHTML = `
-    <div class="h">Start</div>
-    <div class="chips" id="nnShapes">${Object.keys(SHAPES).map(k => `<button data-nn="${k}">${k}</button>`).join('')}<button data-nn="Points">Points</button><button data-nn="Draw">Draw</button><button data-nn="Random">Random</button></div>
+    ${shapePicker('nnShape', Object.keys(SHAPES).map(k => ({ value: k, label: k, pts: SHAPES[k] }))
+      .concat([{ value: 'Points', label: 'Place points', special: 'points' }, { value: 'Draw', label: 'Draw your own', special: 'draw' }, { value: 'Random', label: 'Random', special: 'random' }]), 'Circle')}
+    ${stainPicker(stain, ['line', 'fill', 'overlay'], viewMode)}
     <div class="h">Playback</div>
-    <div class="ctl"><span></span><span>Speed</span><input type="range" min="0.25" max="3" step="0.25" value="1" id="nnSpeed"><output>1×</output></div>
-    ${CMP ? '<div class="ctl"><span></span><span>Stage</span><input type="range" min="0" max="0" step="1" value="0" id="nnScrub"><output>0</output></div>' : ''}
-    <div class="h">Readout</div>
+    ${rangeRow({ id: 'nnSpeed', label: 'Speed', min: 0.25, max: 3, step: 0.25, value: 1, suffix: '×' })}
+    ${CMP ? rangeRow({ id: 'nnScrub', label: 'Stage', min: 0, max: 0, step: 1, value: 0, dp: 0 }) : ''}
+    <div class="h ro">Readout</div>
     <dl><dt>Step:</dt><dd id="nnStep">0</dd><dt>Simulator iterations:</dt><dd id="nnIters">0</dd><dt>Time per step:</dt><dd id="nnMs">—</dd><dt>Runs on:</dt><dd id="nnEp">—</dd></dl>
     <div class="acts">
       <button class="pill open-tool" id="nnGrow">Grow</button>
@@ -170,12 +155,30 @@ export function mountNeural(panel, host, opts = {}) {
     ctx.clearRect(0, 0, cv.width, cv.height);
     const s = k(), [ox, oy] = off(), d = devicePixelRatio || 1;
     ctx.save(); ctx.translate(ox, oy);
-    ctx.strokeStyle = '#111'; ctx.fillStyle = '#111'; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+    const cols = rampCSS(stain, 24), lw = 1.5 * d, at = view >= 0 ? view : step;
+    ctx.strokeStyle = cols[20]; ctx.fillStyle = cols[20]; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
     const v = view >= 0 ? viewField : field();
     if (v) {
-      const segs = trace(v); ctx.lineWidth = 1.5 * d; ctx.beginPath();
-      for (let i = 0; i < segs.length; i += 4) { ctx.moveTo(segs[i] * s, segs[i + 1] * s); ctx.lineTo(segs[i + 2] * s, segs[i + 3] * s); }
-      ctx.stroke();
+      if (viewMode === 'fill') { paintAge(at); ctx.drawImage(ageCv, 0, 0, R * s, R * s); }
+      if (viewMode === 'overlay') {
+        ctx.globalAlpha = 0.6; ctx.lineWidth = lw * 0.75;
+        for (let j = 0; j <= Math.min(at, segHist.length - 1); j++) {
+          const sg = segHist[j]; ctx.strokeStyle = cols[Math.round(23 * j / Math.max(1, at))]; ctx.beginPath();
+          for (let i = 0; i < sg.length; i += 4) { ctx.moveTo(sg[i] * s, sg[i + 1] * s); ctx.lineTo(sg[i + 2] * s, sg[i + 3] * s); }
+          ctx.stroke();
+        }
+        ctx.globalAlpha = 1;
+      }
+      // the outline, each piece coloured by the step its pixels first filled: old growth -> new growth
+      const segs = trace(v), paths = Array.from({ length: 24 }, () => new Path2D());
+      for (let i = 0; i < segs.length; i += 4) {
+        const mx = (segs[i] + segs[i + 2]) / 2, my = (segs[i + 1] + segs[i + 3]) / 2;
+        let b = Infinity; const x0 = Math.floor(mx), y0 = Math.floor(my);
+        for (let dy = 0; dy <= 1; dy++) for (let dx = 0; dx <= 1; dx++) { const x = x0 + dx, y = y0 + dy; if (x >= 0 && y >= 0 && x < R && y < R && born[y * R + x] < b) b = born[y * R + x]; }
+        const kk = b === Infinity ? 23 : Math.round(23 * Math.min(1, b / Math.max(1, at)));
+        paths[kk].moveTo(segs[i] * s, segs[i + 1] * s); paths[kk].lineTo(segs[i + 2] * s, segs[i + 3] * s);
+      }
+      ctx.lineWidth = lw; paths.forEach((p, j) => { ctx.strokeStyle = cols[j]; ctx.stroke(p); });
     } else if (mode === 'Points') {
       for (const p of points) { ctx.beginPath(); ctx.arc(toPx(p[0]) * s, toPx(p[1]) * s, 3 * d, 0, 7); ctx.fill(); }
       if (points.length >= 3) { const o = S.orderPoints(points); ctx.lineWidth = 1 * d; ctx.setLineDash([4 * d, 4 * d]); ctx.beginPath(); o.forEach((p, i) => (i ? ctx.lineTo : ctx.moveTo).call(ctx, toPx(p[0]) * s, toPx(p[1]) * s)); ctx.closePath(); ctx.stroke(); }
@@ -187,10 +190,29 @@ export function mountNeural(panel, host, opts = {}) {
       ctx2.clearRect(0, 0, cv2.width, cv2.height);
       const c = view >= 0 ? hist[view].curve : curve;
       if (c && c.length > 2) {
-        ctx2.save(); ctx2.translate(ox, oy); ctx2.strokeStyle = '#111'; ctx2.lineWidth = 1.5 * d; ctx2.lineJoin = 'round'; ctx2.beginPath();
-        c.forEach((p, i) => (i ? ctx2.lineTo : ctx2.moveTo).call(ctx2, toPx(p[0]) * s, toPx(p[1]) * s)); ctx2.closePath(); ctx2.stroke(); ctx2.restore();
+        const pathOf = cc => { const P = new Path2D(); cc.forEach((p, i) => (i ? P.lineTo : P.moveTo).call(P, toPx(p[0]) * s, toPx(p[1]) * s)); P.closePath(); return P; };
+        ctx2.save(); ctx2.translate(ox, oy); ctx2.lineJoin = 'round';
+        if (viewMode === 'overlay') {
+          ctx2.globalAlpha = 0.6; ctx2.lineWidth = lw * 0.75;
+          for (let j = 0; j <= Math.min(at, hist.length - 1); j++) { ctx2.strokeStyle = cols[Math.round(23 * j / Math.max(1, at))]; ctx2.stroke(pathOf(hist[j].curve)); }
+          ctx2.globalAlpha = 1;
+        }
+        const P = pathOf(c);
+        if (viewMode === 'fill') { const [r, g, b] = rampRGB(stain, 0.8); ctx2.fillStyle = `rgba(${r},${g},${b},0.55)`; ctx2.fill(P); }
+        ctx2.strokeStyle = cols[16]; ctx2.lineWidth = lw; ctx2.stroke(P); ctx2.restore();
       }
     }
+  }
+  // the body, each pixel coloured by the step it first filled (cached per stage and stain)
+  function paintAge(at) {
+    const key = `${at}|${stain}|${view}|${step}`; if (key === ageKey) return; ageKey = key;
+    const f = view >= 0 ? hist[view].fill : fill, lut = rampLUT(stain), px = ageImg.data;
+    for (let i = 0; i < N; i++) {
+      if (!f || !f[i]) { px[i * 4 + 3] = 0; continue; }
+      const c = lut[Math.round(255 * Math.min(1, born[i] / Math.max(1, at)))];
+      px[i * 4] = c[0]; px[i * 4 + 1] = c[1]; px[i * 4 + 2] = c[2]; px[i * 4 + 3] = 215;
+    }
+    ageG.putImageData(ageImg, 0, 0);
   }
   function loop() { if (!alive) return; draw(); raf = requestAnimationFrame(loop); }
 
@@ -208,7 +230,7 @@ export function mountNeural(panel, host, opts = {}) {
       const at = view >= 0 ? view : step, it = (at * (META.iters_per_step || 16)).toLocaleString();
       if (loaded && state !== 'input' && !done || view >= 0) tag.textContent = `V6.5 growth network · step ${at}`;
       tag2.textContent = `Simulator · ${it} iterations`;
-      const sc = q('#nnScrub'); sc.max = Math.max(0, hist.length - 1); sc.value = at; sc.nextElementSibling.textContent = at; sc.disabled = state === 'growing';
+      const sc = q('#nnScrub'); sc.max = Math.max(0, hist.length - 1); sc.value = at; sc.disabled = state === 'growing'; syncRow(sc);
     }
   }
 
@@ -216,7 +238,9 @@ export function mountNeural(panel, host, opts = {}) {
     run++; state = 'input'; step = 0; done = ''; msAvg = 0;
     fill = pts ? S.renderFill(pts) : null; prev = fill;
     fieldA = null; fieldB = fill ? sdf(fill) : null; t0 = 0;
-    startPts = pts; view = -1; hist = []; curve = pts;
+    startPts = pts; view = -1; hist = []; curve = pts; ageKey = '';
+    born = new Float32Array(N).fill(Infinity); if (fill) for (let i = 0; i < N; i++) if (fill[i]) born[i] = 0;
+    segHist = fieldB ? [trace(fieldB)] : [];
     if (CMP && pts) { simGen = S.grow(pts.map(p => [p[0], p[1]]), META.iters_per_step || 16); hist.push({ fill: Uint8Array.from(fill), curve: pts }); }
     readout();
   }
@@ -246,6 +270,8 @@ export function mountNeural(panel, host, opts = {}) {
       prev = fill; fill = next; step++;
       if (CMP) { curve = simGen.next().value; hist.push({ fill: Uint8Array.from(fill), curve }); }
       fieldA = field() || fieldB; fieldB = sdf(fill); t0 = performance.now();
+      for (let i = 0; i < N; i++) if (fill[i] && born[i] === Infinity) born[i] = step;
+      segHist.push(trace(fieldB));
       readout();
       if (!fill.some(v => v)) { done = 'The shape vanished'; state = 'paused'; }
       else if (touchesEdge(fill)) { done = `Reached the edge · step ${step}`; state = 'paused'; }
@@ -258,8 +284,11 @@ export function mountNeural(panel, host, opts = {}) {
   }
 
   /* ---------- events ---------- */
-  panel.addEventListener('click', e => { const b = e.target.closest('[data-nn]'); if (b) choose(b.dataset.nn); });
-  q('#nnSpeed').addEventListener('input', e => { const v = +e.target.value; stepMs = 420 / v; e.target.nextElementSibling.textContent = v + '×'; });
+  bindRows(panel);
+  host.querySelectorAll('.simtile').forEach(t => applySlide(t, stain));
+  onStain(panel, ({ stain: st, view: v }) => { if (st) { stain = st; ageKey = ''; host.querySelectorAll('.simtile').forEach(t => applySlide(t, st)); } if (v) { viewMode = v; } });
+  onPick(q('#nnShape'), v => choose(v));
+  q('#nnSpeed').addEventListener('input', e => { const v = +e.target.value; stepMs = 420 / v; });
   q('#nnGrow').onclick = () => { if (!loaded || done) return; if (state === 'growing') { state = 'paused'; readout(); } else grow(); };
   q('#nnStepBtn').onclick = () => { if (!loaded || done || state === 'growing') return; grow(true); };
   q('#nnReset').onclick = () => choose(mode);
@@ -271,10 +300,9 @@ export function mountNeural(panel, host, opts = {}) {
   q('#nnSave').onclick = () => {
     if (!fieldB) return;
     const out = document.createElement('canvas'); out.width = out.height = 2048;
-    const g = out.getContext('2d'), s = 2048 / R, segs = trace(fieldB);
-    g.fillStyle = '#fff'; g.fillRect(0, 0, 2048, 2048); g.lineWidth = 4; g.lineCap = 'round'; g.strokeStyle = '#111'; g.beginPath();
-    for (let i = 0; i < segs.length; i += 4) { g.moveTo(segs[i] * s, segs[i + 1] * s); g.lineTo(segs[i + 2] * s, segs[i + 3] * s); }
-    g.stroke();
+    const g = out.getContext('2d'), sz = Math.min(cv.width, cv.height), [ox, oy] = off();
+    g.fillStyle = STAINS[stain].slide; g.fillRect(0, 0, 2048, 2048);
+    g.drawImage(cv, ox, oy, sz, sz, 0, 0, 2048, 2048);
     const a = document.createElement('a'); a.download = `growth-lab-v65-${mode.replace(/\W+/g, '-').toLowerCase()}-step${step}.png`; a.href = out.toDataURL('image/png'); a.click();
   };
 

@@ -1,5 +1,8 @@
 // Live CVAE v4.2: pick a start shape and growth stage, the network invents a pattern.
 // Same network, inputs and one-line cleanup as the cvae-growth app; drawn in the Growth Lab look.
+import { rangeRow, bindRows } from '../ui/controls.js';
+import { shapePicker, onPick, CVAE_ICON } from '../ui/shapes.js';
+import { stainPicker, onStain, applySlide, rampCSS, rampLUT, rampRGB, DEFAULT_STAIN, STAINS } from '../ui/stains.js';
 
 let META = null, worker = null, ready = null, jobs = new Map(), jobId = 0, ep = '';
 const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
@@ -80,7 +83,7 @@ function oneLine(logits) {
   // a smooth field for the outline: the network's own logits where the cleanup kept them
   const L = 6, v = new Float32Array(N);
   for (let i = 0; i < N; i++) { const x = out[i] === m[i] ? -logits[i] : out[i] ? -L : L; v[i] = Math.max(-L, Math.min(L, x)); }
-  return { field: v, pieces: id };
+  return { field: v, pieces: id, mask: out };
 }
 
 /* marching squares at 0 -> segments in pixel units */
@@ -97,17 +100,43 @@ function trace(v) {
   }
   return segs;
 }
-function paint(cv, segs, width) {
+// spec = { segs, mask?, born?, mode: 'line'|'fill'|'overlay', overlays?: [[segs, stage]], stain, color? }
+// born = per pixel, the earliest growth stage (0..1) at which it is filled: colours the line / body by age
+function paint(cv, spec, width) {
   if (!META) return;
   const r = cv.getBoundingClientRect(), d = devicePixelRatio || 1;
   cv.width = Math.round(r.width * d); cv.height = Math.round(r.height * d);
-  const g = cv.getContext('2d'), k = 0.86 * Math.min(cv.width, cv.height) / META.size;
+  const g = cv.getContext('2d'), R = META.size, k = 0.86 * Math.min(cv.width, cv.height) / R;
   g.clearRect(0, 0, cv.width, cv.height);
-  if (!segs) return;
-  g.save(); g.translate((cv.width - META.size * k) / 2, (cv.height - META.size * k) / 2);
-  g.lineWidth = width * d; g.lineCap = 'round'; g.strokeStyle = '#111'; g.beginPath();
-  for (let i = 0; i < segs.length; i += 4) { g.moveTo(segs[i] * k, segs[i + 1] * k); g.lineTo(segs[i + 2] * k, segs[i + 3] * k); }
-  g.stroke(); g.restore();
+  if (!spec || !spec.segs) return;
+  const cols = rampCSS(spec.stain, 24), seg = (P, sg, i) => { P.moveTo(sg[i] * k, sg[i + 1] * k); P.lineTo(sg[i + 2] * k, sg[i + 3] * k); };
+  g.save(); g.translate((cv.width - R * k) / 2, (cv.height - R * k) / 2); g.lineCap = 'round';
+  if (spec.mode === 'fill' && spec.mask) {
+    const img = new ImageData(R, R), lut = rampLUT(spec.stain);
+    for (let i = 0; i < R * R; i++) if (spec.mask[i]) {
+      const c = spec.born ? lut[Math.round(255 * Math.min(1, spec.born[i]))] : rampRGB(spec.stain, 0.8);
+      img.data.set([c[0], c[1], c[2], 215], i * 4);
+    }
+    const o = document.createElement('canvas'); o.width = o.height = R; o.getContext('2d').putImageData(img, 0, 0);
+    g.drawImage(o, 0, 0, R * k, R * k);
+  }
+  if (spec.mode === 'overlay' && spec.overlays) {
+    g.globalAlpha = 0.65; g.lineWidth = width * d * 0.8;
+    for (const [sg, st] of spec.overlays) { const P = new Path2D(); for (let i = 0; i < sg.length; i += 4) seg(P, sg, i); g.strokeStyle = cols[Math.round(23 * st)]; g.stroke(P); }
+    g.globalAlpha = 1;
+  }
+  const paths = Array.from({ length: 24 }, () => new Path2D()), sg = spec.segs;
+  for (let i = 0; i < sg.length; i += 4) {
+    let kk = spec.color ?? 23;
+    if (spec.born && spec.color == null) {
+      const x = Math.floor((sg[i] + sg[i + 2]) / 2), y = Math.floor((sg[i + 1] + sg[i + 3]) / 2); let b = 1;
+      for (let dy = 0; dy <= 1; dy++) for (let dx = 0; dx <= 1; dx++) { const j = (y + dy) * R + x + dx; if (j >= 0 && j < R * R && spec.born[j] < b) b = spec.born[j]; }
+      kk = Math.round(23 * b);
+    }
+    seg(paths[kk], sg, i);
+  }
+  g.lineWidth = width * d; paths.forEach((P, j) => { g.strokeStyle = cols[j]; g.stroke(P); });
+  g.restore();
 }
 
 const cap = s => s[0].toUpperCase() + s.slice(1);
@@ -115,14 +144,15 @@ const cap = s => s[0].toUpperCase() + s.slice(1);
 export function mountCVAE(panel, host) {
   let alive = true, shape = 'circle', stage = 1, temp = 0.4, seed = 1 + Math.floor(Math.random() * 99999);
   let main = null, strip = [], ms = 0, pieces = 0, token = 0;
+  let stain = DEFAULT_STAIN, viewMode = 'line', mainMask = null, stripMasks = [], born = null;
 
   panel.innerHTML = `
-    <div class="h">Start shape</div>
-    <div class="chips" id="cvShapes"><span style="color:#999">Loading the model…</span></div>
+    <div id="cvPick"><div class="h">Shape · <span class="pick-name">Loading the model…</span></div><div class="shapes"></div></div>
+    ${stainPicker(stain, ['line', 'fill', 'overlay'], viewMode)}
     <div class="h">Pattern</div>
-    <div class="ctl"><span></span><span>Growth stage</span><input type="range" min="0.05" max="1" step="0.01" value="1" id="cvStage"><output>1</output></div>
-    <div class="ctl"><span></span><span>Randomness</span><input type="range" min="0" max="1" step="0.01" value="0.4" id="cvTemp"><output>0.4</output></div>
-    <div class="h">Readout</div>
+    ${rangeRow({ id: 'cvStage', label: 'Growth stage', min: 0.05, max: 1, step: 0.01, value: 1 })}
+    ${rangeRow({ id: 'cvTemp', label: 'Randomness', min: 0, max: 1, step: 0.01, value: 0.4 })}
+    <div class="h ro">Readout</div>
     <dl><dt>Code:</dt><dd id="cvSeed">—</dd><dt>Pieces:</dt><dd id="cvPieces">—</dd><dt>Time:</dt><dd id="cvMs">—</dd><dt>Runs on:</dt><dd id="cvEp">—</dd></dl>
     <div class="acts">
       <button class="pill open-tool" id="cvNew">New pattern</button>
@@ -133,6 +163,7 @@ export function mountCVAE(panel, host) {
     <div class="strip">${[0, 1, 2, 3, 4, 5].map(() => `<div class="tile mini"><canvas></canvas><span></span></div>`).join('')}</div>`;
   const q = s => panel.querySelector(s), mainCv = host.querySelector('.simtile canvas'), tag = host.querySelector('#cvTag');
   const minis = [...host.querySelectorAll('.mini')];
+  bindRows(panel);
 
   function readout(busy) {
     q('#cvSeed').textContent = seed;
@@ -142,7 +173,18 @@ export function mountCVAE(panel, host) {
     tag.textContent = busy ? 'Thinking…' : `${cap(shape)} · stage ${stage.toFixed(2)}`;
     panel.querySelectorAll('[data-cv]').forEach(b => b.classList.toggle('on', b.dataset.cv === shape));
   }
-  const redraw = () => { paint(mainCv, main, 1.6); minis.forEach((m, i) => paint(m.querySelector('canvas'), strip[i], 1)); };
+  const G = () => META.grow_stages;
+  const mainSpec = () => main && { segs: main, mask: mainMask, born, mode: viewMode, stain,
+    overlays: strip.map((sg, i) => sg && [sg, G()[i]]).filter(Boolean) };
+  const miniSpec = i => strip[i] && { segs: strip[i], mask: stripMasks[i], mode: viewMode === 'fill' ? 'fill' : 'line', stain, color: Math.round(23 * G()[i]) };
+  const redraw = () => { paint(mainCv, mainSpec(), 1.6); minis.forEach((m, i) => paint(m.querySelector('canvas'), miniSpec(i), 1)); };
+  // earliest stage at which each pixel is filled, from the strip (same code, six stages)
+  function computeBorn() {
+    const N = META.size ** 2; born = new Float32Array(N).fill(stage);
+    for (let s = G().length - 1; s >= 0; s--) if (stripMasks[s]) for (let i = 0; i < N; i++) if (stripMasks[s][i]) born[i] = Math.min(born[i], G()[s]);
+  }
+  host.querySelectorAll('.simtile, .mini').forEach(t => applySlide(t, stain));
+  onStain(panel, ({ stain: st, view: v }) => { if (st) { stain = st; host.querySelectorAll('.simtile, .mini').forEach(t => applySlide(t, st)); } if (v) viewMode = v; redraw(); });
   const ro = new ResizeObserver(redraw); ro.observe(host);
 
   async function run() {
@@ -150,9 +192,9 @@ export function mountCVAE(panel, host) {
     readout(true);
     const r = await generate(shape, stage, code, temp);
     if (!alive || my !== token) return;
-    const o = oneLine(r.out); main = trace(o.field); pieces = o.pieces; ms = r.ms;
-    paint(mainCv, main, 1.6); readout(false);
-    strip = [];
+    const o = oneLine(r.out); main = trace(o.field); mainMask = o.mask; pieces = o.pieces; ms = r.ms; born = null;
+    strip = []; stripMasks = [];
+    paint(mainCv, mainSpec(), 1.6); readout(false);
     for (let i = 0; i < META.grow_stages.length; i++) {
       const s = META.grow_stages[i];
       minis[i].querySelector('span').textContent = s.toFixed(2);
@@ -161,22 +203,23 @@ export function mountCVAE(panel, host) {
     for (let i = 0; i < META.grow_stages.length; i++) {
       const rr = await generate(shape, META.grow_stages[i], code, temp);
       if (!alive || my !== token) return;
-      strip[i] = trace(oneLine(rr.out).field);
-      paint(minis[i].querySelector('canvas'), strip[i], 1);
+      const oo = oneLine(rr.out); strip[i] = trace(oo.field); stripMasks[i] = oo.mask;
+      paint(minis[i].querySelector('canvas'), miniSpec(i), 1);
     }
+    computeBorn(); paint(mainCv, mainSpec(), 1.6);
   }
 
   load(p => { if (alive) tag.textContent = `Loading the model · ${Math.round(p * 100)}%`; }).then(() => {
     if (!alive) return;
-    q('#cvShapes').innerHTML = META.shapes.map(s => `<button data-cv="${s}">${cap(s)}</button>`).join('');
+    q('#cvPick').innerHTML = shapePicker('cvShape', META.shapes.map(s => ({ value: s, label: cap(s), pts: CVAE_ICON[s] || CVAE_ICON.circle })), shape);
+    onPick(q('#cvShape'), v => { shape = v; run(); });
     temp = META.sample_temp ?? 0.4;
     run();
   }).catch(() => { tag.textContent = 'The model could not load in this browser'; });
 
-  panel.addEventListener('click', e => { const b = e.target.closest('[data-cv]'); if (b) { shape = b.dataset.cv; run(); } });
   let t = 0;
   const slide = (el, set) => el.addEventListener('input', () => {
-    set(+el.value); el.nextElementSibling.textContent = (+el.value).toFixed(2).replace(/0$/, '');
+    set(+el.value);
     clearTimeout(t); t = setTimeout(() => META && worker && run(), 120);
   });
   slide(q('#cvStage'), v => { stage = v; });
@@ -185,10 +228,9 @@ export function mountCVAE(panel, host) {
   q('#cvSave').onclick = () => {
     if (!main) return;
     const out = document.createElement('canvas'); out.width = out.height = 2048;
-    const g = out.getContext('2d'), k = 2048 / META.size;
-    g.fillStyle = '#fff'; g.fillRect(0, 0, 2048, 2048); g.lineWidth = 4; g.lineCap = 'round'; g.strokeStyle = '#111'; g.beginPath();
-    for (let i = 0; i < main.length; i += 4) { g.moveTo(main[i] * k, main[i + 1] * k); g.lineTo(main[i + 2] * k, main[i + 3] * k); }
-    g.stroke();
+    const g = out.getContext('2d'), sz = Math.min(mainCv.width, mainCv.height);
+    g.fillStyle = STAINS[stain].slide; g.fillRect(0, 0, 2048, 2048);
+    g.drawImage(mainCv, (mainCv.width - sz) / 2, (mainCv.height - sz) / 2, sz, sz, 0, 0, 2048, 2048);
     const a = document.createElement('a'); a.download = `growth-lab-cvae-${shape.replace(/\W+/g, '-')}-${seed}.png`; a.href = out.toDataURL('image/png'); a.click();
   };
   return () => { alive = false; token++; ro.disconnect(); };
