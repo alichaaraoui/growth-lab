@@ -22,7 +22,7 @@
     0.0,
     0.4872
    ],
-   "spec": "assets/specimens/01.png"
+   "spec": "assets/specimens/01.json"
   },
   {
    "src": "sim",
@@ -33,8 +33,7 @@
    "pieces": null,
    "n": "02",
    "aged": false,
-   "stageAt": [],
-   "spec": "assets/specimens/02.png"
+   "spec": "assets/specimens/02.json"
   },
   {
    "src": "sim",
@@ -45,8 +44,7 @@
    "pieces": null,
    "n": "03",
    "aged": false,
-   "stageAt": [],
-   "spec": "assets/specimens/03.png"
+   "spec": "assets/specimens/03.json"
   },
   {
    "src": "sim",
@@ -70,7 +68,7 @@
     0.0,
     0.5
    ],
-   "spec": "assets/specimens/04.png"
+   "spec": "assets/specimens/04.json"
   },
   {
    "src": "sim",
@@ -94,7 +92,7 @@
     0.0,
     0.4737
    ],
-   "spec": "assets/specimens/05.png"
+   "spec": "assets/specimens/05.json"
   },
   {
    "src": "sim",
@@ -118,7 +116,7 @@
     0.0,
     0.5
    ],
-   "spec": "assets/specimens/06.png"
+   "spec": "assets/specimens/06.json"
   },
   {
    "src": "sim",
@@ -129,8 +127,7 @@
    "pieces": null,
    "n": "07",
    "aged": false,
-   "stageAt": [],
-   "spec": "assets/specimens/07.png"
+   "spec": "assets/specimens/07.json"
   },
   {
    "src": "sim",
@@ -154,7 +151,7 @@
     0.0,
     0.5
    ],
-   "spec": "assets/specimens/08.png"
+   "spec": "assets/specimens/08.json"
   },
   {
    "src": "sim",
@@ -178,7 +175,7 @@
     0.0,
     0.5
    ],
-   "spec": "assets/specimens/09.png"
+   "spec": "assets/specimens/09.json"
   },
   {
    "src": "sim",
@@ -202,7 +199,7 @@
     0.0,
     0.5
    ],
-   "spec": "assets/specimens/10.png"
+   "spec": "assets/specimens/10.json"
   },
   {
    "src": "sim",
@@ -226,7 +223,7 @@
     0.0,
     0.4857
    ],
-   "spec": "assets/specimens/11.png"
+   "spec": "assets/specimens/11.json"
   },
   {
    "src": "sim",
@@ -250,7 +247,7 @@
     0.0,
     0.4615
    ],
-   "spec": "assets/specimens/12.png"
+   "spec": "assets/specimens/12.json"
   },
   {
    "src": "sim",
@@ -274,7 +271,7 @@
     0.0,
     0.48
    ],
-   "spec": "assets/specimens/13.png"
+   "spec": "assets/specimens/13.json"
   },
   {
    "src": "sim",
@@ -298,7 +295,7 @@
     0.0,
     0.48
    ],
-   "spec": "assets/specimens/14.png"
+   "spec": "assets/specimens/14.json"
   },
   {
    "src": "sim",
@@ -322,7 +319,7 @@
     0.0,
     0.5
    ],
-   "spec": "assets/specimens/15.png"
+   "spec": "assets/specimens/15.json"
   },
   {
    "src": "sim",
@@ -346,7 +343,7 @@
     0.0,
     0.48
    ],
-   "spec": "assets/specimens/16.png"
+   "spec": "assets/specimens/16.json"
   },
   {
    "src": "sim",
@@ -370,7 +367,7 @@
     0.0,
     0.48
    ],
-   "spec": "assets/specimens/17.png"
+   "spec": "assets/specimens/17.json"
   },
   {
    "src": "sim",
@@ -394,7 +391,7 @@
     0.0,
     0.48
    ],
-   "spec": "assets/specimens/18.png"
+   "spec": "assets/specimens/18.json"
   },
   {
    "src": "sim",
@@ -418,7 +415,7 @@
     0.0,
     0.48
    ],
-   "spec": "assets/specimens/19.png"
+   "spec": "assets/specimens/19.json"
   },
   {
    "src": "sim",
@@ -442,7 +439,7 @@
     0.0,
     0.48
    ],
-   "spec": "assets/specimens/20.png"
+   "spec": "assets/specimens/20.json"
   },
   {
    "src": "v42",
@@ -453,7 +450,7 @@
    "pieces": 10,
    "n": "21",
    "aged": false,
-   "spec": "assets/specimens/21.png"
+   "spec": "assets/specimens/21.json"
   },
   {
    "src": "v42",
@@ -464,7 +461,7 @@
    "pieces": 2,
    "n": "22",
    "aged": false,
-   "spec": "assets/specimens/22.png"
+   "spec": "assets/specimens/22.json"
   },
   {
    "src": "v42",
@@ -475,7 +472,7 @@
    "pieces": 10,
    "n": "23",
    "aged": false,
-   "spec": "assets/specimens/23.png"
+   "spec": "assets/specimens/23.json"
   },
   {
    "src": "v42",
@@ -486,7 +483,7 @@
    "pieces": 7,
    "n": "24",
    "aged": false,
-   "spec": "assets/specimens/24.png"
+   "spec": "assets/specimens/24.json"
   },
   {
    "src": "v42",
@@ -497,7 +494,7 @@
    "pieces": 6,
    "n": "25",
    "aged": false,
-   "spec": "assets/specimens/25.png"
+   "spec": "assets/specimens/25.json"
   },
   {
    "src": "v42",
@@ -508,7 +505,7 @@
    "pieces": 14,
    "n": "26",
    "aged": false,
-   "spec": "assets/specimens/26.png"
+   "spec": "assets/specimens/26.json"
   },
   {
    "src": "v5",
@@ -519,7 +516,7 @@
    "pieces": 1,
    "n": "27",
    "aged": false,
-   "spec": "assets/specimens/27.png"
+   "spec": "assets/specimens/27.json"
   },
   {
    "src": "v5",
@@ -530,7 +527,7 @@
    "pieces": 7,
    "n": "28",
    "aged": false,
-   "spec": "assets/specimens/28.png"
+   "spec": "assets/specimens/28.json"
   },
   {
    "src": "v5",
@@ -541,7 +538,7 @@
    "pieces": 7,
    "n": "29",
    "aged": false,
-   "spec": "assets/specimens/29.png"
+   "spec": "assets/specimens/29.json"
   },
   {
    "src": "v5",
@@ -552,7 +549,7 @@
    "pieces": 12,
    "n": "30",
    "aged": false,
-   "spec": "assets/specimens/30.png"
+   "spec": "assets/specimens/30.json"
   },
   {
    "src": "v5",
@@ -563,7 +560,7 @@
    "pieces": 2,
    "n": "31",
    "aged": false,
-   "spec": "assets/specimens/31.png"
+   "spec": "assets/specimens/31.json"
   },
   {
    "src": "v5",
@@ -574,7 +571,7 @@
    "pieces": 1,
    "n": "32",
    "aged": false,
-   "spec": "assets/specimens/32.png"
+   "spec": "assets/specimens/32.json"
   },
   {
    "src": "mask",
@@ -585,7 +582,7 @@
    "pieces": 2,
    "n": "33",
    "aged": false,
-   "spec": "assets/specimens/33.png"
+   "spec": "assets/specimens/33.json"
   },
   {
    "src": "mask",
@@ -596,7 +593,7 @@
    "pieces": 9,
    "n": "34",
    "aged": false,
-   "spec": "assets/specimens/34.png"
+   "spec": "assets/specimens/34.json"
   },
   {
    "src": "mask",
@@ -607,7 +604,7 @@
    "pieces": 16,
    "n": "35",
    "aged": false,
-   "spec": "assets/specimens/35.png"
+   "spec": "assets/specimens/35.json"
   },
   {
    "src": "mask",
@@ -618,7 +615,7 @@
    "pieces": 32,
    "n": "36",
    "aged": false,
-   "spec": "assets/specimens/36.png"
+   "spec": "assets/specimens/36.json"
   },
   {
    "src": "mask",
@@ -629,7 +626,7 @@
    "pieces": 20,
    "n": "37",
    "aged": false,
-   "spec": "assets/specimens/37.png"
+   "spec": "assets/specimens/37.json"
   },
   {
    "src": "mask",
@@ -640,7 +637,7 @@
    "pieces": 2,
    "n": "38",
    "aged": false,
-   "spec": "assets/specimens/38.png"
+   "spec": "assets/specimens/38.json"
   },
   {
    "src": "rep",
@@ -651,7 +648,7 @@
    "pieces": 1,
    "n": "39",
    "aged": false,
-   "spec": "assets/specimens/39.png"
+   "spec": "assets/specimens/39.json"
   },
   {
    "src": "rep",
@@ -662,7 +659,7 @@
    "pieces": 3,
    "n": "40",
    "aged": false,
-   "spec": "assets/specimens/40.png"
+   "spec": "assets/specimens/40.json"
   },
   {
    "src": "rep",
@@ -673,7 +670,7 @@
    "pieces": 1,
    "n": "41",
    "aged": false,
-   "spec": "assets/specimens/41.png"
+   "spec": "assets/specimens/41.json"
   },
   {
    "src": "rep",
@@ -684,7 +681,7 @@
    "pieces": 15,
    "n": "42",
    "aged": false,
-   "spec": "assets/specimens/42.png"
+   "spec": "assets/specimens/42.json"
   },
   {
    "src": "rep",
@@ -695,7 +692,7 @@
    "pieces": 20,
    "n": "43",
    "aged": false,
-   "spec": "assets/specimens/43.png"
+   "spec": "assets/specimens/43.json"
   },
   {
    "src": "rep",
@@ -706,7 +703,7 @@
    "pieces": 1,
    "n": "44",
    "aged": false,
-   "spec": "assets/specimens/44.png"
+   "spec": "assets/specimens/44.json"
   },
   {
    "src": "kept",
@@ -717,7 +714,7 @@
    "pieces": 1,
    "n": "45",
    "aged": false,
-   "spec": "assets/specimens/45.png"
+   "spec": "assets/specimens/45.json"
   },
   {
    "src": "kept",
@@ -728,7 +725,7 @@
    "pieces": 1,
    "n": "46",
    "aged": false,
-   "spec": "assets/specimens/46.png"
+   "spec": "assets/specimens/46.json"
   },
   {
    "src": "kept",
@@ -739,7 +736,7 @@
    "pieces": 1,
    "n": "47",
    "aged": false,
-   "spec": "assets/specimens/47.png"
+   "spec": "assets/specimens/47.json"
   },
   {
    "src": "kept",
@@ -750,7 +747,7 @@
    "pieces": 1,
    "n": "48",
    "aged": false,
-   "spec": "assets/specimens/48.png"
+   "spec": "assets/specimens/48.json"
   },
   {
    "src": "g65",
@@ -761,7 +758,7 @@
    "pieces": null,
    "n": "49",
    "aged": false,
-   "spec": "assets/specimens/49.png"
+   "spec": "assets/specimens/49.json"
   },
   {
    "src": "g65",
@@ -772,7 +769,7 @@
    "pieces": null,
    "n": "50",
    "aged": false,
-   "spec": "assets/specimens/50.png"
+   "spec": "assets/specimens/50.json"
   },
   {
    "src": "g65",
@@ -783,7 +780,7 @@
    "pieces": null,
    "n": "51",
    "aged": false,
-   "spec": "assets/specimens/51.png"
+   "spec": "assets/specimens/51.json"
   },
   {
    "src": "g65",
@@ -794,7 +791,7 @@
    "pieces": null,
    "n": "52",
    "aged": false,
-   "spec": "assets/specimens/52.png"
+   "spec": "assets/specimens/52.json"
   },
   {
    "src": "g65",
@@ -805,7 +802,7 @@
    "pieces": null,
    "n": "53",
    "aged": false,
-   "spec": "assets/specimens/53.png"
+   "spec": "assets/specimens/53.json"
   },
   {
    "src": "g65",
@@ -816,7 +813,7 @@
    "pieces": null,
    "n": "54",
    "aged": false,
-   "spec": "assets/specimens/54.png"
+   "spec": "assets/specimens/54.json"
   },
   {
    "src": "g65",
@@ -827,7 +824,7 @@
    "pieces": null,
    "n": "55",
    "aged": false,
-   "spec": "assets/specimens/55.png"
+   "spec": "assets/specimens/55.json"
   },
   {
    "src": "g65",
@@ -838,7 +835,7 @@
    "pieces": null,
    "n": "56",
    "aged": false,
-   "spec": "assets/specimens/56.png"
+   "spec": "assets/specimens/56.json"
   }
  ],
  "methods": {
