@@ -2,7 +2,8 @@
 // black line on the grey tile, controls in the left panel.
 import { DifferentialGrowth, DEFAULTS } from '../engine/growth.js';
 import { SEEDS, fromStroke } from '../engine/seeds.js';
-import { selectRow, rangeRow, bindRows, syncRow } from '../ui/controls.js';
+import { rangeRow, bindRows } from '../ui/controls.js';
+import { shapePicker, onPick, setPicked } from '../ui/shapes.js';
 
 const MAX_NODES = 8000;
 const RULES = [
@@ -23,8 +24,8 @@ export function mountSimulator(panel, tileHost) {
 
   /* ---------- panel ---------- */
   panel.innerHTML = `
-    <div class="h">Start</div>
-    ${selectRow('simShape', 'Shape', Object.keys(SEEDS).map(k => [k, k[0].toUpperCase() + k.slice(1)]).concat([['draw', 'Draw your own']]), 'circle')}
+    ${shapePicker('simShape', Object.keys(SEEDS).map(k => { const s = SEEDS[k](); return { value: k, label: k[0].toUpperCase() + k.slice(1), pts: s.points, closed: s.closed }; })
+      .concat([{ value: 'draw', label: 'Draw your own', special: 'draw' }]), 'circle')}
     <div class="h">Forces</div>
     ${RULES.map(([, label, key, lo, hi, st]) => rangeRow({ key, label, min: lo, max: hi, step: st, value: DEFAULTS[key], dp: 3 })).join('')}
     <div class="h">Geometry</div>
@@ -39,7 +40,7 @@ export function mountSimulator(panel, tileHost) {
     </div>`;
   const q = s => panel.querySelector(s);
   bindRows(panel);
-  q('#simShape').addEventListener('change', e => choose(e.target.value));
+  onPick(q('#simShape'), v => choose(v));
 
   /* ---------- tile ---------- */
   tileHost.innerHTML = `<div class="tile wide fixed simtile"><canvas></canvas><span class="tag" id="simTag"></span></div>`;
@@ -92,7 +93,7 @@ export function mountSimulator(panel, tileHost) {
   }
   function choose(k) {
     shape = k;
-    const sel = q('#simShape'); if (sel && sel.value !== k) { sel.value = k; syncRow(sel); }
+    const pk = q('#simShape'); if (pk) setPicked(pk, k);
     if (k === 'draw') { drawing = true; stroke = null; running = false; sim.nodes = []; view = { cx: 0, cy: 0, half: 30 }; draw(); readout(); return; }
     drawing = false; const s = SEEDS[k](); seed(s.points, s.closed);
   }

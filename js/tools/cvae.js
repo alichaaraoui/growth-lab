@@ -1,6 +1,7 @@
 // Live CVAE v4.2: pick a start shape and growth stage, the network invents a pattern.
 // Same network, inputs and one-line cleanup as the cvae-growth app; drawn in the Growth Lab look.
-import { selectRow, rangeRow, bindRows, syncRow } from '../ui/controls.js';
+import { rangeRow, bindRows } from '../ui/controls.js';
+import { shapePicker, onPick, CVAE_ICON } from '../ui/shapes.js';
 
 let META = null, worker = null, ready = null, jobs = new Map(), jobId = 0, ep = '';
 const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
@@ -118,8 +119,7 @@ export function mountCVAE(panel, host) {
   let main = null, strip = [], ms = 0, pieces = 0, token = 0;
 
   panel.innerHTML = `
-    <div class="h">Start</div>
-    ${selectRow('cvShape', 'Shape', [['', 'Loading…']], '')}
+    <div id="cvPick"><div class="h">Shape · <span class="pick-name">Loading the model…</span></div><div class="shapes"></div></div>
     <div class="h">Pattern</div>
     ${rangeRow({ id: 'cvStage', label: 'Growth stage', min: 0.05, max: 1, step: 0.01, value: 1 })}
     ${rangeRow({ id: 'cvTemp', label: 'Randomness', min: 0, max: 1, step: 0.01, value: 0.4 })}
@@ -170,12 +170,12 @@ export function mountCVAE(panel, host) {
 
   load(p => { if (alive) tag.textContent = `Loading the model · ${Math.round(p * 100)}%`; }).then(() => {
     if (!alive) return;
-    const sel = q('#cvShape'); sel.innerHTML = META.shapes.map(s => `<option value="${s}"${s === shape ? ' selected' : ''}>${cap(s)}</option>`).join(''); syncRow(sel);
+    q('#cvPick').innerHTML = shapePicker('cvShape', META.shapes.map(s => ({ value: s, label: cap(s), pts: CVAE_ICON[s] || CVAE_ICON.circle })), shape);
+    onPick(q('#cvShape'), v => { shape = v; run(); });
     temp = META.sample_temp ?? 0.4;
     run();
   }).catch(() => { tag.textContent = 'The model could not load in this browser'; });
 
-  q('#cvShape').addEventListener('change', e => { if (!e.target.value) return; shape = e.target.value; run(); });
   let t = 0;
   const slide = (el, set) => el.addEventListener('input', () => {
     set(+el.value);
