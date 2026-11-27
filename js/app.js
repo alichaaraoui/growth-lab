@@ -54,13 +54,15 @@ function showPane(html){ $('pane').innerHTML = html; }
 // the Samples menu is a small library: a few specimens per method, "See all" opens the rest of a group
 const GROUPS = [['sim', 'Simulator', ['sim']], ['v42', 'v4.2 prior', ['v42']], ['v5', 'V5 prior', ['v5', 'kept']],
   ['mask', 'Masked prior', ['mask']], ['rep', 'Masked + repair', ['rep']], ['g65', 'V6.5 growth network', ['g65']]];
-let openGroup = null;
+const page = {};   // first sample shown in each group
 function fillSamples(){
   $('lib').innerHTML = GROUPS.map(([k, name, srcs]) => {
-    const all = S.filter(s => srcs.includes(s.src)), show = openGroup === k ? all : all.slice(0, 4);
-    return `<div class="libgroup"><div class="libhead"><span>${name}</span><span class="soon">${all.length} samples</span>
-        ${all.length > 4 ? `<button type="button" data-g="${k}">${openGroup === k ? 'Show less' : 'See all →'}</button>` : ''}</div>
-      <div class="libthumbs${openGroup === k ? ' all' : ''}">${show.map(s => `<a href="#s${s.n}" class="libthumb" title="Sample ${s.n} · ${cap(s.shape)}">${spec(s, null, { stain: specState().stain, view: 'line' })}<span>${s.n}</span></a>`).join('')}</div></div>`;
+    const all = S.filter(s => srcs.includes(s.src)), at = Math.min(page[k] || 0, Math.max(0, all.length - 4)), show = all.slice(at, at + 4);
+    const pager = all.length > 4 ? `<div class="pager"><button type="button" data-pg="${k}" data-d="-4" ${at === 0 ? 'disabled' : ''} aria-label="Previous samples">‹</button>
+      <span>${at + 1}–${at + show.length} of ${all.length}</span>
+      <button type="button" data-pg="${k}" data-d="4" ${at + 4 >= all.length ? 'disabled' : ''} aria-label="Next samples">›</button></div>` : `<span class="soon">${all.length} samples</span>`;
+    return `<div class="libgroup"><div class="libhead"><span>${name}</span>${pager}</div>
+      <div class="libthumbs">${show.map(s => `<a href="#s${s.n}" class="libthumb" title="Sample ${s.n} · ${cap(s.shape)}">${spec(s, null, { stain: specState().stain, view: 'line' })}<span>${s.n}</span></a>`).join('')}</div></div>`;
   }).join('');
 }
 const TOOL_OF = { sim: 'sim', v42: 'cvae', g65: 'neural' };   // methods that run live in the page
@@ -158,7 +160,7 @@ document.addEventListener('click', e => {
   if (v) { box.querySelectorAll('[data-view]').forEach(b => b.classList.toggle('on', b === v)); setSpecState({ view: v.dataset.view }); }
 });
 document.addEventListener('click', e => {
-  const g = e.target.closest('[data-g]'); if (g) { openGroup = openGroup === g.dataset.g ? null : g.dataset.g; fillSamples(); return; }
+  const pg = e.target.closest('[data-pg]'); if (pg) { e.stopPropagation(); const k = pg.dataset.pg, n = S.filter(x => GROUPS.find(g => g[0] === k)[2].includes(x.src)).length; page[k] = Math.max(0, Math.min(n - 1, (page[k] || 0) + +pg.dataset.d)); fillSamples(); return; }
   const b = e.target.closest('[data-menu]'); if (b) { openMenu(b.dataset.menu); return; }
   if (!e.target.closest('.menu')) closeMenus();
 });
