@@ -4,6 +4,9 @@ import { DifferentialGrowth, DEFAULTS } from '../engine/growth.js';
 import { SEEDS, fromStroke } from '../engine/seeds.js';
 import { rangeRow, bindRows } from '../ui/controls.js';
 import { shapePicker, onPick, setPicked } from '../ui/shapes.js';
+import { stainPicker, onStain, applySlide, rampCSS, rampRGB, DEFAULT_STAIN, STAINS } from '../ui/stains.js';
+
+const SNAP_MAX = 80;   // overlay: at most this many past outlines kept
 
 const MAX_NODES = 8000;
 const RULES = [
@@ -21,11 +24,13 @@ export function mountSimulator(panel, tileHost) {
   const sim = new DifferentialGrowth();
   let shape = 'circle', running = !matchMedia('(prefers-reduced-motion: reduce)').matches, drawing = false;
   let stroke = null, raf = 0, alive = true, view = null, done = false;
+  let stain = DEFAULT_STAIN, viewMode = 'line', snaps = [], snapEvery = 6, lastSnap = 0;
 
   /* ---------- panel ---------- */
   panel.innerHTML = `
     ${shapePicker('simShape', Object.keys(SEEDS).map(k => { const s = SEEDS[k](); return { value: k, label: k[0].toUpperCase() + k.slice(1), pts: s.points, closed: s.closed }; })
       .concat([{ value: 'draw', label: 'Draw your own', special: 'draw' }]), 'circle')}
+    ${stainPicker(stain, ['line', 'fill', 'overlay'], viewMode)}
     <div class="h">Forces</div>
     ${RULES.map(([, label, key, lo, hi, st]) => rangeRow({ key, label, min: lo, max: hi, step: st, value: DEFAULTS[key], dp: 3 })).join('')}
     <div class="h">Geometry</div>
@@ -46,6 +51,7 @@ export function mountSimulator(panel, tileHost) {
   tileHost.innerHTML = `<div class="tile wide fixed simtile"><canvas></canvas><span class="tag" id="simTag"></span></div>`;
   const tile = tileHost.querySelector('.simtile'), cv = tile.querySelector('canvas'), ctx = cv.getContext('2d');
   const tag = tile.querySelector('#simTag');
+  applySlide(tile, stain);
 
   function size() {
     const r = tile.getBoundingClientRect(), d = devicePixelRatio || 1;
@@ -67,16 +73,51 @@ export function mountSimulator(panel, tileHost) {
   const toPx = p => [cv.width / 2 + (p.x - view.cx) * scale(), cv.height / 2 + (p.y - view.cy) * scale()];
   const toWorld = (px, py) => ({ x: view.cx + (px - cv.width / 2) / scale(), y: view.cy + (py - cv.height / 2) / scale() });
 
+  // paint the specimen into any 2D context: age-coloured line, optional body, optional overlay of past outlines
+  function paint(c, P, lw) {
+    const cols = rampCSS(stain, 24), it = Math.max(1, sim.iteration);
+    c.lineJoin = 'round'; c.lineCap = 'round';
+    if (drawing) {
+      if (!stroke || stroke.length < 2) return;
+      c.strokeStyle = cols[23]; c.lineWidth = lw; c.beginPath();
+      stroke.forEach((p, i) => { const [x, y] = P(p); i ? c.lineTo(x, y) : c.moveTo(x, y); }); c.stroke(); return;
+    }
+    const pts = sim.nodes, n = pts.length; if (n < 2) return;
+    if (viewMode === 'overlay') {
+      c.lineWidth = lw * 0.75; c.globalAlpha = 0.6;
+      for (const sn of snaps) {
+        c.strokeStyle = cols[Math.round(23 * sn.it / it)]; c.beginPath();
+        for (let i = 0; i < sn.pts.length; i += 2) { const [x, y] = P({ x: sn.pts[i], y: sn.pts[i + 1] }); i ? c.lineTo(x, y) : c.moveTo(x, y); }
+        if (sim.closed) c.closePath(); c.stroke();
+      }
+      c.globalAlpha = 1;
+    }
+    if (viewMode === 'fill' && sim.closed) {
+      const [r, g, b] = rampRGB(stain, 0.8); c.fillStyle = `rgba(${r},${g},${b},0.55)`; c.beginPath();
+      pts.forEach((p, i) => { const [x, y] = P(p); i ? c.lineTo(x, y) : c.moveTo(x, y); }); c.closePath(); c.fill();
+    }
+    // the outline, each segment coloured by when its newer end was born: old growth -> new growth
+    // ages are spread by rank (most nodes are young because edges keep splitting), so the whole ramp shows
+    const births = Float64Array.from(pts, p => p.b || 0).sort();
+    const rank = v => { let lo = 0, hi = n; while (lo < hi) { const m = (lo + hi) >> 1; births[m] < v ? lo = m + 1 : hi = m; } return lo / n; };
+    const paths = Array.from({ length: 24 }, () => new Path2D()), last = sim.closed ? n : n - 1;
+    for (let i = 0; i < last; i++) {
+      const a = pts[i], b = pts[(i + 1) % n], k = Math.round(23 * rank(Math.max(a.b || 0, b.b || 0)));
+      const [x0, y0] = P(a), [x1, y1] = P(b); paths[k].moveTo(x0, y0); paths[k].lineTo(x1, y1);
+    }
+    c.lineWidth = lw; paths.forEach((p, k) => { c.strokeStyle = cols[k]; c.stroke(p); });
+  }
   function draw() {
     if (!view) return;
     ctx.clearRect(0, 0, cv.width, cv.height);
-    ctx.lineWidth = 1.4 * (devicePixelRatio || 1); ctx.lineJoin = 'round'; ctx.strokeStyle = '#111';
-    const pts = drawing && stroke ? stroke : sim.nodes;
-    if (pts.length < 2) return;
-    ctx.beginPath();
-    pts.forEach((p, i) => { const [x, y] = toPx(p); i ? ctx.lineTo(x, y) : ctx.moveTo(x, y); });
-    if (!drawing && sim.closed) ctx.closePath();
-    ctx.stroke();
+    paint(ctx, toPx, 1.5 * (devicePixelRatio || 1));
+  }
+  function snapshot() {
+    if (sim.iteration - lastSnap < snapEvery) return;
+    lastSnap = sim.iteration;
+    const a = new Float32Array(sim.nodes.length * 2); sim.nodes.forEach((p, i) => { a[2 * i] = p.x; a[2 * i + 1] = p.y; });
+    snaps.push({ it: sim.iteration, pts: a });
+    if (snaps.length > SNAP_MAX) { snaps = snaps.filter((_, i) => i % 2 === 0); snapEvery *= 2; }
   }
 
   function readout() {
@@ -89,7 +130,7 @@ export function mountSimulator(panel, tileHost) {
   }
 
   function seed(points, closed) {
-    sim.seed(points, closed); done = false; view = null; fit(); draw(); readout();
+    sim.seed(points, closed); done = false; view = null; snaps = []; snapEvery = 6; lastSnap = -99; snapshot(); fit(); draw(); readout();
   }
   function choose(k) {
     shape = k;
@@ -104,7 +145,7 @@ export function mountSimulator(panel, tileHost) {
     if (!alive) return;
     if (running && !done && !document.hidden) {
       const t0 = performance.now();
-      do sim.step(); while (performance.now() - t0 < 10 && sim.nodes.length < MAX_NODES);
+      do { sim.step(); snapshot(); } while (performance.now() - t0 < 10 && sim.nodes.length < MAX_NODES);
       if (sim.nodes.length >= MAX_NODES) { done = true; running = false; view = null; }
       fit(); draw();
     }
@@ -123,14 +164,14 @@ export function mountSimulator(panel, tileHost) {
     sim.params[k] = +e.target.value;
   });
   q('#simPlay').onclick = () => { if (done) return; if (!sim.nodes.length) return; running = !running; readout(); };
-  q('#simStep').onclick = () => { if (!sim.nodes.length || done) return; running = false; sim.step(); fit(); draw(); readout(); };
+  q('#simStep').onclick = () => { if (!sim.nodes.length || done) return; running = false; sim.step(); snapshot(); fit(); draw(); readout(); };
+  onStain(panel, ({ stain: s, view: v }) => { if (s) { stain = s; applySlide(tile, s); } if (v) viewMode = v; draw(); });
   q('#simReset').onclick = () => choose(shape === 'draw' ? 'circle' : shape);
   q('#simSave').onclick = () => {
     const out = document.createElement('canvas'); out.width = out.height = 2048; const o = out.getContext('2d');
-    o.fillStyle = '#fff'; o.fillRect(0, 0, 2048, 2048);
-    const s = 2048 / (2 * view.half); o.lineWidth = 3; o.lineJoin = 'round'; o.strokeStyle = '#111'; o.beginPath();
-    sim.nodes.forEach((p, i) => { const x = 1024 + (p.x - view.cx) * s, y = 1024 + (p.y - view.cy) * s; i ? o.lineTo(x, y) : o.moveTo(x, y); });
-    if (sim.closed) o.closePath(); o.stroke();
+    o.fillStyle = STAINS[stain].slide; o.fillRect(0, 0, 2048, 2048);
+    const s = 2048 / (2 * view.half);
+    paint(o, p => [1024 + (p.x - view.cx) * s, 1024 + (p.y - view.cy) * s], 3);
     const a = document.createElement('a'); a.download = `growth-lab-${shape}-${sim.iteration}.png`; a.href = out.toDataURL('image/png'); a.click();
   };
 
