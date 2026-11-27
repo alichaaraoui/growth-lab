@@ -160,3 +160,14 @@ input[type=range]::-moz-range-thumb{width:11px;height:11px;border:0;border-radiu
 .seg button:hover{color:#111}
 .seg button.on{background:#262626;color:#fff}
 .simtile.dark .tag{background:rgba(255,255,255,.14);color:#fff}
+
+/* stained specimens (js/ui/specimen.js) */
+canvas.spec{position:absolute;inset:9%;width:82%;height:82%;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.tile:hover canvas.spec{transform:scale(1.035)}
+.cell.i canvas.spec{inset:8%;width:84%;height:84%}
+.cell.i:hover canvas.spec{transform:scale(1.06)}
+.stainbox{margin:0 0 14px}
+.stainbox .h{border:0;padding:0;margin:0 0 8px;font-size:9.5px;letter-spacing:.06em}
+.stainbox .stains,.stainbox .seg{background:#fff}
+#stainBox .stainbox{margin-bottom:12px}
+.panel .stainbox{margin-top:24px}

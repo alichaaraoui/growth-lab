@@ -1,0 +1,70 @@
+// Samples drawn as stained specimens. Each sample has a 512 px specimen map (tools/build_specimens.py):
+//   R = when each body pixel first grew (0 old .. 254 new, 255 outside) · G = every saved outline, by frame
+// Any <canvas class="spec" data-n="07" data-at="0.5"> on the page is painted with the current stain and view.
+import { rampLUT, DEFAULT_STAIN, STAINS } from './stains.js';
+
+const S = 512, maps = new Map();
+let SAMPLES = [], stain = DEFAULT_STAIN, view = 'fill';
+try { stain = localStorage.getItem('gl-stain') || stain; view = localStorage.getItem('gl-view') || view; } catch {}
+if (!STAINS[stain]) stain = DEFAULT_STAIN;
+
+export const specState = () => ({ stain, view });
+export function setSpecState(next) {
+  if (next.stain) stain = next.stain; if (next.view) view = next.view;
+  try { localStorage.setItem('gl-stain', stain); localStorage.setItem('gl-view', view); } catch {}
+  document.querySelectorAll('canvas.spec').forEach(c => { c.dataset.key = ''; paint(c); });
+}
+
+function load(url) {
+  if (!maps.has(url)) maps.set(url, new Promise((res, rej) => {
+    const im = new Image();
+    im.onload = () => {
+      const c = document.createElement('canvas'); c.width = c.height = S;
+      const g = c.getContext('2d', { willReadFrequently: true }); g.drawImage(im, 0, 0);
+      const d = g.getImageData(0, 0, S, S).data, R = new Uint8Array(S * S), G = new Uint8Array(S * S);
+      for (let i = 0; i < S * S; i++) { R[i] = d[i * 4]; G[i] = d[i * 4 + 1]; }
+      res({ R, G });
+    };
+    im.onerror = rej; im.src = url;
+  }));
+  return maps.get(url);
+}
+
+async function paint(cv) {
+  const s = SAMPLES.find(x => x.n === cv.dataset.n); if (!s || !s.spec) return;
+  const at = cv.dataset.at ? +cv.dataset.at : 1, key = `${stain}|${view}|${at}`;
+  if (cv.dataset.key === key) return; cv.dataset.key = key;
+  const { R, G } = await load(s.spec);
+  if (cv.dataset.key !== key) return;
+  cv.width = cv.height = S;
+  const g = cv.getContext('2d'), img = g.createImageData(S, S), px = img.data, lut = rampLUT(stain);
+  const lim = Math.round(254 * at), span = Math.max(1, lim);
+  const inside = i => R[i] < 255 && R[i] <= lim;
+  // not aged (model samples): one honest colour, no growth history implied
+  const ageOf = v => s.aged ? Math.round(255 * Math.min(1, v / span)) : 150;
+  for (let i = 0; i < S * S; i++) {
+    let c = null, a = 0;
+    const finalLine = at >= 1 && G[i] === 254;           // the run's own last outline (keeps every fold)
+    const edge = () => { const x = i % S; return x === 0 || x === S - 1 || !inside(i - 1) || !inside(i + 1) || !inside(i - S) || !inside(i + S); };
+    if (view === 'fill') {
+      if (inside(i)) {
+        const base = lut[ageOf(R[i])];
+        // the membrane: the outline drawn darker over the body
+        if (finalLine || (at < 1 && edge())) { c = base.map(v => Math.round(v * 0.55)); a = 255; } else { c = base; a = 210; }
+      }
+    }
+    else if (view === 'overlay') { if (G[i] < 255 && G[i] <= lim) { c = lut[ageOf(G[i])]; a = 215; } }
+    else if (at >= 1 ? finalLine : inside(i) && edge()) { c = lut[ageOf(R[i] < 255 ? R[i] : 254)]; a = 255; }
+    if (c) { px[i * 4] = c[0]; px[i * 4 + 1] = c[1]; px[i * 4 + 2] = c[2]; px[i * 4 + 3] = a; }
+  }
+  g.putImageData(img, 0, 0);
+}
+
+// paint every specimen canvas now and whenever new ones appear
+export function startSpecimens(samples) {
+  SAMPLES = samples;
+  const run = root => root.querySelectorAll && root.querySelectorAll('canvas.spec').forEach(paint);
+  new MutationObserver(ms => ms.forEach(m => m.addedNodes.forEach(n => { if (n.nodeType === 1) { if (n.matches?.('canvas.spec')) paint(n); run(n); } })))
+    .observe(document.body, { childList: true, subtree: true });
+  run(document);
+}

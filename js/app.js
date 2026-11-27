@@ -1,5 +1,7 @@
 import { METH, TOOLS } from './data/methods.js';
 import { mountSimulator } from './tools/simulator.js';
+import { startSpecimens, specState, setSpecState } from './ui/specimen.js';
+import { stainPicker, STAINS } from './ui/stains.js';
 import { mountCVAE } from './tools/cvae.js';
 import { mountNeural } from './tools/neural.js';
 const LIVE = { sim: mountSimulator, cvae: mountCVAE, neural: mountNeural, compare: (p, h) => mountNeural(p, h, { compare: true }) };
@@ -26,7 +28,7 @@ function home(){
     if (c === 'x') h += '<div class="cell x"></div>';
     else if (c === 'g') h += '<div class="cell g x"></div>';
     else { const s = S[ORDER[k++]];
-      h += `<a class="cell i" href="#s${s.n}"><img class="ink" src="${s.img}" alt="Sample ${s.n}"><span class="tag">${s.n} · ${M[s.src].name}</span></a>`; }
+      h += `<a class="cell i" href="#s${s.n}" aria-label="Sample ${s.n}">${spec(s)}<span class="tag">${s.n} · ${M[s.src].name}</span></a>`; }
   }
   $('home').innerHTML = h;
   const cells = [...document.querySelectorAll('.cell.i')];
@@ -34,8 +36,10 @@ function home(){
 }
 
 /* ---------- helpers ---------- */
-const tile = (s, label, href) => `<${href ? `a href="${href}"` : 'div'} class="tile"><img class="ink" src="${s.img}" alt=""><span class="tag">${label}</span></${href ? 'a' : 'div'}>`;
-const wide = (s, label) => `<div class="tile wide fixed"><img class="ink" src="${s.img}" alt=""><span class="tag">${label}</span></div>`;
+const spec = (s, at) => `<canvas class="spec" data-n="${s.n}"${at != null ? ` data-at="${at}"` : ''} role="img" aria-label="Sample ${s.n}"></canvas>`;
+const tile = (s, label, href, at) => `<${href ? `a href="${href}"` : 'div'} class="tile">${spec(s, at)}<span class="tag">${label}</span></${href ? 'a' : 'div'}>`;
+const wide = (s, label) => `<div class="tile wide fixed">${spec(s)}<span class="tag">${label}</span></div>`;
+const stainBox = () => { const { stain, view } = specState(); return `<div class="stainbox">${stainPicker(stain, ['line', 'fill', 'overlay'], view)}</div>`; };
 const dl = rows => `<dl>${rows.map(([a,b]) => `<dt>${a}:</dt><dd>${b}</dd>`).join('')}</dl>`;
 const head2 = (name, back, label) => `<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><div class="pill">${name}</div><a class="pill dim" href="${back}">${label}<span class="tri">▼</span></a></div>`;
 function showPane(html){ $('overview').classList.add('hide'); const p = $('pane'); p.classList.remove('hide'); p.innerHTML = html; }
@@ -45,6 +49,7 @@ let filter = 'all';
 const FILTERS = [['all','All'],['sim','Simulator'],['v42','v4.2 prior'],['v5','V5 prior'],['kept','V5 kept'],['mask','Masked prior'],['rep','Masked + repair'],['g65','V6.5 growth net']];
 function overview(){
   $('overview').classList.remove('hide'); $('pane').classList.add('hide');
+  $('stainBox').innerHTML = stainBox();
   $('filters').innerHTML = FILTERS.map(([k,n]) => `<button data-f="${k}" class="${k===filter?'on':''}">${n}</button>`).join('');
   const list = S.filter(s => filter === 'all' || s.src === filter);
   $('list').innerHTML = list.map(s =>
@@ -61,8 +66,10 @@ function sample(s){
       <div class="h">Description</div>
       <p class="p">${m.desc.replace('{s}', s.shape)}</p>
       ${st.length > 1 ? `<div class="h">Stages</div>${dl(st.map((x,k) => [String(k+1).padStart(2,'0'), x.label]))}` : ''}
+      ${stainBox()}
+      ${s.aged ? '' : '<p class="p soon" style="margin-top:10px">No saved growth frames for this output, so it is shown in one colour, not by age.</p>'}
     </div>`);
-  $('tiles').innerHTML = wide(s, st[st.length-1].label) + st.slice(0,-1).map(x => tile(x, x.label)).join('');
+  $('tiles').innerHTML = wide(s, st[st.length-1].label) + st.slice(0,-1).map((x, k) => tile(s, x.label, null, s.stageAt?.[k])).join('');
 }
 
 /* ---------- methods ---------- */
@@ -139,6 +146,15 @@ function route(){
   scrollTo(0,0);
 }
 addEventListener('hashchange', route);
+// stain + view for the archive (the live tools have their own, in .simpanel)
+document.addEventListener('click', e => {
+  if (e.target.closest('.simpanel')) return;
+  const st = e.target.closest('.stainbox [data-stain]'), v = e.target.closest('.stainbox [data-view]');
+  if (!st && !v) return;
+  const box = (st || v).closest('.stainbox');
+  if (st) { box.querySelectorAll('[data-stain]').forEach(b => b.classList.toggle('on', b === st)); box.querySelector('.stain-name').textContent = STAINS[st.dataset.stain].name; setSpecState({ stain: st.dataset.stain }); }
+  if (v) { box.querySelectorAll('[data-view]').forEach(b => b.classList.toggle('on', b === v)); setSpecState({ view: v.dataset.view }); }
+});
 document.addEventListener('click', e => {
   const f = e.target.closest('[data-f]'); if (f) { filter = f.dataset.f; overview(); }
 });
@@ -156,4 +172,5 @@ document.addEventListener('mousemove', e => {
   peek.style.left = (e.clientX + 70) + 'px'; peek.style.top = e.clientY + 'px'; peek.classList.add('on');
 });
 
+startSpecimens(S);
 route();
