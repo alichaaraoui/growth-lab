@@ -162,12 +162,21 @@ input[type=range]::-moz-range-thumb{width:11px;height:11px;border:0;border-radiu
 .simtile.dark .tag{background:rgba(255,255,255,.14);color:#fff}
 
 /* stained specimens (js/ui/specimen.js) */
-canvas.spec{position:absolute;inset:9%;width:82%;height:82%;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+canvas.spec{position:absolute;inset:0;width:100%;height:100%;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
 .tile:hover canvas.spec{transform:scale(1.035)}
-.cell.i canvas.spec{inset:8%;width:84%;height:84%}
+.cell.i canvas.spec{inset:0;width:100%;height:100%}
 .cell.i:hover canvas.spec{transform:scale(1.06)}
 .stainbox{margin:0 0 14px}
 .stainbox .h{border:0;padding:0;margin:0 0 8px;font-size:9.5px;letter-spacing:.06em}
 .stainbox .stains,.stainbox .seg{background:#fff}
 #stainBox .stainbox{margin-bottom:12px}
 .panel .stainbox{margin-top:24px}
+
+/* zoomable specimen on the sample page */
+.tile.zoom canvas.spec{cursor:grab;touch-action:none}
+.tile.zoom canvas.spec:active{cursor:grabbing}
+.tile.zoom:hover canvas.spec{transform:none}
+.zoombar{position:absolute;top:16px;right:16px;display:flex;gap:4px;z-index:2}
+.zoombar button{height:30px;min-width:30px;padding:0 10px;border-radius:999px;background:rgba(255,255,255,.88);backdrop-filter:blur(8px);font-size:13px;text-align:center}
+.zoombar button:hover{background:#fff}
+.zoombar .zk{min-width:52px;color:#777;font-variant-numeric:tabular-nums}

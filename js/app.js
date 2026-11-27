@@ -41,7 +41,9 @@ const spec = (s, at, own) => `<canvas class="spec" data-n="${s.n}"${at != null ?
 const MIX_STAIN = ['histology', 'microscopy', 'coral', 'magma'], MIX_VIEW = ['line', 'overlay'];   // the landing shows linework only, no filled bodies
 let mixAged = 0;
 const tile = (s, label, href, at) => `<${href ? `a href="${href}"` : 'div'} class="tile">${spec(s, at)}<span class="tag">${label}</span></${href ? 'a' : 'div'}>`;
-const wide = (s, label) => `<div class="tile wide fixed">${spec(s)}<span class="tag">${label}</span></div>`;
+const wide = (s, label) => `<div class="tile wide fixed zoom">${spec(s).replace('<canvas ', '<canvas data-zoom ')}
+  <div class="zoombar"><button type="button" data-z="out" aria-label="Zoom out">−</button><button type="button" class="zk" data-z="reset" aria-label="Reset zoom">100%</button><button type="button" data-z="in" aria-label="Zoom in">+</button></div>
+  <span class="tag">${label} · scroll or pinch to zoom</span></div>`;
 const stainBox = () => { const { stain, view } = specState(); return `<div class="stainbox">${stainPicker(stain, ['line', 'fill', 'overlay'], view)}</div>`; };
 const dl = rows => `<dl>${rows.map(([a,b]) => `<dt>${a}:</dt><dd>${b}</dd>`).join('')}</dl>`;
 const head2 = (name, back, label) => `<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><div class="pill">${name}</div><a class="pill dim" href="${back}">${label}<span class="tri">▼</span></a></div>`;
@@ -149,6 +151,12 @@ function route(){
   scrollTo(0,0);
 }
 addEventListener('hashchange', route);
+document.addEventListener('click', e => {
+  const b = e.target.closest('.zoombar [data-z]'); if (!b) return;
+  const cv = b.closest('.tile').querySelector('canvas.spec');
+  if (b.dataset.z === 'in') cv.zoomBy(1.6); else if (b.dataset.z === 'out') cv.zoomBy(1 / 1.6); else cv.zoomReset();
+});
+document.addEventListener('zoom', e => { const k = e.target.closest('.tile')?.querySelector('.zk'); if (k) k.textContent = Math.round(e.detail * 100) + '%'; }, true);
 // stain + view for the archive (the live tools have their own, in .simpanel)
 document.addEventListener('click', e => {
   if (e.target.closest('.simpanel')) return;
