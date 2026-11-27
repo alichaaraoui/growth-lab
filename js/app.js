@@ -41,7 +41,7 @@ const spec = (s, at, own) => `<canvas class="glow" aria-hidden="true"></canvas><
 const MIX_STAIN = ['histology', 'microscopy', 'coral', 'magma'], MIX_VIEW = ['line', 'overlay'];   // the landing shows linework only, no filled bodies
 let mixAged = 0;
 const tile = (s, label, href, at) => `<${href ? `a href="${href}"` : 'div'} class="tile">${spec(s, at)}<span class="tag">${label}</span></${href ? 'a' : 'div'}>`;
-const wide = (s, label) => `<div class="tile wide fixed zoom">${spec(s).replace('<canvas ', '<canvas data-zoom ')}
+const wide = (s, label) => `<div class="tile wide fixed zoom">${spec(s).replace('<canvas class="spec"', '<canvas data-zoom class="spec"')}
   <div class="zoombar"><button type="button" data-z="out" aria-label="Zoom out">−</button><button type="button" class="zk" data-z="reset" aria-label="Reset zoom">100%</button><button type="button" data-z="in" aria-label="Zoom in">+</button></div>
   <span class="tag">${label} · scroll or pinch to zoom</span></div>`;
 const stainBox = () => { const { stain, view } = specState(); return `<div class="stainbox">${stainPicker(stain, ['line', 'fill', 'overlay'], view)}</div>`; };
