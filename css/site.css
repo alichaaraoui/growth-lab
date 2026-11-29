@@ -320,3 +320,22 @@ canvas.spec{z-index:2}
 .tray img{width:100%;border-radius:14px;background:#fff}
 .tray figcaption{display:flex;justify-content:space-between;gap:6px;font-size:10px}
 .tray figcaption a{color:var(--grey)}
+
+/* ---------- one menu (11/29): the header is the brand + a single Menu pill; everything else expands inside it ---------- */
+.top{grid-template-columns:1fr 240px}
+#mMenu{width:min(480px,calc(100vw - 16px));max-height:min(86vh,760px);display:none;padding:10px}
+#mMenu.open{display:grid;gap:6px;align-content:start}
+#mMenu .sub{background:#fff;height:34px}
+#mMenu .sub[aria-expanded=true]{background:var(--ink);color:#fff}
+#mMenu .sub[aria-expanded=true] .tri{opacity:.7}
+#mMenu .drop>div{padding:0 6px}
+#mMenu .drop.open>div{padding:6px 6px 10px}
+#mMenu .libgroup{grid-template-columns:110px 1fr}
+#mMenu .stainbox{margin:0}
+#mMenu .p{max-width:none}
+@media (max-width:820px){
+  .top{grid-template-columns:1fr 120px}
+  .top .brand{grid-column:auto}
+  .top .brand>span:last-child{display:none}
+  #mMenu{position:fixed;top:48px;left:8px;right:8px;width:auto}
+}

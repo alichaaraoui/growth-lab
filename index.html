@@ -14,32 +14,27 @@
 <header class="top">
   <a class="pill brand" href="#"><span class="mark">GROWTH LAB</span><span>Differential growth · Samples and methods</span></a>
   <div class="navwrap">
-    <button class="pill nav" data-menu="mSamples" aria-expanded="false">Samples<span class="tri">▼</span></button>
-    <div class="menu" id="mSamples" role="menu">
-      <div id="lib"></div>
-    </div>
-  </div>
-  <div class="navwrap">
-    <button class="pill nav" data-menu="mMethods" aria-expanded="false">Methods<span class="tri">▼</span></button>
-    <div class="menu" id="mMethods" role="menu">
-      <div class="row mrow head"><span>#</span><span>Method</span><span>In the lab</span></div>
-      <div class="list" id="mlist"></div>
-    </div>
-  </div>
-  <div class="navwrap">
-    <a class="pill nav" href="#play" data-sec="play">Playground<span>→</span></a>
-  </div>
-  <div class="navwrap">
-    <button class="pill nav" data-menu="mAbout" aria-expanded="false">About<span class="tri">▼</span></button>
-    <div class="menu right" id="mAbout">
-      <div class="h">Information</div>
-      <p class="p">Growth Lab studies differential growth, the rule behind coral, brain folds and lettuce leaves. Every pattern here is kept as a sample, grown by the simulator or invented by one of our models. Methods with a live tool run right in the page.</p>
-      <div class="h">Data</div>
-      <div class="lines"><div>2,500 simulator runs</div><div>21 start shapes</div><div>2,000 / 250 / 250 split</div></div>
-      <div class="h">Team</div>
-      <div class="lines"><div>Ali Chaaraoui</div><div>Jay Anupoju</div><div>Dr. Ferdousi, advisor</div></div>
-      <div class="h">Contact</div>
-      <div class="lines"><div>alichaaraoui.com</div></div>
+    <button class="pill nav" data-menu="mMenu" aria-expanded="false">Menu<span class="tri">▼</span></button>
+    <div class="menu right" id="mMenu" role="menu">
+      <button type="button" class="pill dim sub" data-sub="samples" aria-expanded="false">Samples<span class="tri">▼</span></button>
+      <div class="drop" id="sub-samples"><div><div id="lib"></div></div></div>
+      <button type="button" class="pill dim sub" data-sub="methods" aria-expanded="false">Methods<span class="tri">▼</span></button>
+      <div class="drop" id="sub-methods"><div>
+        <div class="row mrow head"><span>#</span><span>Method</span><span>In the lab</span></div>
+        <div class="list" id="mlist"></div></div></div>
+      <a class="pill dim sub" href="#play">Playground<span>→</span></a>
+      <button type="button" class="pill dim sub" data-sub="colours" aria-expanded="false">Specimen colours<span class="tri">▼</span></button>
+      <div class="drop" id="sub-colours"><div><div id="stainSlot"></div></div></div>
+      <button type="button" class="pill dim sub" data-sub="about" aria-expanded="false">About<span class="tri">▼</span></button>
+      <div class="drop" id="sub-about"><div>
+        <p class="p">Growth Lab studies differential growth, the rule behind coral, brain folds and lettuce leaves. Every pattern here is kept as a sample, grown by the simulator or invented by one of our models. Try the models in the Playground.</p>
+        <div class="h">Data</div>
+        <div class="lines"><div>2,500 simulator runs</div><div>21 start shapes</div><div>2,000 / 250 / 250 split</div></div>
+        <div class="h">Team</div>
+        <div class="lines"><div>Ali Chaaraoui &amp; Jay Anupoju</div><div>Dr. Ferdousi, advisor</div><div>A research project at UNC Charlotte</div></div>
+        <div class="h">Contact</div>
+        <div class="lines"><a href="https://alichaaraoui.com" target="_blank" rel="noopener">alichaaraoui.com</a></div>
+        <p class="p soon" style="margin-top:14px">© 2026 Growth Lab</p></div></div>
     </div>
   </div>
 </header>
@@ -50,10 +45,6 @@
 <main class="wrap">
   <section class="col">
     <div id="pane" class="col"></div>
-    <div class="foot">
-      <div class="pill">© 2026 Growth Lab</div>
-      <div class="pill">A research project at UNC Charlotte</div>
-    </div>
   </section>
 
   <section class="col">

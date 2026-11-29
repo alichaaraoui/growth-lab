@@ -50,7 +50,8 @@ const wide = (s, label) => `<div class="tile wide fixed zoom">${spec(s).replace(
 const stainBox = () => { const { stain, view } = specState(); return `<div class="stainbox">${stainPicker(stain, ['line', 'fill', 'overlay'], view)}</div>`; };
 const dl = rows => `<dl>${rows.map(([a,b]) => `<dt>${a}:</dt><dd>${b}</dd>`).join('')}</dl>`;
 const head2 = (name, right) => `<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><div class="pill">${name}</div>${right}</div>`;
-const menuPill = (id, label) => `<button type="button" class="pill dim" data-menu="${id}">${label}<span class="tri">▼</span></button>`;
+// a pill that opens the one Menu at a section (samples | methods | colours | about)
+const menuPill = (sub, label) => `<button type="button" class="pill dim" data-menu="mMenu" data-open-sub="${sub}">${label}<span class="tri">▼</span></button>`;
 function showPane(html){ $('pane').innerHTML = html; }
 
 /* ---------- menus (Samples, Methods, About): dropdowns over the page ---------- */
@@ -77,24 +78,30 @@ function closeMenus(except){
   document.querySelectorAll('.menu.open').forEach(m => { if (m.id !== except) m.classList.remove('open'); });
   document.querySelectorAll('[data-menu]').forEach(b => b.setAttribute('aria-expanded', !!except && b.dataset.menu === except && $(except).classList.contains('open')));
 }
-function openMenu(id, on){
-  const m = $(id), o = on ?? !m.classList.contains('open');
-  if (id === 'mSamples') fillSamples(); if (id === 'mMethods') fillMethods();
+function openSub(k, on){   // one section of the menu open at a time
+  document.querySelectorAll('#mMenu [data-sub]').forEach(b => {
+    const o = b.dataset.sub === k && (on ?? b.getAttribute('aria-expanded') !== 'true');
+    b.setAttribute('aria-expanded', o); $('sub-' + b.dataset.sub).classList.toggle('open', o);
+  });
+}
+function openMenu(id, on, sub){
+  const m = $(id), o = on ?? (sub ? true : !m.classList.contains('open'));
+  if (o) { fillSamples(); fillMethods(); $('stainSlot').innerHTML = stainBox(); }
   m.classList.toggle('open', o); closeMenus(o ? id : null);
+  if (o && sub) openSub(sub, true);
 }
 
 /* ---------- a sample ---------- */
 function sample(s){
   const m = M[s.src], st = s.stages.concat([{img: s.img, label: s.src === 'sim' ? 'Final state' : 'Output'}]);
   const meth = METH.find(x => x.src.includes(s.src));
-  showPane(head2(`Sample ${s.n} · ${m.name}`, menuPill('mSamples', 'All samples')) + `
+  showPane(head2(`Sample ${s.n} · ${m.name}`, menuPill('samples', 'All samples')) + `
     <div class="panel" style="width:50%;min-width:280px">
       <div class="h">Information</div>
       ${dl([['Sample', s.n], ['Method', `<a href="#m-${meth.k}"><u>${meth.name}</u></a>`], ['By', m.by], ['Start shape', cap(s.shape)]].concat(s.run ? [['Run', s.run]] : [], s.pieces != null ? [['Pieces', s.pieces]] : []))}
       <div class="h">Description</div>
       <p class="p">${m.desc.replace('{s}', s.shape)}</p>
       ${st.length > 1 ? `<div class="h">Stages</div>${dl(st.map((x,k) => [String(k+1).padStart(2,'0'), x.label]))}` : ''}
-      ${stainBox()}
       ${s.aged ? '' : '<p class="p soon" style="margin-top:10px">No saved growth frames for this output, so it is shown in one colour, not by age.</p>'}
     </div>`);
   $('tiles').innerHTML = wide(s, st[st.length-1].label) + st.slice(0,-1).map((x, k) => tile(s, x.label, null, s.stageAt?.[k])).join('');
@@ -127,10 +134,10 @@ function researchSections(m){
 }
 function method(m){
   const live = TOOL_OF[m.k], mine = S.filter(s => m.src.includes(s.src));
-  showPane(head2(`${m.name}`, menuPill('mMethods', 'All methods')) + `
+  showPane(head2(`${m.name}`, menuPill('methods', 'All methods')) + `
     ${live ? `<a class="pill tryplay" href="#play-${live}">Try in playground<span>→</span></a>` : ''}
     <div class="accs">${researchSections(m)}</div>
-    <div class="panel">${live ? '' : '<div class="h">Playground</div><div class="soon">No live tool for this method yet</div>'}${stainBox()}</div>`);
+    ${live ? '' : '<div class="panel"><div class="h">Playground</div><div class="soon">No live tool for this method yet</div></div>'}`);
   $('tiles').innerHTML = (m.rep ? wide(byN(m.rep), `${m.name}`) : '') + mine.filter(s => s.n !== m.rep).map(s => tile(s, `Sample ${s.n}`, `#s${s.n}`)).join('');
 }
 
@@ -141,7 +148,7 @@ const tray = [];
 const normShape = t => (t || '').toLowerCase().replace(/random|shape|point|[()\s-]/g, '');
 function playground(key){
   if (key && PLAY.some(p => p[0] === key)) playKey = key;
-  showPane(head2('Playground', menuPill('mMethods', 'All methods')) + `
+  showPane(head2('Playground', menuPill('methods', 'All methods')) + `
     <div class="playlist">${PLAY.map(([k, n]) => `<button type="button" class="pill dim${k === playKey ? ' on' : ''}" data-play="${k}">${n}</button>`).join('')}</div>
     <div class="panel simpanel"><div id="simPanel"></div></div>`);
   $('tiles').innerHTML = `<div id="simHost" style="grid-column:1/-1"></div>
@@ -191,12 +198,12 @@ function drawTray(){
 }
 
 /* ---------- routing ---------- */
-const OLD = { index: ['', 'mSamples'], methods: ['', 'mMethods'], tools: ['', 'mMethods'], about: ['', 'mAbout'],
-  't-sim': ['play-sim'], 't-cvae': ['play-cvae'], 't-neural': ['play-neural'], 't-compare': ['play-compare'], 't-archive': ['', 'mSamples'],
+const OLD = { index: ['', 'samples'], samples: ['', 'samples'], methods: ['', 'methods'], tools: ['', 'methods'], about: ['', 'about'],
+  't-sim': ['play-sim'], 't-cvae': ['play-cvae'], 't-neural': ['play-neural'], 't-compare': ['play-compare'], 't-archive': ['', 'samples'],
   'm-g65:compare': ['play-compare'] };
 function route(){
   let h = location.hash.slice(1);
-  if (OLD[h]) { const [to, menu] = OLD[h]; history.replaceState(null, '', '#' + to); h = to; if (menu) setTimeout(() => openMenu(menu, true)); }
+  if (OLD[h]) { const [to, menu] = OLD[h]; history.replaceState(null, '', '#' + to); h = to; if (menu) setTimeout(() => openMenu('mMenu', true, menu)); }
   if (stopTool) { stopTool(); stopTool = null; }
   closeMenus();
   const sec = /^s\d+$/.test(h) ? 'mSamples' : /^m-/.test(h) ? 'mMethods' : /^play/.test(h) ? 'play' : '';
@@ -233,7 +240,9 @@ document.addEventListener('click', e => {
 });
 document.addEventListener('click', e => {
   const pg = e.target.closest('[data-pg]'); if (pg) { e.stopPropagation(); const k = pg.dataset.pg, n = S.filter(x => GROUPS.find(g => g[0] === k)[2].includes(x.src)).length; page[k] = Math.max(0, Math.min(n - 1, (page[k] || 0) + +pg.dataset.d)); fillSamples(); return; }
-  const b = e.target.closest('[data-menu]'); if (b) { openMenu(b.dataset.menu); return; }
+  const sb = e.target.closest('#mMenu [data-sub]'); if (sb) { openSub(sb.dataset.sub); return; }
+  if (e.target.closest('#mMenu a[href]')) { closeMenus(); return; }
+  const b = e.target.closest('[data-menu]'); if (b) { openMenu(b.dataset.menu, null, b.dataset.openSub); return; }
   if (!e.target.closest('.menu')) closeMenus();
 });
 addEventListener('keydown', e => { if (e.key === 'Escape') closeMenus(); });
