@@ -31,6 +31,11 @@ export const CVAE_ICON = {
   pentagon: SHAPES.Pentagon, 'random blob': SHAPES.Blob, 'random polygon': IRREGULAR, rectangle: SHAPES.Rectangle,
   square: SHAPES.Square, 'star (5-point)': SHAPES['Star 5'], 'star (6-point)': SHAPES['Star 6'],
   'star (8-point)': SHAPES['Star 8'], triangle: SHAPES.Triangle,
+  // the four extra start shapes of the v6_4 data (V9)
+  'T-shape': [[-18, -18], [18, -18], [18, -8], [5, -8], [5, 18], [-5, 18], [-5, -8], [-18, -8]],
+  'U-shape': [[-18, -18], [-8, -18], [-8, 8], [8, 8], [8, -18], [18, -18], [18, 18], [-18, 18]],
+  zigzag: [[-20, -6], [-10, -16], [0, -6], [10, -16], [20, -6], [20, 4], [10, -6], [0, 4], [-10, -6], [-20, 4]],
+  'random points': [[-14, -12], [2, -17], [16, -6], [12, 13], [-4, 9], [-17, 5]],
 };
 
 // [x, y] or {x, y} points -> an SVG path scaled into a 48 x 48 box

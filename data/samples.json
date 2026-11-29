@@ -17,11 +17,11 @@
    ],
    "pieces": null,
    "n": "01",
-   "aged": true,
    "stageAt": [
     0.0,
     0.4872
    ],
+   "aged": true,
    "spec": "assets/specimens/01.json"
   },
   {
@@ -63,11 +63,11 @@
    ],
    "pieces": null,
    "n": "04",
-   "aged": true,
    "stageAt": [
     0.0,
     0.5
    ],
+   "aged": true,
    "spec": "assets/specimens/04.json"
   },
   {
@@ -87,11 +87,11 @@
    ],
    "pieces": null,
    "n": "05",
-   "aged": true,
    "stageAt": [
     0.0,
     0.4737
    ],
+   "aged": true,
    "spec": "assets/specimens/05.json"
   },
   {
@@ -111,11 +111,11 @@
    ],
    "pieces": null,
    "n": "06",
-   "aged": true,
    "stageAt": [
     0.0,
     0.5
    ],
+   "aged": true,
    "spec": "assets/specimens/06.json"
   },
   {
@@ -146,11 +146,11 @@
    ],
    "pieces": null,
    "n": "08",
-   "aged": true,
    "stageAt": [
     0.0,
     0.5
    ],
+   "aged": true,
    "spec": "assets/specimens/08.json"
   },
   {
@@ -170,11 +170,11 @@
    ],
    "pieces": null,
    "n": "09",
-   "aged": true,
    "stageAt": [
     0.0,
     0.5
    ],
+   "aged": true,
    "spec": "assets/specimens/09.json"
   },
   {
@@ -194,11 +194,11 @@
    ],
    "pieces": null,
    "n": "10",
-   "aged": true,
    "stageAt": [
     0.0,
     0.5
    ],
+   "aged": true,
    "spec": "assets/specimens/10.json"
   },
   {
@@ -218,11 +218,11 @@
    ],
    "pieces": null,
    "n": "11",
-   "aged": true,
    "stageAt": [
     0.0,
     0.4857
    ],
+   "aged": true,
    "spec": "assets/specimens/11.json"
   },
   {
@@ -242,11 +242,11 @@
    ],
    "pieces": null,
    "n": "12",
-   "aged": true,
    "stageAt": [
     0.0,
     0.4615
    ],
+   "aged": true,
    "spec": "assets/specimens/12.json"
   },
   {
@@ -266,11 +266,11 @@
    ],
    "pieces": null,
    "n": "13",
-   "aged": true,
    "stageAt": [
     0.0,
     0.48
    ],
+   "aged": true,
    "spec": "assets/specimens/13.json"
   },
   {
@@ -290,11 +290,11 @@
    ],
    "pieces": null,
    "n": "14",
-   "aged": true,
    "stageAt": [
     0.0,
     0.48
    ],
+   "aged": true,
    "spec": "assets/specimens/14.json"
   },
   {
@@ -314,11 +314,11 @@
    ],
    "pieces": null,
    "n": "15",
-   "aged": true,
    "stageAt": [
     0.0,
     0.5
    ],
+   "aged": true,
    "spec": "assets/specimens/15.json"
   },
   {
@@ -338,11 +338,11 @@
    ],
    "pieces": null,
    "n": "16",
-   "aged": true,
    "stageAt": [
     0.0,
     0.48
    ],
+   "aged": true,
    "spec": "assets/specimens/16.json"
   },
   {
@@ -362,11 +362,11 @@
    ],
    "pieces": null,
    "n": "17",
-   "aged": true,
    "stageAt": [
     0.0,
     0.48
    ],
+   "aged": true,
    "spec": "assets/specimens/17.json"
   },
   {
@@ -386,11 +386,11 @@
    ],
    "pieces": null,
    "n": "18",
-   "aged": true,
    "stageAt": [
     0.0,
     0.48
    ],
+   "aged": true,
    "spec": "assets/specimens/18.json"
   },
   {
@@ -410,11 +410,11 @@
    ],
    "pieces": null,
    "n": "19",
-   "aged": true,
    "stageAt": [
     0.0,
     0.48
    ],
+   "aged": true,
    "spec": "assets/specimens/19.json"
   },
   {
@@ -434,11 +434,11 @@
    ],
    "pieces": null,
    "n": "20",
-   "aged": true,
    "stageAt": [
     0.0,
     0.48
    ],
+   "aged": true,
    "spec": "assets/specimens/20.json"
   },
   {
@@ -836,6 +836,1095 @@
    "n": "56",
    "aged": false,
    "spec": "assets/specimens/56.json"
+  },
+  {
+   "src": "v9",
+   "shape": "star (5-point)",
+   "img": "assets/samples/091.png",
+   "run": "V9 test 0, kept",
+   "stages": [],
+   "pieces": "15 \u2192 1",
+   "n": "57",
+   "aged": false,
+   "spec": "assets/specimens/57.json"
+  },
+  {
+   "src": "v9",
+   "shape": "rectangle",
+   "img": "assets/samples/092.png",
+   "run": "V9 test 1, kept",
+   "stages": [],
+   "pieces": "12 \u2192 1",
+   "n": "58",
+   "aged": false,
+   "spec": "assets/specimens/58.json"
+  },
+  {
+   "src": "v9",
+   "shape": "cross",
+   "img": "assets/samples/093.png",
+   "run": "V9 test 5, kept",
+   "stages": [],
+   "pieces": "7 \u2192 1",
+   "n": "59",
+   "aged": false,
+   "spec": "assets/specimens/59.json"
+  },
+  {
+   "src": "v9",
+   "shape": "random points",
+   "img": "assets/samples/094.png",
+   "run": "V9 test 8, kept",
+   "stages": [],
+   "pieces": "5 \u2192 1",
+   "n": "60",
+   "aged": false,
+   "spec": "assets/specimens/60.json"
+  },
+  {
+   "src": "v9",
+   "shape": "triangle",
+   "img": "assets/samples/095.png",
+   "run": "V9 test 14, kept",
+   "stages": [],
+   "pieces": "13 \u2192 1",
+   "n": "61",
+   "aged": false,
+   "spec": "assets/specimens/61.json"
+  },
+  {
+   "src": "v9",
+   "shape": "pentagon",
+   "img": "assets/samples/096.png",
+   "run": "V9 test 16, kept",
+   "stages": [],
+   "pieces": "8 \u2192 1",
+   "n": "62",
+   "aged": false,
+   "spec": "assets/specimens/62.json"
+  },
+  {
+   "src": "v9",
+   "shape": "U-shape",
+   "img": "assets/samples/097.png",
+   "run": "V9 test 22, kept",
+   "stages": [],
+   "pieces": "5 \u2192 1",
+   "n": "63",
+   "aged": false,
+   "spec": "assets/specimens/63.json"
+  },
+  {
+   "src": "v9",
+   "shape": "zigzag",
+   "img": "assets/samples/098.png",
+   "run": "V9 test 23, kept",
+   "stages": [],
+   "pieces": "5 \u2192 1",
+   "n": "64",
+   "aged": false,
+   "spec": "assets/specimens/64.json"
+  },
+  {
+   "src": "v9",
+   "shape": "triangle",
+   "img": "assets/samples/099.png",
+   "run": "V9 test 27, kept",
+   "stages": [],
+   "pieces": "16 \u2192 1",
+   "n": "65",
+   "aged": false,
+   "spec": "assets/specimens/65.json"
+  },
+  {
+   "src": "v9",
+   "shape": "ellipse",
+   "img": "assets/samples/100.png",
+   "run": "V9 test 28, kept",
+   "stages": [],
+   "pieces": "8 \u2192 1",
+   "n": "66",
+   "aged": false,
+   "spec": "assets/specimens/66.json"
+  },
+  {
+   "src": "v9",
+   "shape": "random points",
+   "img": "assets/samples/101.png",
+   "run": "V9 test 30, kept",
+   "stages": [],
+   "pieces": "9 \u2192 1",
+   "n": "67",
+   "aged": false,
+   "spec": "assets/specimens/67.json"
+  },
+  {
+   "src": "v9",
+   "shape": "circle",
+   "img": "assets/samples/102.png",
+   "run": "V9 test 35, kept",
+   "stages": [],
+   "pieces": "15 \u2192 1",
+   "n": "68",
+   "aged": false,
+   "spec": "assets/specimens/68.json"
+  },
+  {
+   "src": "v9",
+   "shape": "random points",
+   "img": "assets/samples/103.png",
+   "run": "V9 test 36, kept",
+   "stages": [],
+   "pieces": "15 \u2192 1",
+   "n": "69",
+   "aged": false,
+   "spec": "assets/specimens/69.json"
+  },
+  {
+   "src": "v9",
+   "shape": "random blob",
+   "img": "assets/samples/104.png",
+   "run": "V9 test 40, kept",
+   "stages": [],
+   "pieces": "6 \u2192 1",
+   "n": "70",
+   "aged": false,
+   "spec": "assets/specimens/70.json"
+  },
+  {
+   "src": "v9",
+   "shape": "random points",
+   "img": "assets/samples/105.png",
+   "run": "V9 test 43, kept",
+   "stages": [],
+   "pieces": "15 \u2192 1",
+   "n": "71",
+   "aged": false,
+   "spec": "assets/specimens/71.json"
+  },
+  {
+   "src": "v9",
+   "shape": "random points",
+   "img": "assets/samples/106.png",
+   "run": "V9 test 48, kept",
+   "stages": [],
+   "pieces": "5 \u2192 1",
+   "n": "72",
+   "aged": false,
+   "spec": "assets/specimens/72.json"
+  },
+  {
+   "src": "v9",
+   "shape": "random points",
+   "img": "assets/samples/107.png",
+   "run": "V9 test 50, kept",
+   "stages": [],
+   "pieces": "13 \u2192 1",
+   "n": "73",
+   "aged": false,
+   "spec": "assets/specimens/73.json"
+  },
+  {
+   "src": "v9",
+   "shape": "heptagon",
+   "img": "assets/samples/108.png",
+   "run": "V9 test 53, kept",
+   "stages": [],
+   "pieces": "21 \u2192 1",
+   "n": "74",
+   "aged": false,
+   "spec": "assets/specimens/74.json"
+  },
+  {
+   "src": "v9",
+   "shape": "U-shape",
+   "img": "assets/samples/109.png",
+   "run": "V9 test 55, kept",
+   "stages": [],
+   "pieces": "10 \u2192 1",
+   "n": "75",
+   "aged": false,
+   "spec": "assets/specimens/75.json"
+  },
+  {
+   "src": "v9",
+   "shape": "pentagon",
+   "img": "assets/samples/110.png",
+   "run": "V9 test 57, kept",
+   "stages": [],
+   "pieces": "6 \u2192 1",
+   "n": "76",
+   "aged": false,
+   "spec": "assets/specimens/76.json"
+  },
+  {
+   "src": "v9",
+   "shape": "ellipse",
+   "img": "assets/samples/111.png",
+   "run": "V9 test 62, kept",
+   "stages": [],
+   "pieces": "18 \u2192 1",
+   "n": "77",
+   "aged": false,
+   "spec": "assets/specimens/77.json"
+  },
+  {
+   "src": "v9",
+   "shape": "U-shape",
+   "img": "assets/samples/112.png",
+   "run": "V9 test 63, kept",
+   "stages": [],
+   "pieces": "11 \u2192 1",
+   "n": "78",
+   "aged": false,
+   "spec": "assets/specimens/78.json"
+  },
+  {
+   "src": "v9",
+   "shape": "random points",
+   "img": "assets/samples/113.png",
+   "run": "V9 test 64, kept",
+   "stages": [],
+   "pieces": "14 \u2192 1",
+   "n": "79",
+   "aged": false,
+   "spec": "assets/specimens/79.json"
+  },
+  {
+   "src": "v9",
+   "shape": "rectangle",
+   "img": "assets/samples/114.png",
+   "run": "V9 test 67, kept",
+   "stages": [],
+   "pieces": "21 \u2192 1",
+   "n": "80",
+   "aged": false,
+   "spec": "assets/specimens/80.json"
+  },
+  {
+   "src": "v9",
+   "shape": "rectangle",
+   "img": "assets/samples/115.png",
+   "run": "V9 test 69, kept",
+   "stages": [],
+   "pieces": "5 \u2192 1",
+   "n": "81",
+   "aged": false,
+   "spec": "assets/specimens/81.json"
+  },
+  {
+   "src": "v9",
+   "shape": "random points",
+   "img": "assets/samples/116.png",
+   "run": "V9 test 72, kept",
+   "stages": [],
+   "pieces": "12 \u2192 1",
+   "n": "82",
+   "aged": false,
+   "spec": "assets/specimens/82.json"
+  },
+  {
+   "src": "v9",
+   "shape": "triangle",
+   "img": "assets/samples/117.png",
+   "run": "V9 test 75, kept",
+   "stages": [],
+   "pieces": "8 \u2192 1",
+   "n": "83",
+   "aged": false,
+   "spec": "assets/specimens/83.json"
+  },
+  {
+   "src": "v9",
+   "shape": "cross",
+   "img": "assets/samples/118.png",
+   "run": "V9 test 78, kept",
+   "stages": [],
+   "pieces": "15 \u2192 1",
+   "n": "84",
+   "aged": false,
+   "spec": "assets/specimens/84.json"
+  },
+  {
+   "src": "v9",
+   "shape": "crescent",
+   "img": "assets/samples/119.png",
+   "run": "V9 test 79, kept",
+   "stages": [],
+   "pieces": "14 \u2192 1",
+   "n": "85",
+   "aged": false,
+   "spec": "assets/specimens/85.json"
+  },
+  {
+   "src": "v9",
+   "shape": "ellipse",
+   "img": "assets/samples/120.png",
+   "run": "V9 test 82, kept",
+   "stages": [],
+   "pieces": "14 \u2192 1",
+   "n": "86",
+   "aged": false,
+   "spec": "assets/specimens/86.json"
+  },
+  {
+   "src": "v9",
+   "shape": "star (8-point)",
+   "img": "assets/samples/121.png",
+   "run": "V9 test 85, kept",
+   "stages": [],
+   "pieces": "13 \u2192 1",
+   "n": "87",
+   "aged": false,
+   "spec": "assets/specimens/87.json"
+  },
+  {
+   "src": "v9",
+   "shape": "random points",
+   "img": "assets/samples/122.png",
+   "run": "V9 test 89, kept",
+   "stages": [],
+   "pieces": "15 \u2192 1",
+   "n": "88",
+   "aged": false,
+   "spec": "assets/specimens/88.json"
+  },
+  {
+   "src": "v9",
+   "shape": "random points",
+   "img": "assets/samples/123.png",
+   "run": "V9 test 98, kept",
+   "stages": [],
+   "pieces": "18 \u2192 1",
+   "n": "89",
+   "aged": false,
+   "spec": "assets/specimens/89.json"
+  },
+  {
+   "src": "v9",
+   "shape": "star (8-point)",
+   "img": "assets/samples/124.png",
+   "run": "V9 test 99, kept",
+   "stages": [],
+   "pieces": "12 \u2192 1",
+   "n": "90",
+   "aged": false,
+   "spec": "assets/specimens/90.json"
+  },
+  {
+   "src": "v9",
+   "shape": "star (8-point)",
+   "img": "assets/samples/125.png",
+   "run": "V9 test 100, kept",
+   "stages": [],
+   "pieces": "22 \u2192 1",
+   "n": "91",
+   "aged": false,
+   "spec": "assets/specimens/91.json"
+  },
+  {
+   "src": "v9",
+   "shape": "zigzag",
+   "img": "assets/samples/126.png",
+   "run": "V9 test 101, kept",
+   "stages": [],
+   "pieces": "17 \u2192 1",
+   "n": "92",
+   "aged": false,
+   "spec": "assets/specimens/92.json"
+  },
+  {
+   "src": "v9",
+   "shape": "random points",
+   "img": "assets/samples/127.png",
+   "run": "V9 test 103, kept",
+   "stages": [],
+   "pieces": "13 \u2192 1",
+   "n": "93",
+   "aged": false,
+   "spec": "assets/specimens/93.json"
+  },
+  {
+   "src": "v9",
+   "shape": "random polygon",
+   "img": "assets/samples/128.png",
+   "run": "V9 test 107, kept",
+   "stages": [],
+   "pieces": "10 \u2192 1",
+   "n": "94",
+   "aged": false,
+   "spec": "assets/specimens/94.json"
+  },
+  {
+   "src": "v9",
+   "shape": "star (5-point)",
+   "img": "assets/samples/129.png",
+   "run": "V9 test 109, kept",
+   "stages": [],
+   "pieces": "11 \u2192 1",
+   "n": "95",
+   "aged": false,
+   "spec": "assets/specimens/95.json"
+  },
+  {
+   "src": "v9",
+   "shape": "random blob",
+   "img": "assets/samples/130.png",
+   "run": "V9 test 110, kept",
+   "stages": [],
+   "pieces": "8 \u2192 1",
+   "n": "96",
+   "aged": false,
+   "spec": "assets/specimens/96.json"
+  },
+  {
+   "src": "v9",
+   "shape": "square",
+   "img": "assets/samples/131.png",
+   "run": "V9 test 113, kept",
+   "stages": [],
+   "pieces": "7 \u2192 1",
+   "n": "97",
+   "aged": false,
+   "spec": "assets/specimens/97.json"
+  },
+  {
+   "src": "v9",
+   "shape": "L-shape",
+   "img": "assets/samples/132.png",
+   "run": "V9 test 115, kept",
+   "stages": [],
+   "pieces": "18 \u2192 1",
+   "n": "98",
+   "aged": false,
+   "spec": "assets/specimens/98.json"
+  },
+  {
+   "src": "v9",
+   "shape": "ellipse",
+   "img": "assets/samples/133.png",
+   "run": "V9 test 117, kept",
+   "stages": [],
+   "pieces": "9 \u2192 1",
+   "n": "99",
+   "aged": false,
+   "spec": "assets/specimens/99.json"
+  },
+  {
+   "src": "v9",
+   "shape": "random points",
+   "img": "assets/samples/134.png",
+   "run": "V9 test 124, kept",
+   "stages": [],
+   "pieces": "19 \u2192 1",
+   "n": "100",
+   "aged": false,
+   "spec": "assets/specimens/100.json"
+  },
+  {
+   "src": "v9",
+   "shape": "zigzag",
+   "img": "assets/samples/135.png",
+   "run": "V9 test 126, kept",
+   "stages": [],
+   "pieces": "9 \u2192 1",
+   "n": "101",
+   "aged": false,
+   "spec": "assets/specimens/101.json"
+  },
+  {
+   "src": "v9",
+   "shape": "random points",
+   "img": "assets/samples/136.png",
+   "run": "V9 test 129, kept",
+   "stages": [],
+   "pieces": "23 \u2192 1",
+   "n": "102",
+   "aged": false,
+   "spec": "assets/specimens/102.json"
+  },
+  {
+   "src": "v9",
+   "shape": "zigzag",
+   "img": "assets/samples/137.png",
+   "run": "V9 test 130, kept",
+   "stages": [],
+   "pieces": "12 \u2192 1",
+   "n": "103",
+   "aged": false,
+   "spec": "assets/specimens/103.json"
+  },
+  {
+   "src": "v9",
+   "shape": "L-shape",
+   "img": "assets/samples/138.png",
+   "run": "V9 test 131, kept",
+   "stages": [],
+   "pieces": "15 \u2192 1",
+   "n": "104",
+   "aged": false,
+   "spec": "assets/specimens/104.json"
+  },
+  {
+   "src": "v9",
+   "shape": "random points",
+   "img": "assets/samples/139.png",
+   "run": "V9 test 143, kept",
+   "stages": [],
+   "pieces": "14 \u2192 1",
+   "n": "105",
+   "aged": false,
+   "spec": "assets/specimens/105.json"
+  },
+  {
+   "src": "v9",
+   "shape": "star (6-point)",
+   "img": "assets/samples/140.png",
+   "run": "V9 test 145, kept",
+   "stages": [],
+   "pieces": "8 \u2192 1",
+   "n": "106",
+   "aged": false,
+   "spec": "assets/specimens/106.json"
+  },
+  {
+   "src": "v9",
+   "shape": "random points",
+   "img": "assets/samples/141.png",
+   "run": "V9 test 148, kept",
+   "stages": [],
+   "pieces": "20 \u2192 1",
+   "n": "107",
+   "aged": false,
+   "spec": "assets/specimens/107.json"
+  },
+  {
+   "src": "v9",
+   "shape": "square",
+   "img": "assets/samples/142.png",
+   "run": "V9 test 149, kept",
+   "stages": [],
+   "pieces": "17 \u2192 1",
+   "n": "108",
+   "aged": false,
+   "spec": "assets/specimens/108.json"
+  },
+  {
+   "src": "v9",
+   "shape": "star (8-point)",
+   "img": "assets/samples/143.png",
+   "run": "V9 test 152, kept",
+   "stages": [],
+   "pieces": "7 \u2192 1",
+   "n": "109",
+   "aged": false,
+   "spec": "assets/specimens/109.json"
+  },
+  {
+   "src": "v9",
+   "shape": "random points",
+   "img": "assets/samples/144.png",
+   "run": "V9 test 155, kept",
+   "stages": [],
+   "pieces": "7 \u2192 1",
+   "n": "110",
+   "aged": false,
+   "spec": "assets/specimens/110.json"
+  },
+  {
+   "src": "v9",
+   "shape": "square",
+   "img": "assets/samples/145.png",
+   "run": "V9 test 156, kept",
+   "stages": [],
+   "pieces": "16 \u2192 1",
+   "n": "111",
+   "aged": false,
+   "spec": "assets/specimens/111.json"
+  },
+  {
+   "src": "v9",
+   "shape": "random points",
+   "img": "assets/samples/146.png",
+   "run": "V9 test 160, kept",
+   "stages": [],
+   "pieces": "16 \u2192 1",
+   "n": "112",
+   "aged": false,
+   "spec": "assets/specimens/112.json"
+  },
+  {
+   "src": "v9",
+   "shape": "random points",
+   "img": "assets/samples/147.png",
+   "run": "V9 test 161, kept",
+   "stages": [],
+   "pieces": "11 \u2192 1",
+   "n": "113",
+   "aged": false,
+   "spec": "assets/specimens/113.json"
+  },
+  {
+   "src": "v9",
+   "shape": "pentagon",
+   "img": "assets/samples/148.png",
+   "run": "V9 test 165, kept",
+   "stages": [],
+   "pieces": "11 \u2192 1",
+   "n": "114",
+   "aged": false,
+   "spec": "assets/specimens/114.json"
+  },
+  {
+   "src": "v9",
+   "shape": "star (8-point)",
+   "img": "assets/samples/149.png",
+   "run": "V9 test 170, kept",
+   "stages": [],
+   "pieces": "11 \u2192 1",
+   "n": "115",
+   "aged": false,
+   "spec": "assets/specimens/115.json"
+  },
+  {
+   "src": "v9",
+   "shape": "cross",
+   "img": "assets/samples/150.png",
+   "run": "V9 test 172, kept",
+   "stages": [],
+   "pieces": "9 \u2192 1",
+   "n": "116",
+   "aged": false,
+   "spec": "assets/specimens/116.json"
+  },
+  {
+   "src": "v9",
+   "shape": "random points",
+   "img": "assets/samples/151.png",
+   "run": "V9 test 173, kept",
+   "stages": [],
+   "pieces": "14 \u2192 1",
+   "n": "117",
+   "aged": false,
+   "spec": "assets/specimens/117.json"
+  },
+  {
+   "src": "v9",
+   "shape": "heptagon",
+   "img": "assets/samples/152.png",
+   "run": "V9 test 176, kept",
+   "stages": [],
+   "pieces": "11 \u2192 1",
+   "n": "118",
+   "aged": false,
+   "spec": "assets/specimens/118.json"
+  },
+  {
+   "src": "v9",
+   "shape": "hexagon",
+   "img": "assets/samples/153.png",
+   "run": "V9 test 177, kept",
+   "stages": [],
+   "pieces": "17 \u2192 1",
+   "n": "119",
+   "aged": false,
+   "spec": "assets/specimens/119.json"
+  },
+  {
+   "src": "v9",
+   "shape": "random points",
+   "img": "assets/samples/154.png",
+   "run": "V9 test 179, kept",
+   "stages": [],
+   "pieces": "3 \u2192 1",
+   "n": "120",
+   "aged": false,
+   "spec": "assets/specimens/120.json"
+  },
+  {
+   "src": "v9",
+   "shape": "random points",
+   "img": "assets/samples/155.png",
+   "run": "V9 test 180, kept",
+   "stages": [],
+   "pieces": "22 \u2192 1",
+   "n": "121",
+   "aged": false,
+   "spec": "assets/specimens/121.json"
+  },
+  {
+   "src": "v9",
+   "shape": "random points",
+   "img": "assets/samples/156.png",
+   "run": "V9 test 182, kept",
+   "stages": [],
+   "pieces": "20 \u2192 1",
+   "n": "122",
+   "aged": false,
+   "spec": "assets/specimens/122.json"
+  },
+  {
+   "src": "v9",
+   "shape": "random points",
+   "img": "assets/samples/157.png",
+   "run": "V9 test 185, kept",
+   "stages": [],
+   "pieces": "5 \u2192 1",
+   "n": "123",
+   "aged": false,
+   "spec": "assets/specimens/123.json"
+  },
+  {
+   "src": "v9",
+   "shape": "random polygon",
+   "img": "assets/samples/158.png",
+   "run": "V9 test 186, kept",
+   "stages": [],
+   "pieces": "12 \u2192 1",
+   "n": "124",
+   "aged": false,
+   "spec": "assets/specimens/124.json"
+  },
+  {
+   "src": "v9",
+   "shape": "hexagon",
+   "img": "assets/samples/159.png",
+   "run": "V9 test 187, kept",
+   "stages": [],
+   "pieces": "13 \u2192 1",
+   "n": "125",
+   "aged": false,
+   "spec": "assets/specimens/125.json"
+  },
+  {
+   "src": "v9",
+   "shape": "heptagon",
+   "img": "assets/samples/160.png",
+   "run": "V9 test 189, kept",
+   "stages": [],
+   "pieces": "15 \u2192 1",
+   "n": "126",
+   "aged": false,
+   "spec": "assets/specimens/126.json"
+  },
+  {
+   "src": "v9",
+   "shape": "random polygon",
+   "img": "assets/samples/161.png",
+   "run": "V9 test 192, kept",
+   "stages": [],
+   "pieces": "10 \u2192 1",
+   "n": "127",
+   "aged": false,
+   "spec": "assets/specimens/127.json"
+  },
+  {
+   "src": "v9",
+   "shape": "triangle",
+   "img": "assets/samples/162.png",
+   "run": "V9 test 193, kept",
+   "stages": [],
+   "pieces": "11 \u2192 1",
+   "n": "128",
+   "aged": false,
+   "spec": "assets/specimens/128.json"
+  },
+  {
+   "src": "v9",
+   "shape": "rectangle",
+   "img": "assets/samples/163.png",
+   "run": "V9 test 194, kept",
+   "stages": [],
+   "pieces": "8 \u2192 1",
+   "n": "129",
+   "aged": false,
+   "spec": "assets/specimens/129.json"
+  },
+  {
+   "src": "v9",
+   "shape": "star (6-point)",
+   "img": "assets/samples/164.png",
+   "run": "V9 test 195, kept",
+   "stages": [],
+   "pieces": "10 \u2192 1",
+   "n": "130",
+   "aged": false,
+   "spec": "assets/specimens/130.json"
+  },
+  {
+   "src": "v9",
+   "shape": "random polygon",
+   "img": "assets/samples/165.png",
+   "run": "V9 test 199, kept",
+   "stages": [],
+   "pieces": "13 \u2192 1",
+   "n": "131",
+   "aged": false,
+   "spec": "assets/specimens/131.json"
+  },
+  {
+   "src": "v9",
+   "shape": "zigzag",
+   "img": "assets/samples/166.png",
+   "run": "V9 test 200, kept",
+   "stages": [],
+   "pieces": "9 \u2192 1",
+   "n": "132",
+   "aged": false,
+   "spec": "assets/specimens/132.json"
+  },
+  {
+   "src": "v9",
+   "shape": "hexagon",
+   "img": "assets/samples/167.png",
+   "run": "V9 test 201, kept",
+   "stages": [],
+   "pieces": "14 \u2192 1",
+   "n": "133",
+   "aged": false,
+   "spec": "assets/specimens/133.json"
+  },
+  {
+   "src": "v9",
+   "shape": "L-shape",
+   "img": "assets/samples/168.png",
+   "run": "V9 test 202, kept",
+   "stages": [],
+   "pieces": "14 \u2192 1",
+   "n": "134",
+   "aged": false,
+   "spec": "assets/specimens/134.json"
+  },
+  {
+   "src": "v9",
+   "shape": "random points",
+   "img": "assets/samples/169.png",
+   "run": "V9 test 205, kept",
+   "stages": [],
+   "pieces": "9 \u2192 1",
+   "n": "135",
+   "aged": false,
+   "spec": "assets/specimens/135.json"
+  },
+  {
+   "src": "v9",
+   "shape": "L-shape",
+   "img": "assets/samples/170.png",
+   "run": "V9 test 208, kept",
+   "stages": [],
+   "pieces": "10 \u2192 1",
+   "n": "136",
+   "aged": false,
+   "spec": "assets/specimens/136.json"
+  },
+  {
+   "src": "v9",
+   "shape": "random points",
+   "img": "assets/samples/171.png",
+   "run": "V9 test 209, kept",
+   "stages": [],
+   "pieces": "20 \u2192 1",
+   "n": "137",
+   "aged": false,
+   "spec": "assets/specimens/137.json"
+  },
+  {
+   "src": "v9",
+   "shape": "random points",
+   "img": "assets/samples/172.png",
+   "run": "V9 test 210, kept",
+   "stages": [],
+   "pieces": "9 \u2192 1",
+   "n": "138",
+   "aged": false,
+   "spec": "assets/specimens/138.json"
+  },
+  {
+   "src": "v9",
+   "shape": "pentagon",
+   "img": "assets/samples/173.png",
+   "run": "V9 test 211, kept",
+   "stages": [],
+   "pieces": "2 \u2192 1",
+   "n": "139",
+   "aged": false,
+   "spec": "assets/specimens/139.json"
+  },
+  {
+   "src": "v9",
+   "shape": "random points",
+   "img": "assets/samples/174.png",
+   "run": "V9 test 216, kept",
+   "stages": [],
+   "pieces": "12 \u2192 1",
+   "n": "140",
+   "aged": false,
+   "spec": "assets/specimens/140.json"
+  },
+  {
+   "src": "v9",
+   "shape": "random points",
+   "img": "assets/samples/175.png",
+   "run": "V9 test 218, kept",
+   "stages": [],
+   "pieces": "7 \u2192 1",
+   "n": "141",
+   "aged": false,
+   "spec": "assets/specimens/141.json"
+  },
+  {
+   "src": "v9",
+   "shape": "random points",
+   "img": "assets/samples/176.png",
+   "run": "V9 test 219, kept",
+   "stages": [],
+   "pieces": "7 \u2192 1",
+   "n": "142",
+   "aged": false,
+   "spec": "assets/specimens/142.json"
+  },
+  {
+   "src": "v9",
+   "shape": "cross",
+   "img": "assets/samples/177.png",
+   "run": "V9 test 220, kept",
+   "stages": [],
+   "pieces": "3 \u2192 1",
+   "n": "143",
+   "aged": false,
+   "spec": "assets/specimens/143.json"
+  },
+  {
+   "src": "v9",
+   "shape": "star (5-point)",
+   "img": "assets/samples/178.png",
+   "run": "V9 test 221, kept",
+   "stages": [],
+   "pieces": "12 \u2192 1",
+   "n": "144",
+   "aged": false,
+   "spec": "assets/specimens/144.json"
+  },
+  {
+   "src": "v9",
+   "shape": "random points",
+   "img": "assets/samples/179.png",
+   "run": "V9 test 222, kept",
+   "stages": [],
+   "pieces": "8 \u2192 1",
+   "n": "145",
+   "aged": false,
+   "spec": "assets/specimens/145.json"
+  },
+  {
+   "src": "v9",
+   "shape": "random points",
+   "img": "assets/samples/180.png",
+   "run": "V9 test 223, kept",
+   "stages": [],
+   "pieces": "10 \u2192 1",
+   "n": "146",
+   "aged": false,
+   "spec": "assets/specimens/146.json"
+  },
+  {
+   "src": "v9",
+   "shape": "triangle",
+   "img": "assets/samples/181.png",
+   "run": "V9 test 225, kept",
+   "stages": [],
+   "pieces": "6 \u2192 1",
+   "n": "147",
+   "aged": false,
+   "spec": "assets/specimens/147.json"
+  },
+  {
+   "src": "v9",
+   "shape": "L-shape",
+   "img": "assets/samples/182.png",
+   "run": "V9 test 227, kept",
+   "stages": [],
+   "pieces": "16 \u2192 1",
+   "n": "148",
+   "aged": false,
+   "spec": "assets/specimens/148.json"
+  },
+  {
+   "src": "v9",
+   "shape": "hexagon",
+   "img": "assets/samples/183.png",
+   "run": "V9 test 228, kept",
+   "stages": [],
+   "pieces": "7 \u2192 1",
+   "n": "149",
+   "aged": false,
+   "spec": "assets/specimens/149.json"
+  },
+  {
+   "src": "v9",
+   "shape": "random points",
+   "img": "assets/samples/184.png",
+   "run": "V9 test 237, kept",
+   "stages": [],
+   "pieces": "5 \u2192 1",
+   "n": "150",
+   "aged": false,
+   "spec": "assets/specimens/150.json"
+  },
+  {
+   "src": "v9",
+   "shape": "U-shape",
+   "img": "assets/samples/185.png",
+   "run": "V9 test 238, kept",
+   "stages": [],
+   "pieces": "9 \u2192 1",
+   "n": "151",
+   "aged": false,
+   "spec": "assets/specimens/151.json"
+  },
+  {
+   "src": "v9",
+   "shape": "random polygon",
+   "img": "assets/samples/186.png",
+   "run": "V9 test 243, kept",
+   "stages": [],
+   "pieces": "5 \u2192 1",
+   "n": "152",
+   "aged": false,
+   "spec": "assets/specimens/152.json"
+  },
+  {
+   "src": "v9",
+   "shape": "random points",
+   "img": "assets/samples/187.png",
+   "run": "V9 test 244, kept",
+   "stages": [],
+   "pieces": "13 \u2192 1",
+   "n": "153",
+   "aged": false,
+   "spec": "assets/specimens/153.json"
+  },
+  {
+   "src": "v9",
+   "shape": "U-shape",
+   "img": "assets/samples/188.png",
+   "run": "V9 test 246, kept",
+   "stages": [],
+   "pieces": "8 \u2192 1",
+   "n": "154",
+   "aged": false,
+   "spec": "assets/specimens/154.json"
+  },
+  {
+   "src": "v9",
+   "shape": "rectangle",
+   "img": "assets/samples/189.png",
+   "run": "V9 test 247, kept",
+   "stages": [],
+   "pieces": "2 \u2192 1",
+   "n": "155",
+   "aged": false,
+   "spec": "assets/specimens/155.json"
   }
  ],
  "methods": {
@@ -873,6 +1962,11 @@
    "name": "V6.5 growth net",
    "by": "Ali Chaaraoui & Jay Anupoju",
    "desc": "Grown step by step by the V6.5 growth network, trained on images only, from a {s} start. No simulator involved."
+  },
+  "v9": {
+   "name": "V9 CVAE + bridge",
+   "by": "Ali Chaaraoui & Jay Anupoju",
+   "desc": "Invented by the CVAE retrained on the v6_4 runs, from its own learned prior for a {s} start, then every broken-off piece joined to the main shape by the nearest-neighbour bridge (KD tree, 2 px bars). Nothing deleted."
   }
  }
 }

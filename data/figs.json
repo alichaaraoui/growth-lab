@@ -1,0 +1,878 @@
+{
+ "v42": {
+  "shapes": [
+   "star (5-point)",
+   "random points",
+   "U-shape",
+   "random polygon",
+   "random points",
+   "L-shape",
+   "random points",
+   "star (8-point)"
+  ],
+  "runs": [
+   "test run 0",
+   "test run 36",
+   "test run 71",
+   "test run 107",
+   "test run 142",
+   "test run 178",
+   "test run 213",
+   "test run 249"
+  ],
+  "redraw": [
+   {
+    "label": "Original \u00b7 simulator",
+    "cells": [
+     {
+      "img": "assets/figs/v42/orig_0.png",
+      "pieces": 1
+     },
+     {
+      "img": "assets/figs/v42/orig_1.png",
+      "pieces": 1
+     },
+     {
+      "img": "assets/figs/v42/orig_2.png",
+      "pieces": 1
+     },
+     {
+      "img": "assets/figs/v42/orig_3.png",
+      "pieces": 1
+     },
+     {
+      "img": "assets/figs/v42/orig_4.png",
+      "pieces": 1
+     },
+     {
+      "img": "assets/figs/v42/orig_5.png",
+      "pieces": 1
+     },
+     {
+      "img": "assets/figs/v42/orig_6.png",
+      "pieces": 1
+     },
+     {
+      "img": "assets/figs/v42/orig_7.png",
+      "pieces": 1
+     }
+    ]
+   },
+   {
+    "label": "Redraw \u00b7 from its real code",
+    "cells": [
+     {
+      "img": "assets/figs/v42/redraw_0.png",
+      "pieces": 1
+     },
+     {
+      "img": "assets/figs/v42/redraw_1.png",
+      "pieces": 1
+     },
+     {
+      "img": "assets/figs/v42/redraw_2.png",
+      "pieces": 1
+     },
+     {
+      "img": "assets/figs/v42/redraw_3.png",
+      "pieces": 1
+     },
+     {
+      "img": "assets/figs/v42/redraw_4.png",
+      "pieces": 1
+     },
+     {
+      "img": "assets/figs/v42/redraw_5.png",
+      "pieces": 1
+     },
+     {
+      "img": "assets/figs/v42/redraw_6.png",
+      "pieces": 1
+     },
+     {
+      "img": "assets/figs/v42/redraw_7.png",
+      "pieces": 1
+     }
+    ]
+   }
+  ],
+  "new": [
+   {
+    "label": "Real run \u00b7 same start (reference)",
+    "cells": [
+     {
+      "img": "assets/figs/v42/real_0.png",
+      "pieces": 1
+     },
+     {
+      "img": "assets/figs/v42/real_1.png",
+      "pieces": 1
+     },
+     {
+      "img": "assets/figs/v42/real_2.png",
+      "pieces": 1
+     },
+     {
+      "img": "assets/figs/v42/real_3.png",
+      "pieces": 1
+     },
+     {
+      "img": "assets/figs/v42/real_4.png",
+      "pieces": 1
+     },
+     {
+      "img": "assets/figs/v42/real_5.png",
+      "pieces": 1
+     },
+     {
+      "img": "assets/figs/v42/real_6.png",
+      "pieces": 1
+     },
+     {
+      "img": "assets/figs/v42/real_7.png",
+      "pieces": 1
+     }
+    ]
+   },
+   {
+    "label": "New pattern \u00b7 invented",
+    "cells": [
+     {
+      "img": "assets/figs/v42/new_0.png",
+      "pieces": 15
+     },
+     {
+      "img": "assets/figs/v42/new_1.png",
+      "pieces": 15
+     },
+     {
+      "img": "assets/figs/v42/new_2.png",
+      "pieces": 1
+     },
+     {
+      "img": "assets/figs/v42/new_3.png",
+      "pieces": 10
+     },
+     {
+      "img": "assets/figs/v42/new_4.png",
+      "pieces": 4
+     },
+     {
+      "img": "assets/figs/v42/new_5.png",
+      "pieces": 3
+     },
+     {
+      "img": "assets/figs/v42/new_6.png",
+      "pieces": 4
+     },
+     {
+      "img": "assets/figs/v42/new_7.png",
+      "pieces": 6
+     }
+    ]
+   }
+  ]
+ },
+ "v9": {
+  "shapes": [
+   "star (5-point)",
+   "random points",
+   "U-shape",
+   "random polygon",
+   "random points",
+   "L-shape",
+   "random points",
+   "star (8-point)"
+  ],
+  "runs": [
+   "test run 0",
+   "test run 36",
+   "test run 71",
+   "test run 107",
+   "test run 142",
+   "test run 178",
+   "test run 213",
+   "test run 249"
+  ],
+  "redraw": [
+   {
+    "label": "Original \u00b7 simulator",
+    "cells": [
+     {
+      "img": "assets/figs/v9/orig_0.png",
+      "pieces": 1
+     },
+     {
+      "img": "assets/figs/v9/orig_1.png",
+      "pieces": 1
+     },
+     {
+      "img": "assets/figs/v9/orig_2.png",
+      "pieces": 1
+     },
+     {
+      "img": "assets/figs/v9/orig_3.png",
+      "pieces": 1
+     },
+     {
+      "img": "assets/figs/v9/orig_4.png",
+      "pieces": 1
+     },
+     {
+      "img": "assets/figs/v9/orig_5.png",
+      "pieces": 1
+     },
+     {
+      "img": "assets/figs/v9/orig_6.png",
+      "pieces": 1
+     },
+     {
+      "img": "assets/figs/v9/orig_7.png",
+      "pieces": 1
+     }
+    ]
+   },
+   {
+    "label": "Redraw \u00b7 from its real code",
+    "cells": [
+     {
+      "img": "assets/figs/v9/redraw_0.png",
+      "pieces": 1
+     },
+     {
+      "img": "assets/figs/v9/redraw_1.png",
+      "pieces": 1
+     },
+     {
+      "img": "assets/figs/v9/redraw_2.png",
+      "pieces": 1
+     },
+     {
+      "img": "assets/figs/v9/redraw_3.png",
+      "pieces": 1
+     },
+     {
+      "img": "assets/figs/v9/redraw_4.png",
+      "pieces": 1
+     },
+     {
+      "img": "assets/figs/v9/redraw_5.png",
+      "pieces": 1
+     },
+     {
+      "img": "assets/figs/v9/redraw_6.png",
+      "pieces": 1
+     },
+     {
+      "img": "assets/figs/v9/redraw_7.png",
+      "pieces": 1
+     }
+    ]
+   }
+  ],
+  "new": [
+   {
+    "label": "Real run \u00b7 same start (reference)",
+    "cells": [
+     {
+      "img": "assets/figs/v9/real_0.png",
+      "pieces": 1
+     },
+     {
+      "img": "assets/figs/v9/real_1.png",
+      "pieces": 1
+     },
+     {
+      "img": "assets/figs/v9/real_2.png",
+      "pieces": 1
+     },
+     {
+      "img": "assets/figs/v9/real_3.png",
+      "pieces": 1
+     },
+     {
+      "img": "assets/figs/v9/real_4.png",
+      "pieces": 1
+     },
+     {
+      "img": "assets/figs/v9/real_5.png",
+      "pieces": 1
+     },
+     {
+      "img": "assets/figs/v9/real_6.png",
+      "pieces": 1
+     },
+     {
+      "img": "assets/figs/v9/real_7.png",
+      "pieces": 1
+     }
+    ]
+   },
+   {
+    "label": "New pattern \u00b7 invented",
+    "cells": [
+     {
+      "img": "assets/figs/v9/new_0.png",
+      "pieces": 15
+     },
+     {
+      "img": "assets/figs/v9/new_1.png",
+      "pieces": 15
+     },
+     {
+      "img": "assets/figs/v9/new_2.png",
+      "pieces": 1
+     },
+     {
+      "img": "assets/figs/v9/new_3.png",
+      "pieces": 10
+     },
+     {
+      "img": "assets/figs/v9/new_4.png",
+      "pieces": 4
+     },
+     {
+      "img": "assets/figs/v9/new_5.png",
+      "pieces": 3
+     },
+     {
+      "img": "assets/figs/v9/new_6.png",
+      "pieces": 4
+     },
+     {
+      "img": "assets/figs/v9/new_7.png",
+      "pieces": 6
+     }
+    ]
+   },
+   {
+    "label": "New pattern + nearest-neighbour bridge",
+    "cells": [
+     {
+      "img": "assets/figs/v9/bridge_0.png",
+      "pieces": 1
+     },
+     {
+      "img": "assets/figs/v9/bridge_1.png",
+      "pieces": 1
+     },
+     {
+      "img": "assets/figs/v9/bridge_2.png",
+      "pieces": 1
+     },
+     {
+      "img": "assets/figs/v9/bridge_3.png",
+      "pieces": 1
+     },
+     {
+      "img": "assets/figs/v9/bridge_4.png",
+      "pieces": 1
+     },
+     {
+      "img": "assets/figs/v9/bridge_5.png",
+      "pieces": 1
+     },
+     {
+      "img": "assets/figs/v9/bridge_6.png",
+      "pieces": 1
+     },
+     {
+      "img": "assets/figs/v9/bridge_7.png",
+      "pieces": 1
+     }
+    ]
+   }
+  ]
+ },
+ "v5": {
+  "shapes": [
+   "star (6-point)",
+   "random polygon",
+   "pentagon",
+   "cross",
+   "ellipse",
+   "L-shape"
+  ],
+  "runs": [
+   "test run 2",
+   "test run 7",
+   "test run 16",
+   "test run 5",
+   "test run 20",
+   "test run 31"
+  ],
+  "redraw": [
+   {
+    "label": "Original \u00b7 simulator",
+    "cells": [
+     {
+      "img": "assets/figs/v5/orig_0.png",
+      "pieces": 1
+     },
+     {
+      "img": "assets/figs/v5/orig_1.png",
+      "pieces": 1
+     },
+     {
+      "img": "assets/figs/v5/orig_2.png",
+      "pieces": 1
+     },
+     {
+      "img": "assets/figs/v5/orig_3.png",
+      "pieces": 1
+     },
+     {
+      "img": "assets/figs/v5/orig_4.png",
+      "pieces": 1
+     },
+     {
+      "img": "assets/figs/v5/orig_5.png",
+      "pieces": 1
+     }
+    ]
+   },
+   {
+    "label": "Redraw \u00b7 from its real code",
+    "cells": [
+     {
+      "img": "assets/figs/v5/redraw_0.png",
+      "pieces": 1
+     },
+     {
+      "img": "assets/figs/v5/redraw_1.png",
+      "pieces": 1
+     },
+     {
+      "img": "assets/figs/v5/redraw_2.png",
+      "pieces": 1
+     },
+     {
+      "img": "assets/figs/v5/redraw_3.png",
+      "pieces": 1
+     },
+     {
+      "img": "assets/figs/v5/redraw_4.png",
+      "pieces": 1
+     },
+     {
+      "img": "assets/figs/v5/redraw_5.png",
+      "pieces": 1
+     }
+    ]
+   },
+   {
+    "label": "Redraw \u00b7 through the 2,048 tiles",
+    "cells": [
+     {
+      "img": "assets/figs/v5/tiles_0.png",
+      "pieces": 1
+     },
+     {
+      "img": "assets/figs/v5/tiles_1.png",
+      "pieces": 1
+     },
+     {
+      "img": "assets/figs/v5/tiles_2.png",
+      "pieces": 1
+     },
+     {
+      "img": "assets/figs/v5/tiles_3.png",
+      "pieces": 1
+     },
+     {
+      "img": "assets/figs/v5/tiles_4.png",
+      "pieces": 1
+     },
+     {
+      "img": "assets/figs/v5/tiles_5.png",
+      "pieces": 1
+     }
+    ]
+   }
+  ],
+  "new": [
+   {
+    "label": "Real run \u00b7 same start (reference)",
+    "cells": [
+     {
+      "img": "assets/figs/v5/real_0.png",
+      "pieces": 1
+     },
+     {
+      "img": "assets/figs/v5/real_1.png",
+      "pieces": 1
+     },
+     {
+      "img": "assets/figs/v5/real_2.png",
+      "pieces": 1
+     },
+     {
+      "img": "assets/figs/v5/real_3.png",
+      "pieces": 1
+     },
+     {
+      "img": "assets/figs/v5/real_4.png",
+      "pieces": 1
+     },
+     {
+      "img": "assets/figs/v5/real_5.png",
+      "pieces": 1
+     }
+    ]
+   },
+   {
+    "label": "New pattern \u00b7 V5 prior",
+    "cells": [
+     {
+      "img": "assets/figs/v5/new_0.png",
+      "pieces": 1
+     },
+     {
+      "img": "assets/figs/v5/new_1.png",
+      "pieces": 7
+     },
+     {
+      "img": "assets/figs/v5/new_2.png",
+      "pieces": 3
+     },
+     {
+      "img": "assets/figs/v5/new_3.png",
+      "pieces": 10
+     },
+     {
+      "img": "assets/figs/v5/new_4.png",
+      "pieces": 2
+     },
+     {
+      "img": "assets/figs/v5/new_5.png",
+      "pieces": 1
+     }
+    ]
+   },
+   {
+    "label": "New pattern + repair passes",
+    "cells": [
+     {
+      "img": "assets/figs/v5/repair_0.png",
+      "pieces": 1
+     },
+     {
+      "img": "assets/figs/v5/repair_1.png",
+      "pieces": 5
+     },
+     {
+      "img": "assets/figs/v5/repair_2.png",
+      "pieces": 3
+     },
+     {
+      "img": "assets/figs/v5/repair_3.png",
+      "pieces": 13
+     },
+     {
+      "img": "assets/figs/v5/repair_4.png",
+      "pieces": 1
+     },
+     {
+      "img": "assets/figs/v5/repair_5.png",
+      "pieces": 1
+     }
+    ]
+   }
+  ]
+ },
+ "mask": {
+  "shapes": [
+   "star (6-point)",
+   "random polygon",
+   "pentagon",
+   "cross",
+   "ellipse",
+   "L-shape"
+  ],
+  "runs": [
+   "test run 2",
+   "test run 7",
+   "test run 16",
+   "test run 5",
+   "test run 20",
+   "test run 31"
+  ],
+  "redraw": [
+   {
+    "label": "Original \u00b7 simulator",
+    "cells": [
+     {
+      "img": "assets/figs/mask/orig_0.png",
+      "pieces": 1
+     },
+     {
+      "img": "assets/figs/mask/orig_1.png",
+      "pieces": 1
+     },
+     {
+      "img": "assets/figs/mask/orig_2.png",
+      "pieces": 1
+     },
+     {
+      "img": "assets/figs/mask/orig_3.png",
+      "pieces": 1
+     },
+     {
+      "img": "assets/figs/mask/orig_4.png",
+      "pieces": 1
+     },
+     {
+      "img": "assets/figs/mask/orig_5.png",
+      "pieces": 1
+     }
+    ]
+   },
+   {
+    "label": "Redraw \u00b7 from its real code",
+    "cells": [
+     {
+      "img": "assets/figs/mask/redraw_0.png",
+      "pieces": 1
+     },
+     {
+      "img": "assets/figs/mask/redraw_1.png",
+      "pieces": 1
+     },
+     {
+      "img": "assets/figs/mask/redraw_2.png",
+      "pieces": 1
+     },
+     {
+      "img": "assets/figs/mask/redraw_3.png",
+      "pieces": 1
+     },
+     {
+      "img": "assets/figs/mask/redraw_4.png",
+      "pieces": 1
+     },
+     {
+      "img": "assets/figs/mask/redraw_5.png",
+      "pieces": 1
+     }
+    ]
+   },
+   {
+    "label": "Redraw \u00b7 through the 2,048 tiles",
+    "cells": [
+     {
+      "img": "assets/figs/mask/tiles_0.png",
+      "pieces": 1
+     },
+     {
+      "img": "assets/figs/mask/tiles_1.png",
+      "pieces": 1
+     },
+     {
+      "img": "assets/figs/mask/tiles_2.png",
+      "pieces": 1
+     },
+     {
+      "img": "assets/figs/mask/tiles_3.png",
+      "pieces": 1
+     },
+     {
+      "img": "assets/figs/mask/tiles_4.png",
+      "pieces": 1
+     },
+     {
+      "img": "assets/figs/mask/tiles_5.png",
+      "pieces": 1
+     }
+    ]
+   }
+  ],
+  "new": [
+   {
+    "label": "Real run \u00b7 same start (reference)",
+    "cells": [
+     {
+      "img": "assets/figs/mask/real_0.png",
+      "pieces": 1
+     },
+     {
+      "img": "assets/figs/mask/real_1.png",
+      "pieces": 1
+     },
+     {
+      "img": "assets/figs/mask/real_2.png",
+      "pieces": 1
+     },
+     {
+      "img": "assets/figs/mask/real_3.png",
+      "pieces": 1
+     },
+     {
+      "img": "assets/figs/mask/real_4.png",
+      "pieces": 1
+     },
+     {
+      "img": "assets/figs/mask/real_5.png",
+      "pieces": 1
+     }
+    ]
+   },
+   {
+    "label": "New pattern \u00b7 masked prior",
+    "cells": [
+     {
+      "img": "assets/figs/mask/new_0.png",
+      "pieces": 2
+     },
+     {
+      "img": "assets/figs/mask/new_1.png",
+      "pieces": 8
+     },
+     {
+      "img": "assets/figs/mask/new_2.png",
+      "pieces": 14
+     },
+     {
+      "img": "assets/figs/mask/new_3.png",
+      "pieces": 27
+     },
+     {
+      "img": "assets/figs/mask/new_4.png",
+      "pieces": 21
+     },
+     {
+      "img": "assets/figs/mask/new_5.png",
+      "pieces": 2
+     }
+    ]
+   },
+   {
+    "label": "New pattern + repair passes",
+    "cells": [
+     {
+      "img": "assets/figs/mask/repair_0.png",
+      "pieces": 1
+     },
+     {
+      "img": "assets/figs/mask/repair_1.png",
+      "pieces": 3
+     },
+     {
+      "img": "assets/figs/mask/repair_2.png",
+      "pieces": 1
+     },
+     {
+      "img": "assets/figs/mask/repair_3.png",
+      "pieces": 11
+     },
+     {
+      "img": "assets/figs/mask/repair_4.png",
+      "pieces": 19
+     },
+     {
+      "img": "assets/figs/mask/repair_5.png",
+      "pieces": 1
+     }
+    ]
+   }
+  ]
+ },
+ "g65": {
+  "shapes": [
+   "star (5-point)",
+   "rectangle",
+   "star (6-point)",
+   "random points",
+   "circle",
+   "cross",
+   "star (8-point)",
+   "random polygon"
+  ],
+  "runs": [
+   "V8 test",
+   "V8 test",
+   "V8 test",
+   "V8 test",
+   "V8 test",
+   "V8 test",
+   "V8 test",
+   "V8 test"
+  ],
+  "redraw": [
+   {
+    "label": "Original \u00b7 simulator",
+    "cells": [
+     {
+      "img": "assets/figs/g65/orig_0.png",
+      "pieces": null
+     },
+     {
+      "img": "assets/figs/g65/orig_1.png",
+      "pieces": null
+     },
+     {
+      "img": "assets/figs/g65/orig_2.png",
+      "pieces": null
+     },
+     {
+      "img": "assets/figs/g65/orig_3.png",
+      "pieces": null
+     },
+     {
+      "img": "assets/figs/g65/orig_4.png",
+      "pieces": null
+     },
+     {
+      "img": "assets/figs/g65/orig_5.png",
+      "pieces": null
+     },
+     {
+      "img": "assets/figs/g65/orig_6.png",
+      "pieces": null
+     },
+     {
+      "img": "assets/figs/g65/orig_7.png",
+      "pieces": null
+     }
+    ]
+   },
+   {
+    "label": "Regrown by V6.5 \u00b7 from the real start",
+    "cells": [
+     {
+      "img": "assets/figs/g65/regrow_0.png",
+      "pieces": null
+     },
+     {
+      "img": "assets/figs/g65/regrow_1.png",
+      "pieces": null
+     },
+     {
+      "img": "assets/figs/g65/regrow_2.png",
+      "pieces": null
+     },
+     {
+      "img": "assets/figs/g65/regrow_3.png",
+      "pieces": null
+     },
+     {
+      "img": "assets/figs/g65/regrow_4.png",
+      "pieces": null
+     },
+     {
+      "img": "assets/figs/g65/regrow_5.png",
+      "pieces": null
+     },
+     {
+      "img": "assets/figs/g65/regrow_6.png",
+      "pieces": null
+     },
+     {
+      "img": "assets/figs/g65/regrow_7.png",
+      "pieces": null
+     }
+    ]
+   }
+  ],
+  "new": null
+ }
+}

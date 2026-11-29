@@ -1,12 +1,15 @@
 import { METH } from './data/methods.js';
+import { RESEARCH } from './data/research.js';
 import { mountSimulator } from './tools/simulator.js';
 import { startSpecimens, specState, setSpecState } from './ui/specimen.js';
 import { stainPicker, STAINS } from './ui/stains.js';
 import { mountCVAE } from './tools/cvae.js';
 import { mountNeural } from './tools/neural.js';
-const LIVE = { sim: mountSimulator, cvae: mountCVAE, neural: mountNeural, compare: (p, h) => mountNeural(p, h, { compare: true }) };
+const LIVE = { sim: mountSimulator, cvae: mountCVAE, neural: mountNeural, compare: (p, h) => mountNeural(p, h, { compare: true }),
+  v9: (p, h) => mountCVAE(p, h, { meta: 'models/model_v9.json', bridge: true }) };
 
 const { samples: S, methods: M } = await (await fetch('data/samples.json')).json();
+const FIGS = await (await fetch('data/figs.json')).json();   // original / redraw / new-pattern figures (tools/build_method_figs.py)
 const $ = id => document.getElementById(id);
 const cap = t => t.replace(/^./, c => c.toUpperCase());
 const byN = n => S.find(x => x.n === n);
@@ -53,7 +56,7 @@ function showPane(html){ $('pane').innerHTML = html; }
 /* ---------- menus (Samples, Methods, About): dropdowns over the page ---------- */
 // the Samples menu is a small library: a few specimens per method, "See all" opens the rest of a group
 const GROUPS = [['sim', 'Simulator', ['sim']], ['v42', 'v4.2 prior', ['v42']], ['v5', 'V5 prior', ['v5', 'kept']],
-  ['mask', 'Masked prior', ['mask']], ['rep', 'Masked + repair', ['rep']], ['g65', 'V6.5 growth network', ['g65']]];
+  ['mask', 'Masked prior', ['mask']], ['rep', 'Masked + repair', ['rep']], ['g65', 'V6.5 growth network', ['g65']], ['v9', 'V9 CVAE + bridge', ['v9']]];
 const page = {};   // first sample shown in each group
 function fillSamples(){
   $('lib').innerHTML = GROUPS.map(([k, name, srcs]) => {
@@ -65,9 +68,9 @@ function fillSamples(){
       <div class="libthumbs">${show.map(s => `<a href="#s${s.n}" class="libthumb" title="Sample ${s.n} · ${cap(s.shape)}">${spec(s, null, { stain: specState().stain, view: 'line' })}<span>${s.n}</span></a>`).join('')}</div></div>`;
   }).join('');
 }
-const TOOL_OF = { sim: 'sim', v42: 'cvae', g65: 'neural' };   // methods that run live in the page
+const TOOL_OF = { sim: 'sim', v42: 'cvae', g65: 'neural', v9: 'v9' };   // methods that run live in the page
 function fillMethods(){
-  $('mlist').innerHTML = METH.map(m => `<a class="row mrow" href="#m-${m.k}" data-n="${m.rep}"><span>${m.n}</span><span>${m.name}</span>
+  $('mlist').innerHTML = METH.map(m => `<a class="row mrow" href="#m-${m.k}" data-n="${m.rep || ''}"><span>${m.n}</span><span>${m.name}</span>
     <span class="${TOOL_OF[m.k] ? '' : 'soon'}">${TOOL_OF[m.k] ? 'Live tool' : S.filter(s => m.src.includes(s.src)).length + ' samples'}</span></a>`).join('');
 }
 function closeMenus(except){
@@ -99,30 +102,44 @@ function sample(s){
 
 /* ---------- a method: its live tool when it has one, with the method behind "About this method" ---------- */
 let stopTool = null;
-const aboutMethod = m => `
-  <div class="h">By</div><div class="lines"><div>${m.by}</div></div>
-  <div class="h">Type</div><div class="lines"><div>${m.type}</div></div>
-  <div class="h">Description</div><p class="p">${m.desc}</p>
-  <div class="h">Results${m.k === 'sim' ? '' : ' · test runs'}</div>${dl(m.res)}`;
+// the method's research, as expandable grey sections: About · 01 Redraw · 02 New patterns · How it works · What we did · Results
+const figGrid = (f, rows, n) => `<div class="fig" style="--n:${f.shapes.length}"><span></span>${f.shapes.map(x => `<span class="fhead">${cap(x)}</span>`).join('')}
+  ${rows.map((r, j) => `<span class="flab"><b>Fig. ${n}${'abcd'[j]}</b>${r.label}</span>${r.cells.map(c => `<div class="fcell"><img class="ink" src="${c.img}" alt="${r.label}" loading="lazy">${c.pieces != null ? `<span class="fpc">${c.pieces} pc</span>` : ''}</div>`).join('')}`).join('')}</div>`;
+const rtable = t => `<div class="rt"><div class="h">${t.title}${t.test ? ` · <span class="soon">${t.test}</span>` : ''}</div>
+  <div class="rtable" style="--cols:${t.cols.length}"><div class="rr rh"><span></span>${t.cols.map(c => `<span>${c}</span>`).join('')}</div>
+  ${t.rows.map(r => `<div class="rr">${r.map((v, j) => `<span${j ? '' : ' class="rk"'}>${v}</span>`).join('')}</div>`).join('')}</div></div>`;
+function researchSections(m){
+  const R = RESEARCH[m.k] || {}, f = FIGS[m.k], g65 = m.k === 'g65', out = [];
+  out.push(['About this method', `<div class="h">By</div><div class="lines"><div>${m.by}</div></div>
+    <div class="h">Type</div><div class="lines"><div>${m.type}</div></div>
+    <div class="h">Description</div><p class="p">${R.lead || m.desc}</p>`]);
+  if (f) out.push([`01 · ${g65 ? 'Regrow' : 'Redraw'}`, `<p class="p">${g65 ? 'The model is given a real run\'s start and grows it. Fig. 1a: what the simulator grew. Fig. 1b: what the model grew from the same start.'
+      : 'The model is given the code of a real pattern and draws it back. Fig. 1a: the original from the simulator. Fig. 1b: the model\'s redraw' + (f.redraw.length > 2 ? '. Fig. 1c: the redraw through the tiles the prior writes.' : '.')}</p>
+    ${figGrid(f, f.redraw, 1)}${R.rs ? `<p class="p">${R.rs}</p>` : ''}`]);
+  if (f?.new) out.push(['02 · New patterns', `<p class="p">No real pattern is given: the model invents one from a start shape. Fig. 2a: a real simulator run from the same start, for reference only (the new pattern is not a copy of it). Fig. 2b: what the model made${f.new.length > 2 ? '. Fig. 2c: the same pattern after post-processing' : ''}.</p>
+    ${figGrid(f, f.new, 2)}${R.ns ? `<p class="p">${R.ns}</p>` : ''}`]);
+  if (R.steps) out.push(['How it works', R.steps.map(([k, v], j) => `<div class="h">${String(j + 1).padStart(2, '0')} · ${k}</div><p class="p">${v}</p>`).join('')]);
+  if (R.did) out.push(['What we did', R.did.map(([k, v]) => `<div class="h">${k}</div><p class="p">${v}</p>`).join('')]);
+  out.push(['Results', R.tables ? R.tables.map(rtable).join('') + (R.note ? `<p class="p">${R.note}</p>` : '')
+    : `<div class="h">Results${m.k === 'sim' ? '' : ' · test runs'}</div>${dl(m.res)}`]);
+  return out.map(([t, body], i) => `<button type="button" class="pill dim acc" data-acc="${i}" aria-expanded="false">${t}<span class="tri">▼</span></button>
+    <div class="drop" id="acc${i}"><div><div class="panel">${body}</div></div></div>`).join('');
+}
 function method(m, compare){
   const live = TOOL_OF[m.k], mine = S.filter(s => m.src.includes(s.src));
   if (live) {
-    showPane(head2(`${m.name}`, `<button type="button" class="pill dim" id="bAboutM" aria-expanded="false">About this method<span class="tri">▼</span></button>`) + `
-      <div class="drop" id="dAboutM"><div><div class="panel">${aboutMethod(m)}</div></div></div>
+    showPane(head2(`${m.name}`, menuPill('mMethods', 'All methods')) + `<div class="accs">${researchSections(m)}</div>
       ${m.k === 'g65' ? `<div class="seg modeseg"><a href="#m-g65" class="${compare ? '' : 'on'}">Network</a><a href="#m-g65:compare" class="${compare ? 'on' : ''}">Compare with simulator</a></div>` : ''}
       <div class="panel simpanel"><div id="simPanel"></div></div>`);
     $('tiles').innerHTML = '<div id="simHost" style="grid-column:1/-1"></div>';
     const key = m.k === 'g65' && compare ? 'compare' : live;
     stopTool = LIVE[key]($('simPanel'), $('simHost'));
-    $('bAboutM').onclick = () => { const d = $('dAboutM'), o = !d.classList.contains('open'); d.classList.toggle('open', o); $('bAboutM').setAttribute('aria-expanded', o); };
     return;
   }
   showPane(head2(`${m.name}`, menuPill('mMethods', 'All methods')) + `
-    <div class="panel" style="width:50%;min-width:280px">${aboutMethod(m)}
-      <div class="h">Tool</div><div class="soon">No live tool for this method yet</div>
-      ${stainBox()}
-    </div>`);
-  $('tiles').innerHTML = wide(byN(m.rep), `${m.name}`) + mine.filter(s => s.n !== m.rep).map(s => tile(s, `Sample ${s.n}`, `#s${s.n}`)).join('');
+    <div class="accs">${researchSections(m)}</div>
+    <div class="panel"><div class="h">Tool</div><div class="soon">No live tool for this method yet</div>${stainBox()}</div>`);
+  $('tiles').innerHTML = (m.rep ? wide(byN(m.rep), `${m.name}`) : '') + mine.filter(s => s.n !== m.rep).map(s => tile(s, `Sample ${s.n}`, `#s${s.n}`)).join('');
 }
 
 /* ---------- routing ---------- */
@@ -144,6 +161,11 @@ function route(){
   scrollTo(0,0);
 }
 addEventListener('hashchange', route);
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-acc]'); if (!b) return;
+  const d = $('acc' + b.dataset.acc), o = !d.classList.contains('open');
+  d.classList.toggle('open', o); b.setAttribute('aria-expanded', o);
+});
 document.addEventListener('click', e => {
   const b = e.target.closest('.zoombar [data-z]'); if (!b) return;
   const cv = b.closest('.tile').querySelector('canvas.spec');

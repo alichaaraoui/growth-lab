@@ -278,3 +278,27 @@ canvas.spec{z-index:2}
 .cell.i.dish{box-shadow:0 0 0 1px rgba(0,0,0,.06), 0 6px 14px -10px rgba(0,0,0,.25)}
 .cell.i.dish canvas.spec{inset:-3%;width:106%;height:106%}
 @media (max-width:820px){ #home{padding:12px;border-radius:22px} }
+
+/* method research: expandable grey sections (About · 01 Redraw · 02 New patterns · How it works · What we did · Results) */
+.accs{display:grid;gap:8px;margin-top:8px}
+.acc{width:100%}
+.acc[aria-expanded="true"] .tri{transform:rotate(180deg)}
+.accs .drop .panel{margin-top:0}
+.fig{display:grid;grid-template-columns:96px repeat(var(--n),1fr);gap:4px;align-items:center;margin:10px 0 12px}
+.fhead{font-size:9px;text-align:center;color:var(--grey);line-height:1.2}
+.flab{display:flex;flex-direction:column;gap:1px;font-size:9.5px;line-height:1.25;padding-right:6px}
+.flab b{font-weight:500;color:var(--ink)}
+.fcell{position:relative;aspect-ratio:1;background:#fff;border-radius:12px;overflow:hidden}
+.fcell img{position:absolute;inset:7%;width:86%;height:86%;object-fit:contain}
+.fpc{position:absolute;right:6px;bottom:4px;font-size:8.5px;color:var(--grey)}
+.rt{margin-bottom:12px}
+.rtable{display:grid;background:#fff;border-radius:14px;padding:4px 10px;margin-top:4px}
+.rr{display:grid;grid-template-columns:minmax(110px,1.3fr) repeat(var(--cols),1fr);gap:8px;padding:6px 0;border-bottom:1px solid #eee;font-size:10.5px}
+.rr:last-child{border-bottom:0}
+.rr.rh{color:var(--grey)}
+.rr .rk{color:var(--grey)}
+@media (max-width:820px){
+  .fig{grid-template-columns:repeat(var(--n),minmax(44px,1fr));overflow-x:auto}
+  .fig>span:first-child{display:none}
+  .fig .flab{grid-column:1/-1;flex-direction:row;gap:6px}
+}
