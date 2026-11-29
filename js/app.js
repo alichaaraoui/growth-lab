@@ -71,7 +71,7 @@ function fillSamples(){
 const TOOL_OF = { sim: 'sim', v42: 'cvae', g65: 'neural', v9: 'v9' };   // methods that run live in the page
 function fillMethods(){
   $('mlist').innerHTML = METH.map(m => `<a class="row mrow" href="#m-${m.k}" data-n="${m.rep || ''}"><span>${m.n}</span><span>${m.name}</span>
-    <span class="${TOOL_OF[m.k] ? '' : 'soon'}">${TOOL_OF[m.k] ? 'Live tool' : S.filter(s => m.src.includes(s.src)).length + ' samples'}</span></a>`).join('');
+    <span class="${TOOL_OF[m.k] ? '' : 'soon'}">${TOOL_OF[m.k] ? 'In the playground' : S.filter(s => m.src.includes(s.src)).length + ' samples'}</span></a>`).join('');
 }
 function closeMenus(except){
   document.querySelectorAll('.menu.open').forEach(m => { if (m.id !== except) m.classList.remove('open'); });
@@ -125,38 +125,88 @@ function researchSections(m){
   return out.map(([t, body], i) => `<button type="button" class="pill dim acc" data-acc="${i}" aria-expanded="false">${t}<span class="tri">▼</span></button>
     <div class="drop" id="acc${i}"><div><div class="panel">${body}</div></div></div>`).join('');
 }
-function method(m, compare){
+function method(m){
   const live = TOOL_OF[m.k], mine = S.filter(s => m.src.includes(s.src));
-  if (live) {
-    showPane(head2(`${m.name}`, menuPill('mMethods', 'All methods')) + `<div class="accs">${researchSections(m)}</div>
-      ${m.k === 'g65' ? `<div class="seg modeseg"><a href="#m-g65" class="${compare ? '' : 'on'}">Network</a><a href="#m-g65:compare" class="${compare ? 'on' : ''}">Compare with simulator</a></div>` : ''}
-      <div class="panel simpanel"><div id="simPanel"></div></div>`);
-    $('tiles').innerHTML = '<div id="simHost" style="grid-column:1/-1"></div>';
-    const key = m.k === 'g65' && compare ? 'compare' : live;
-    stopTool = LIVE[key]($('simPanel'), $('simHost'));
-    return;
-  }
   showPane(head2(`${m.name}`, menuPill('mMethods', 'All methods')) + `
+    ${live ? `<a class="pill tryplay" href="#play-${live}">Try in playground<span>→</span></a>` : ''}
     <div class="accs">${researchSections(m)}</div>
-    <div class="panel"><div class="h">Tool</div><div class="soon">No live tool for this method yet</div>${stainBox()}</div>`);
+    <div class="panel">${live ? '' : '<div class="h">Playground</div><div class="soon">No live tool for this method yet</div>'}${stainBox()}</div>`);
   $('tiles').innerHTML = (m.rep ? wide(byN(m.rep), `${m.name}`) : '') + mine.filter(s => s.n !== m.rep).map(s => tile(s, `Sample ${s.n}`, `#s${s.n}`)).join('');
+}
+
+/* ---------- playground: every live method in one place, the start shape carries across, a tray to compare ---------- */
+const PLAY = [['sim', 'Simulator'], ['cvae', 'v4.2 prior'], ['neural', 'V6.5 growth network'], ['compare', 'V6.5 vs simulator'], ['v9', 'V9 CVAE + bridge']];
+let playKey = 'v9', picked = null;
+const tray = [];
+const normShape = t => (t || '').toLowerCase().replace(/random|shape|point|[()\s-]/g, '');
+function playground(key){
+  if (key && PLAY.some(p => p[0] === key)) playKey = key;
+  showPane(head2('Playground', menuPill('mMethods', 'All methods')) + `
+    <div class="playlist">${PLAY.map(([k, n]) => `<button type="button" class="pill dim${k === playKey ? ' on' : ''}" data-play="${k}">${n}</button>`).join('')}</div>
+    <div class="panel simpanel"><div id="simPanel"></div></div>`);
+  $('tiles').innerHTML = `<div id="simHost" style="grid-column:1/-1"></div>
+    <div class="panel traybox" style="grid-column:1/-1"><div class="trayhead"><span class="h">Tray · <span id="trayN">0</span> kept this visit</span>
+      <button type="button" class="pill" id="bKeep">Keep this pattern</button><button type="button" class="pill dim" id="bClear">Clear</button></div>
+      <div class="tray" id="tray"></div></div>`;
+  drawTray(); mountPlay();
+  document.querySelectorAll('[data-play]').forEach(b => b.onclick = () => {
+    playKey = b.dataset.play; history.replaceState(null, '', '#play-' + playKey);
+    document.querySelectorAll('[data-play]').forEach(x => x.classList.toggle('on', x === b)); mountPlay();
+  });
+  $('bKeep').onclick = keep;
+  $('bClear').onclick = () => { tray.length = 0; drawTray(); };
+}
+function mountPlay(){
+  if (stopTool) stopTool();
+  const stop = LIVE[playKey]($('simPanel'), $('simHost'));
+  let t = 0, alive = true;
+  const carry = () => {   // pick the same start shape in the method just opened, when it has one
+    if (!alive || !picked) return;
+    const bs = [...$('simPanel').querySelectorAll('.shapes button[data-label]')];
+    if (!bs.length) { if (t++ < 40) setTimeout(carry, 250); return; }
+    const b = bs.find(x => normShape(x.dataset.label) === normShape(picked));
+    if (b && !b.classList.contains('on')) b.click();
+  };
+  carry();
+  stopTool = () => { alive = false; stop?.(); };
+}
+document.addEventListener('click', e => {
+  const b = e.target.closest('#simPanel .shapes button[data-label]');
+  if (b && /^#play/.test(location.hash)) picked = b.dataset.label;
+}, true);
+function keep(){
+  const cvs = [...$('simHost').querySelectorAll('.simtile canvas')].filter(c => c.width && c.height);
+  if (!cvs.length) return;
+  const H = 320, out = document.createElement('canvas'); out.width = H * cvs.length; out.height = H;
+  const g = out.getContext('2d'); g.fillStyle = '#efefef'; g.fillRect(0, 0, out.width, H);
+  cvs.forEach((c, i) => { const sz = Math.min(c.width, c.height); g.drawImage(c, (c.width - sz) / 2, (c.height - sz) / 2, sz, sz, i * H, 0, H, H); });
+  const name = PLAY.find(p => p[0] === playKey)[1], shape = $('simPanel').querySelector('.pick-name')?.textContent || '';
+  tray.unshift({ img: out.toDataURL('image/png'), label: `${name}${shape ? ' · ' + shape : ''}`, wide: cvs.length > 1 });
+  drawTray();
+}
+function drawTray(){
+  $('trayN').textContent = tray.length;
+  $('tray').innerHTML = tray.length ? tray.map((t, i) => `<figure class="${t.wide ? 'wide' : ''}"><img src="${t.img}" alt="${t.label}"><figcaption>${t.label}<a download="growth-lab-${i + 1}.png" href="${t.img}">Download</a></figcaption></figure>`).join('')
+    : '<p class="soon">Make a pattern above and press Keep to line it up here, next to other methods.</p>';
 }
 
 /* ---------- routing ---------- */
 const OLD = { index: ['', 'mSamples'], methods: ['', 'mMethods'], tools: ['', 'mMethods'], about: ['', 'mAbout'],
-  't-sim': ['m-sim'], 't-cvae': ['m-v42'], 't-neural': ['m-g65'], 't-compare': ['m-g65:compare'], 't-archive': ['', 'mSamples'] };
+  't-sim': ['play-sim'], 't-cvae': ['play-cvae'], 't-neural': ['play-neural'], 't-compare': ['play-compare'], 't-archive': ['', 'mSamples'],
+  'm-g65:compare': ['play-compare'] };
 function route(){
   let h = location.hash.slice(1);
   if (OLD[h]) { const [to, menu] = OLD[h]; history.replaceState(null, '', '#' + to); h = to; if (menu) setTimeout(() => openMenu(menu, true)); }
   if (stopTool) { stopTool(); stopTool = null; }
   closeMenus();
-  const sec = /^s\d+$/.test(h) ? 'mSamples' : /^m-/.test(h) ? 'mMethods' : '';
-  document.querySelectorAll('.top [data-menu]').forEach(b => b.classList.toggle('here', b.dataset.menu === sec));
+  const sec = /^s\d+$/.test(h) ? 'mSamples' : /^m-/.test(h) ? 'mMethods' : /^play/.test(h) ? 'play' : '';
+  document.querySelectorAll('.top [data-menu], .top [data-sec]').forEach(b => b.classList.toggle('here', (b.dataset.menu || b.dataset.sec) === sec));
   if (!h) { $('arch').classList.add('hide'); $('home').classList.remove('hide'); home(); scrollTo(0,0); return; }
   $('home').classList.add('hide'); $('arch').classList.remove('hide');
   let m;
   if ((m = h.match(/^s(\d+)$/)) && byN(m[1])) sample(byN(m[1]));
-  else if ((m = h.match(/^m-(\w+)(:compare)?$/)) && mBy(m[1])) method(mBy(m[1]), !!m[2]);
+  else if ((m = h.match(/^m-(\w+)$/)) && mBy(m[1])) method(mBy(m[1]));
+  else if ((m = h.match(/^play(?:-(\w+))?$/))) playground(m[1]);
   else { location.hash = ''; return; }
   scrollTo(0,0);
 }
