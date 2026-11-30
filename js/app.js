@@ -25,18 +25,34 @@ const L = [
  'x x i x g x x x i',
  'i x x x i x g x x'];
 const ORDER = [0,48,4,33,9,13,22,6,51,16,12];   // 7 simulator runs (aged) + 4 model outputs
+// the home page as an index (ref: Prada Index, 2×4): a giant grey title with a count box, then one ruled list of
+// every method and every sample. Tiny label columns sit on each rule; hovering a row floats its specimen in the middle.
+const WHEN = { sim: 'Nov 2026', v42: 'Oct 2026', v5: 'Nov 2026', mask: 'Nov 2026', g65: 'Nov 2026', v9: '29 Nov 2026' };
+const idxRow = (href, n, labels, title, sub) => `<a class="ixr" href="${href}" data-n="${n || ''}">
+  <span class="ixl">${labels.map(l => `<span>${l}</span>`).join('')}</span>
+  <span class="ixt"><b>${title}</b><span>${sub}</span></span></a>`;
 function home(){
-  // a well plate: column numbers across the top, row letters down the side, every position a dish
-  let k = 0, h = '<div class="plab"></div>' + Array.from({ length: 9 }, (_, i) => `<div class="plab">${i + 1}</div>`).join(''); mixAged = 0;
-  L.forEach((row, r) => { h += `<div class="plab">${'ABCDE'[r]}</div>`; for (const c of row.split(' ')) {
-    if (c === 'x' || c === 'g') h += '<div class="cell dish x"></div>';
-    else { const s = S[ORDER[k++]];
-      h += `<a class="cell i dish" href="#s${s.n}" aria-label="Sample ${s.n}">${spec(s, null, { stain: MIX_STAIN[(k - 1) % 4], view: s.aged ? MIX_VIEW[mixAged++ % 2] : 'line' })}<span class="tag">${s.n} · ${M[s.src].name}</span></a>`; }
-  } });
-  $('home').innerHTML = h;
-  const cells = [...document.querySelectorAll('.cell.i')];
-  cells.forEach((c, i) => setTimeout(() => c.classList.add('on'), 120 + ((i * 7919) % cells.length) * 55));
+  const methods = METH.map(m => idxRow(`#m-${m.k}`, m.rep, [m.type, WHEN[m.k] || '', m.by, `${S.filter(x => m.src.includes(x.src)).length} samples`,
+    TOOL_OF[m.k] ? 'In the playground' : 'Samples only'], `${m.n} · ${m.name}`, m.res.map(([k, v]) => `${k} ${v}`).slice(0, 2).join(' · ')));
+  const samples = S.map(x => idxRow(`#s${x.n}`, x.n, ['Sample', M[x.src].name, cap(x.shape), x.run || '—', x.pieces != null ? `${x.pieces} pc` : ''],
+    `Sample ${x.n} · ${cap(x.shape)}`, M[x.src].name));
+  $('home').innerHTML = `<section class="ixcover"><div class="ixrule"></div>
+      <h1 class="ixtitle">Growth Lab</h1><div class="ixnum">${S.length}</div>
+      <p class="ixsub">A Differential Growth Archive</p></section>
+    <div class="ixhead">Methods</div>${methods.join('')}
+    <div class="ixhead">Samples</div>${samples.join('')}
+    <div class="ixfloat" id="ixFloat" aria-hidden="true"></div>`;
 }
+// hover a row: its specimen floats large in the middle of the index (the Prada sun)
+let ixShown = '';
+document.addEventListener('mouseover', e => {
+  const r = e.target.closest('#home .ixr'), f = $('ixFloat'); if (!f) return;
+  const n = r?.dataset.n;
+  if (!n) { f.classList.remove('on'); ixShown = ''; return; }
+  if (n !== ixShown) { const x = byN(n); if (x) { f.innerHTML = spec(x, null, { stain: MIX_STAIN[+x.n % 4], view: 'line' }); ixShown = n; } }
+  f.classList.add('on');
+});
+document.addEventListener('mouseleave', () => $('ixFloat')?.classList.remove('on'), true);
 
 /* ---------- helpers ---------- */
 const spec = (s, at, own) => `<canvas class="glow" aria-hidden="true"></canvas><canvas class="spec" data-n="${s.n}"${at != null ? ` data-at="${at}"` : ''}${own ? ` data-stain="${own.stain}" data-view="${own.view}"` : ''} role="img" aria-label="Sample ${s.n}"></canvas>`;
@@ -208,7 +224,7 @@ function route(){
   closeMenus();
   const sec = /^s\d+$/.test(h) ? 'mSamples' : /^m-/.test(h) ? 'mMethods' : /^play/.test(h) ? 'play' : '';
   document.querySelectorAll('.top [data-menu], .top [data-sec]').forEach(b => b.classList.toggle('here', (b.dataset.menu || b.dataset.sec) === sec));
-  if (!h) { $('arch').classList.add('hide'); $('home').classList.remove('hide'); home(); scrollTo(0,0); return; }
+  if (!h) { $('arch').classList.add('hide'); $('home').classList.remove('hide'); $('home').classList.add('index'); home(); scrollTo(0,0); return; }
   $('home').classList.add('hide'); $('arch').classList.remove('hide');
   let m;
   if ((m = h.match(/^s(\d+)$/)) && byN(m[1])) sample(byN(m[1]));

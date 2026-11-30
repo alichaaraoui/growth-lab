@@ -339,3 +339,31 @@ canvas.spec{z-index:2}
   .top .brand>span:last-child{display:none}
   #mMenu{position:fixed;top:48px;left:8px;right:8px;width:auto}
 }
+
+/* ---------- home as an index (11/29, ref: Prada Index by 2×4) ---------- */
+#home.index{display:block;margin:10px 0 40px;padding:clamp(24px,4vw,56px) clamp(18px,3.6vw,56px) 70px;background:#f5f5f4;border-radius:0;box-shadow:none;min-height:0;position:relative;
+  font-family:"Helvetica Neue",Helvetica,Inter,Arial,sans-serif}
+.ixcover{display:grid;grid-template-columns:1fr auto;column-gap:clamp(16px,3vw,48px);align-items:start;margin-bottom:clamp(30px,4vw,56px)}
+.ixrule{grid-column:1;height:1px;background:#8a8b8b;margin-bottom:clamp(8px,1.2vw,18px)}
+.ixtitle{grid-column:1;font-weight:700;font-size:clamp(56px,11.5vw,190px);line-height:.82;letter-spacing:-.035em;color:#87898a;margin:0}
+.ixnum{grid-column:2;grid-row:1/3;align-self:start;display:grid;place-items:center;min-width:clamp(90px,12vw,190px);aspect-ratio:1;background:#87898a;color:#f5f5f4;
+  font-weight:700;font-size:clamp(40px,6vw,96px);letter-spacing:-.03em}
+.ixsub{grid-column:1/-1;margin-top:clamp(10px,1.4vw,20px);font-size:clamp(16px,1.6vw,24px);color:#87898a}
+.ixhead{margin:28px 0 6px;font-size:10px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#87898a}
+.ixr{display:block;padding:0 0 12px;position:relative}
+.ixl{display:grid;grid-template-columns:repeat(5,1fr);border-top:1px solid #b9babb}
+.ixl span{font-size:8.5px;line-height:1;font-weight:600;color:#7d7f80;padding:3px 0 0 3px;border-left:1px solid #b9babb;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ixt{display:grid;gap:1px;margin-top:6px;font-size:13px;line-height:1.25}
+.ixt b{font-weight:700;color:#6f7172}
+.ixt span{color:#87898a}
+.ixr:hover .ixt b,.ixr:hover .ixt span{color:#111}
+.ixfloat{position:fixed;left:50%;top:55%;width:min(46vw,560px);aspect-ratio:4/3;transform:translate(-50%,-50%) scale(.97);background:#111;opacity:0;pointer-events:none;transition:opacity .2s,transform .3s;z-index:15}
+.ixfloat.on{opacity:1;transform:translate(-50%,-50%) scale(1)}
+.ixfloat canvas.spec{inset:8%;width:84%;height:84%}
+.ixfloat canvas.glow{display:none}
+@media (max-width:820px){
+  .ixl{grid-template-columns:repeat(3,1fr)}
+  .ixl span:nth-child(n+4){display:none}
+  .ixfloat{display:none}
+}
+.top{background:#fff;box-shadow:0 -8px 0 #fff,0 8px 0 #fff}
