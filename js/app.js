@@ -42,19 +42,41 @@ const phead = (title, desc) => `<h2 class="phead"><b>${title}</b>${desc ? `<span
 const ownLook = x => ({ stain: MIX_STAIN[+x.n % 4], view: x.aged ? MIX_VIEW[+x.n % 2] : 'line' });   // each specimen in its own stain
 const pcard = x => `<a class="pcard" href="#s${x.n}"><span class="pimg">${spec(x, null, ownLook(x))}</span>
   <b>Sample ${x.n}</b><span>${cap(x.shape)}</span><i>${x.pieces != null ? `${x.pieces} pc` : (x.run || M[x.src].name)}</i></a>`;
-// home: the samples, one entry per method group
+// home: the well plate, column numbers across the top, row letters down the side, every position a dish
 function home(){
-  $('home').className = 'pdoc';
-  $('home').innerHTML = GROUPS.map(([k, name, srcs]) => {
-    const all = S.filter(x => srcs.includes(x.src)), meth = METH.find(m => m.src.some(q => srcs.includes(q))) || {};
-    const live = TOOL_OF[meth.k];
-    return `<section class="pentry">
-      ${pbar([name, meth.type || '', 'Ali Chaaraoui & Jay Anupoju', `${all.length} samples`, WHEN[k] || '', live ? 'In the playground' : 'Samples only'])}
-      ${phead(name, GROUP_DESC[k] || firstSentence(meth.desc))}
-      <div class="prow">${all.map(pcard).join('')}</div>
-      ${meth.k ? `<a class="pmore" href="#m-${meth.k}">About the method →</a>` : ''}</section>`;
-  }).join('');
+  $('home').className = '';
+  let k = 0, h = '<div class="plab"></div>' + Array.from({ length: 9 }, (_, i) => `<div class="plab">${i + 1}</div>`).join(''); mixAged = 0;
+  L.forEach((row, r) => { h += `<div class="plab">${'ABCDE'[r]}</div>`; for (const c of row.split(' ')) {
+    if (c === 'x' || c === 'g') h += '<div class="cell dish x"></div>';
+    else { const x = S[ORDER[k++]];
+      h += `<a class="cell i dish" href="#s${x.n}" aria-label="Sample ${x.n}">${spec(x, null, { stain: MIX_STAIN[(k - 1) % 4], view: x.aged ? MIX_VIEW[mixAged++ % 2] : 'line' })}<span class="tag">${x.n} · ${M[x.src].name}</span></a>`; }
+  } });
+  $('home').innerHTML = h;
+  const cells = [...document.querySelectorAll('#home .cell.i')];
+  cells.forEach((c, i) => setTimeout(() => c.classList.add('on'), 120 + ((i * 7919) % cells.length) * 55));
 }
+// samples: the well table, one lettered row per method, ten wells across, paging through each method's samples
+const wellPage = {}, PER = 10;
+function samplesPage(){
+  $('home').className = 'wells';
+  let h = '<div class="plab"></div>' + Array.from({ length: PER }, (_, i) => `<div class="plab">${i + 1}</div>`).join('');
+  GROUPS.forEach(([k, name, srcs], r) => {
+    const all = S.filter(x => srcs.includes(x.src)), at = Math.min(wellPage[k] || 0, Math.max(0, all.length - PER)), show = all.slice(at, at + PER);
+    const meth = METH.find(m => m.src.some(q => srcs.includes(q)));
+    const pager = all.length > PER ? `<span class="wpager"><button type="button" data-wp="${k}" data-d="-${PER}" ${at === 0 ? 'disabled' : ''} aria-label="Previous">‹</button>${at + 1}–${at + show.length} of ${all.length}<button type="button" data-wp="${k}" data-d="${PER}" ${at + PER >= all.length ? 'disabled' : ''} aria-label="Next">›</button></span>` : `<span class="wpager">${all.length} samples</span>`;
+    h += `<div class="plab wlab"><b>(${'ABCDEFG'[r]}) ${name}</b>${meth ? `<a href="#m-${meth.k}">Method →</a>` : ''}${pager}</div>`;
+    for (let c = 0; c < PER; c++) {
+      const x = show[c];
+      h += x ? `<a class="cell i dish on" href="#s${x.n}" aria-label="Sample ${x.n}">${spec(x, null, ownLook(x))}<span class="tag">${'ABCDEFG'[r]}${c + 1} · ${x.n}</span></a>` : '<div class="cell dish x"></div>';
+    }
+  });
+  $('home').innerHTML = h;
+}
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-wp]'); if (!b) return;
+  const k = b.dataset.wp, n = S.filter(x => GROUPS.find(g => g[0] === k)[2].includes(x.src)).length;
+  wellPage[k] = Math.max(0, Math.min(n - 1, (wellPage[k] || 0) + +b.dataset.d)); samplesPage();
+});
 // methods: one entry per method, its results as the grey line
 function methodsPage(){
   $('home').className = 'pdoc';
@@ -88,7 +110,7 @@ const stainBox = () => { const { stain, view } = specState(); return `<div class
 const dl = rows => `<dl>${rows.map(([a,b]) => `<dt>${a}:</dt><dd>${b}</dd>`).join('')}</dl>`;
 const head2 = (name, right) => `<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><div class="pill">${name}</div>${right}</div>`;
 // a pill that opens the one Menu at a section (samples | methods | colours | about)
-const menuPill = (sub, label) => `<a class="pill dim" href="${sub === 'methods' ? '#methods' : '#'}">${label}<span>→</span></a>`;
+const menuPill = (sub, label) => `<a class="pill dim" href="${sub === 'methods' ? '#methods' : '#samples'}">${label}<span>→</span></a>`;
 function showPane(html){ $('pane').innerHTML = html; }
 
 /* ---------- menus (Samples, Methods, About): dropdowns over the page ---------- */
@@ -235,7 +257,7 @@ function drawTray(){
 }
 
 /* ---------- routing ---------- */
-const OLD = { index: [''], samples: [''], tools: ['methods'],
+const OLD = { index: ['samples'], tools: ['methods'],
   't-sim': ['play-sim'], 't-cvae': ['play-cvae'], 't-neural': ['play-neural'], 't-compare': ['play-compare'], 't-archive': [''],
   'm-g65:compare': ['play-compare'] };
 function route(){
@@ -243,9 +265,9 @@ function route(){
   if (OLD[h]) { const [to] = OLD[h]; history.replaceState(null, '', '#' + to); h = to; }
   if (stopTool) { stopTool(); stopTool = null; }
   closeMenus();
-  const sec = !h || /^s\d+$/.test(h) ? 'samples' : /^m-|^methods$/.test(h) ? 'methods' : /^play/.test(h) ? 'play' : h === 'about' ? 'about' : '';
+  const sec = h === 'samples' || /^s\d+$/.test(h) ? 'samples' : /^m-|^methods$/.test(h) ? 'methods' : /^play/.test(h) ? 'play' : h === 'about' ? 'about' : '';
   document.querySelectorAll('.pnav [data-sec]').forEach(b => b.classList.toggle('here', b.dataset.sec === sec));
-  const PAGES = { '': home, methods: methodsPage, about: aboutPage };
+  const PAGES = { '': home, samples: samplesPage, methods: methodsPage, about: aboutPage };
   if (PAGES[h]) { $('arch').classList.add('hide'); $('home').classList.remove('hide'); PAGES[h](); scrollTo(0,0); return; }
   $('home').classList.add('hide'); $('arch').classList.remove('hide');
   let m;
