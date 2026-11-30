@@ -54,7 +54,25 @@ function home(){
   $('home').innerHTML = h;
   const cells = [...document.querySelectorAll('#home .cell.i')];
   cells.forEach((c, i) => setTimeout(() => c.classList.add('on'), 120 + ((i * 7919) % cells.length) * 55));
+  // one well opens into the featured specimen as you scroll
+  const f = byN('57'), fm = methOf(f);
+  $('feat').innerHTML = `<div class="fstick"><div class="fclip"><a class="fimg" href="#s${f.n}">${spec(f, null, { stain: 'ink', view: 'line' })}</a>
+    <div class="ftxt">${sbar(f)}<a href="#s${f.n}">${phead(`Sample ${f.n}`, `Invented by the V9 CVAE from ${f.shape}, then joined into one line by the nearest-neighbour bridge.`)}</a></div></div></div>`;
+  const cards = ['01','23','45','34','49','57','03','26','46','36','52','61','10','21','70'].map(byN).filter(Boolean);
+  $('after').innerHTML = `<p class="pintro">${S.length} samples of differential growth, grown by a simulator or invented by our models. Every one is kept, labelled and drawn from its saved geometry.</p>
+    <div class="pgrid">${cards.map(pcard).join('')}</div>
+    <section class="pband"><div><p>Growth Lab is a research archive of differential growth, the rule behind coral, brain folds and lettuce leaves, and of the machine-learning models we trained to learn it.</p>
+      <a class="pbtn" href="#about">ABOUT</a></div><a class="pbandimg" href="#s01">${spec(byN('01'), null, { stain: 'ink', view: 'line' })}</a></section>
+    <section class="pindex"><input class="psearch" type="search" placeholder="TYPE TO SEARCH" aria-label="Search samples">
+      <div class="ptable"><div class="ptr pth"><span>Sample</span><span>Method</span><span>Start shape</span><span>Run</span><span>Pieces</span><span>Kept</span><span>Date</span><span>Method mark</span></div>
+      ${S.map(x => { const mm = methOf(x); return `<a class="ptr" href="#s${x.n}" data-n="${x.n}"><span>Sample ${x.n}</span><span>${M[x.src].name}</span><span>${cap(x.shape)}</span><span>${x.run || '—'}</span><span>${x.pieces ?? '—'}</span><span>${/kept/i.test(x.run || '') || x.src === 'kept' || x.src === 'v9' ? 'Kept' : '—'}</span><span>${WHEN[groupOf(x)] || ''}</span><span class="pmk">${mm.n}</span></a>`; }).join('')}</div></section>`;
+  $('after').querySelector('.psearch').oninput = e => { const q = e.target.value.trim().toLowerCase();
+    $('after').querySelectorAll('.ptr:not(.pth)').forEach(r => r.classList.toggle('hide', !!q && !r.textContent.toLowerCase().includes(q))); };
 }
+const methOf = x => METH.find(m => m.src.includes(x.src));
+const groupOf = x => (GROUPS.find(g => g[2].includes(x.src)) || [''])[0];
+// the six-cell bar every sample carries: Method | Sample | Start shape | Run | Pieces | GROWTH LAB
+const sbar = x => pbar([methOf(x).name, `Sample ${x.n}`, cap(x.shape), x.run || M[x.src].name, x.pieces != null ? `${x.pieces} pc` : (x.aged ? 'Aged line' : 'Line'), 'GROWTH LAB']);
 // samples: the well table, one lettered row per method, ten wells across, paging through each method's samples
 const wellPage = {}, PER = 10;
 function samplesPage(){
@@ -87,14 +105,12 @@ function methodsPage(){
 }
 function aboutPage(){
   $('home').className = 'pdoc';
-  $('home').innerHTML = `<section class="pentry">
-    ${pbar(['Growth Lab', 'Research archive', 'Ali Chaaraoui & Jay Anupoju', `${S.length} samples`, '2026', 'UNC Charlotte'])}
-    ${phead('Growth Lab', 'Differential growth, the rule behind coral, brain folds and lettuce leaves, learned by machines.')}
-    <div class="ptext"><p>Every pattern here is kept as a sample: grown by the simulator, or invented by one of our models. Each method shows its redraw of real patterns next to the new patterns it invents. The models with a live tool run in the Playground.</p>
-    <p><b>Data</b> 2,500 simulator runs · 21 start shapes · 2,000 / 250 / 250 split</p>
-    <p><b>Team</b> Ali Chaaraoui &amp; Jay Anupoju · Dr. Ferdousi, advisor · a research project at UNC Charlotte</p>
-    <p><b>Contact</b> <a href="https://alichaaraoui.com" target="_blank" rel="noopener">alichaaraoui.com</a></p>
-    <p class="pgrey">© 2026 Growth Lab</p></div></section>`;
+  $('home').innerHTML = `<section class="pabout"><h1 class="pbig">About</h1>
+    <div class="pnarrow"><p>Growth Lab is a research archive of differential growth, the rule behind coral, brain folds and lettuce leaves, and of the machine-learning models we trained to learn it.</p>
+    <p>Every pattern is kept as a sample: grown by the simulator, or invented by one of our models. Each method shows its redraw of real patterns next to the new patterns it invents. The models with a live tool run in the Playground.</p>
+    <p class="pgrey">2,500 simulator runs · 21 start shapes · 2,000 / 250 / 250 split · ${S.length} samples kept here</p></div>
+    <dl class="pcred"><dt>Research</dt><dd>Ali Chaaraoui &amp; Jay Anupoju</dd><dt>Advisor</dt><dd>Dr. Ferdousi</dd><dt>Institution</dt><dd>A research project at UNC Charlotte</dd>
+    <dt>Contact</dt><dd><a href="https://alichaaraoui.com" target="_blank" rel="noopener">alichaaraoui.com</a></dd></dl></section>`;
 }
 
 /* ---------- helpers ---------- */
@@ -150,20 +166,18 @@ function openMenu(id, on, sub){
   if (o && sub) openSub(sub, true);
 }
 
-/* ---------- a sample ---------- */
+/* ---------- a sample: ruled bar (sticks, fills as you read, drops the method's other samples on hover), headline, stages two up ---------- */
 function sample(s){
-  const m = M[s.src], st = s.stages.concat([{img: s.img, label: s.src === 'sim' ? 'Final state' : 'Output'}]);
-  const meth = METH.find(x => x.src.includes(s.src));
-  showPane(head2(`Sample ${s.n} · ${m.name}`, menuPill('samples', 'All samples')) + `
-    <div class="panel" style="width:50%;min-width:280px">
-      <div class="h">Information</div>
-      ${dl([['Sample', s.n], ['Method', `<a href="#m-${meth.k}"><u>${meth.name}</u></a>`], ['By', m.by], ['Start shape', cap(s.shape)]].concat(s.run ? [['Run', s.run]] : [], s.pieces != null ? [['Pieces', s.pieces]] : []))}
-      <div class="h">Description</div>
-      <p class="p">${m.desc.replace('{s}', s.shape)}</p>
-      ${st.length > 1 ? `<div class="h">Stages</div>${dl(st.map((x,k) => [String(k+1).padStart(2,'0'), x.label]))}` : ''}
-      ${s.aged ? '' : '<p class="p soon" style="margin-top:10px">No saved growth frames for this output, so it is shown in one colour, not by age.</p>'}
-    </div>`);
-  $('tiles').innerHTML = wide(s, st[st.length-1].label) + st.slice(0,-1).map((x, k) => tile(s, x.label, null, s.stageAt?.[k])).join('');
+  const m = M[s.src], meth = methOf(s), st = s.stages.map((x, k) => ({ label: x.label, at: s.stageAt?.[k] })).concat([{ label: s.src === 'sim' ? 'Final state' : 'Output' }]);
+  const sib = S.filter(x => meth.src.includes(x.src)), i = sib.indexOf(s), near = sib.slice(Math.max(0, i - 6), i + 7);
+  $('home').className = 'pdoc';
+  $('home').innerHTML = `<article class="psample">
+    <div class="pstick">${sbar(s).replace('<span>' + meth.name + '</span>', `<span><a href="#m-${meth.k}">${meth.name}</a></span>`)}<i class="pfill"></i>
+      <div class="psw">${near.map(x => `<a href="#s${x.n}" class="${x === s ? 'on' : ''}"><span class="pimg">${spec(x, null, ownLook(x))}</span>${x.n}</a>`).join('')}</div></div>
+    ${phead(`Sample ${s.n}`, `${cap(s.shape)} start · ${m.name}`)}
+    <p class="pintro c">${m.desc.replace('{s}', s.shape)}${s.aged ? '' : ' No growth frames were saved for this output, so it is drawn in one colour, not by age.'}</p>
+    <div class="pstages">${st.map((x, k) => `<figure${st.length === 1 ? ' class="one"' : ''}><div class="pimg">${spec(s, x.at, { stain: 'ink', view: s.aged ? 'overlay' : 'line' })}</div><figcaption>${String(k + 1).padStart(2, '0')} · ${x.label}</figcaption></figure>`).join('')}</div>
+    <nav class="pnext">${sib[i - 1] ? `<a href="#s${sib[i - 1].n}">← Sample ${sib[i - 1].n}</a>` : '<span></span>'}<a href="#m-${meth.k}">${meth.name}</a>${sib[i + 1] ? `<a href="#s${sib[i + 1].n}">Sample ${sib[i + 1].n} →</a>` : '<span></span>'}</nav></article>`;
 }
 
 /* ---------- a method: its live tool when it has one, with the method behind "About this method" ---------- */
@@ -192,12 +206,23 @@ function researchSections(m){
     <div class="drop" id="acc${i}"><div><div class="panel">${body}</div></div></div>`).join('');
 }
 function method(m){
-  const live = TOOL_OF[m.k], mine = S.filter(s => m.src.includes(s.src));
-  showPane(head2(`${m.name}`, menuPill('methods', 'All methods')) + `
-    ${live ? `<a class="pill tryplay" href="#play-${live}">Try in playground<span>→</span></a>` : ''}
-    <div class="accs">${researchSections(m)}</div>
-    ${live ? '' : '<div class="panel"><div class="h">Playground</div><div class="soon">No live tool for this method yet</div></div>'}`);
-  $('tiles').innerHTML = (m.rep ? wide(byN(m.rep), `${m.name}`) : '') + mine.filter(s => s.n !== m.rep).map(s => tile(s, `Sample ${s.n}`, `#s${s.n}`)).join('');
+  const live = TOOL_OF[m.k], mine = S.filter(s => m.src.includes(s.src)), R = RESEARCH[m.k] || {}, f = FIGS[m.k], g65 = m.k === 'g65';
+  const sec = (n, t, body) => `<section class="psec"><h3><span>${n}</span>${t}</h3>${body}</section>`;
+  const parts = [];
+  if (f) parts.push(sec('01', g65 ? 'Regrow' : 'Redraw', `<p>${g65 ? 'The model is given a real run\'s start and grows it. Fig. 1a: what the simulator grew. Fig. 1b: what the model grew from the same start.'
+      : 'The model is given the code of a real pattern and draws it back. Fig. 1a: the original from the simulator. Fig. 1b: the model\'s redraw' + (f.redraw.length > 2 ? '. Fig. 1c: the redraw through the tiles the prior writes.' : '.')}</p>${figGrid(f, f.redraw, 1)}${R.rs ? `<p>${R.rs}</p>` : ''}`));
+  if (f?.new) parts.push(sec('02', 'New patterns', `<p>No real pattern is given: the model invents one from a start shape. Fig. 2a: a real simulator run from the same start, for reference only (the new pattern is not a copy of it). Fig. 2b: what the model made${f.new.length > 2 ? '. Fig. 2c: the same pattern after post-processing' : ''}.</p>${figGrid(f, f.new, 2)}${R.ns ? `<p>${R.ns}</p>` : ''}`));
+  let n = parts.length;
+  if (R.steps) parts.push(sec(String(++n).padStart(2, '0'), 'How it works', R.steps.map(([k, v]) => `<p><b>${k}</b> ${v}</p>`).join('')));
+  if (R.did) parts.push(sec(String(++n).padStart(2, '0'), 'What we did', R.did.map(([k, v]) => `<p><b>${k}</b> ${v}</p>`).join('')));
+  parts.push(sec(String(++n).padStart(2, '0'), 'Results', R.tables ? R.tables.map(rtable).join('') + (R.note ? `<p>${R.note}</p>` : '') : `${dl(m.res)}`));
+  $('home').className = 'pdoc';
+  $('home').innerHTML = `<article class="pmethod">
+    ${pbar([`${m.n} · Method`, m.type, m.by, `${mine.length} samples`, WHEN[m.k] || '', live ? 'Live tool' : 'Samples only'])}
+    ${phead(m.name, firstSentence(m.desc))}
+    <div class="pstrip">${mine.slice(0, 14).map((x, j) => `<a class="pcard${j % 3 === 1 ? ' w2' : ''}" href="#s${x.n}"><span class="pimg">${spec(x, null, ownLook(x))}</span><b>Sample ${x.n}</b><span>${cap(x.shape)}</span></a>`).join('')}</div>
+    <div class="pread"><p class="plead">${R.lead || m.desc}</p>${parts.join('')}
+      ${live ? `<a class="ptry" href="#play-${live}">Try in playground →</a>` : '<p class="pgrey">No live tool for this method yet.</p>'}</div></article>`;
 }
 
 /* ---------- playground: every live method in one place, the start shape carries across, a tray to compare ---------- */
@@ -266,20 +291,33 @@ function route(){
   if (stopTool) { stopTool(); stopTool = null; }
   closeMenus();
   const sec = h === 'samples' || /^s\d+$/.test(h) ? 'samples' : /^m-|^methods$/.test(h) ? 'methods' : /^play/.test(h) ? 'play' : h === 'about' ? 'about' : '';
-  document.querySelectorAll('.gnav [data-sec]').forEach(b => b.classList.toggle('here', b.dataset.sec === sec));
-  // the nav rests on one row, the current section (Samples on the home page); the rest stack under it on hover
-  const rows = [...document.querySelectorAll('.gnav .grow')], cur = rows.find(r => r.dataset.sec === sec) || rows[0];
-  [cur, ...rows.filter(r => r !== cur)].forEach((r, i) => { r.style.gridRow = String(i + 1); r.classList.toggle('top', i === 0); });
+  document.querySelectorAll('.pnav [data-sec]').forEach(b => b.classList.toggle('here', b.dataset.sec === sec));
+  const isHome = h === '';
+  ['cover', 'feat', 'after'].forEach(id => $(id).classList.toggle('hide', !isHome));
+  document.body.classList.toggle('onhome', isHome);
+  // on the home page the nav comes in after the cover and the opening well, then sticks
+  if (isHome) $('after').before($('nav')); else $('cover').after($('nav'));
   const PAGES = { '': home, samples: samplesPage, methods: methodsPage, about: aboutPage };
-  if (PAGES[h]) { $('arch').classList.add('hide'); $('home').classList.remove('hide'); PAGES[h](); scrollTo(0,0); return; }
-  $('home').classList.add('hide'); $('arch').classList.remove('hide');
   let m;
-  if ((m = h.match(/^s(\d+)$/)) && byN(m[1])) sample(byN(m[1]));
-  else if ((m = h.match(/^m-(\w+)$/)) && mBy(m[1])) method(mBy(m[1]));
-  else if ((m = h.match(/^play(?:-(\w+))?$/))) playground(m[1]);
+  const inHome = PAGES[h] || ((m = h.match(/^s(\d+)$/)) && byN(m[1])) || ((m = h.match(/^m-(\w+)$/)) && mBy(m[1]));
+  if (inHome) {
+    $('arch').classList.add('hide'); $('home').classList.remove('hide');
+    if (PAGES[h]) PAGES[h](); else if (h[0] === 's') sample(byN(m[1])); else method(mBy(m[1]));
+  } else if ((m = h.match(/^play(?:-(\w+))?$/))) { $('home').classList.add('hide'); $('arch').classList.remove('hide'); playground(m[1]); }
   else { location.hash = ''; return; }
-  scrollTo(0,0);
+  scrollTo(0,0); onScroll();
 }
+// scroll: the opening well on the home page, the reading fill on a sample's bar
+function onScroll(){
+  const fe = $('feat'), fc = fe.querySelector('.fclip');
+  if (fc && !fe.classList.contains('hide')) {
+    const r = fe.getBoundingClientRect(), t = Math.min(1, Math.max(0, -r.top / (r.height - innerHeight) * 1.6));
+    fc.style.setProperty('--r', (5 + t * 95) + 'vmax'); fe.classList.toggle('open', t > .55);
+  }
+  const ps = document.querySelector('.pstick');
+  if (ps) { const d = document.documentElement, t = Math.min(1, scrollY / Math.max(1, d.scrollHeight - innerHeight)); ps.style.setProperty('--p', t); ps.classList.toggle('stuck', ps.getBoundingClientRect().top < 80); }
+}
+addEventListener('scroll', onScroll, { passive: true });
 addEventListener('hashchange', route);
 document.addEventListener('click', e => {
   const b = e.target.closest('[data-acc]'); if (!b) return;
@@ -313,7 +351,7 @@ addEventListener('keydown', e => { if (e.key === 'Escape') closeMenus(); });
 /* hover preview on any table row */
 const peek = $('peek'), pimg = peek.querySelector('img');
 document.addEventListener('mousemove', e => {
-  const r = e.target.closest('.menu .list [data-n]');
+  const r = e.target.closest('.menu .list [data-n], .ptable [data-n]');
   if (!r) { peek.classList.remove('on'); return; }
   pimg.src = byN(r.dataset.n).img;
   peek.style.left = (e.clientX + 70) + 'px'; peek.style.top = e.clientY + 'px'; peek.classList.add('on');
