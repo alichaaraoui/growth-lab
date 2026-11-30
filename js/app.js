@@ -293,6 +293,10 @@ function route(){
   const sec = h === 'samples' || /^s\d+$/.test(h) ? 'samples' : /^m-|^methods$/.test(h) ? 'methods' : /^play/.test(h) ? 'play' : h === 'about' ? 'about' : '';
   document.querySelectorAll('.pnav [data-sec]').forEach(b => b.classList.toggle('here', b.dataset.sec === sec));
   const isHome = h === '';
+  // the wide first cell of the nav says where you are
+  const wm = h.match(/^s(\d+)$/), mm = h.match(/^m-(\w+)$/);
+  $('where').textContent = isHome ? 'A Differential Growth Archive' : h === 'samples' ? 'Samples · well table' : h === 'methods' ? 'Methods'
+    : h === 'about' ? 'About' : /^play/.test(h) ? 'Playground' : wm && byN(wm[1]) ? `Sample ${wm[1]} · ${M[byN(wm[1]).src].name}` : mm && mBy(mm[1]) ? mBy(mm[1]).name : '';
   ['cover', 'feat', 'after'].forEach(id => $(id).classList.toggle('hide', !isHome));
   document.body.classList.toggle('onhome', isHome);
   const PAGES = { '': home, samples: samplesPage, methods: methodsPage, about: aboutPage };

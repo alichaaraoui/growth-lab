@@ -304,3 +304,24 @@ body.onhome .pnav{margin-top:0}
   .pth,.pstick{top:auto}
   .pth{top:30px}
 }
+
+/* ---------- nav in the sample-bar look (his pick 11/30): wide "where you are" cell, four links, GROWTH LAB on the right.
+   Seated inside the page margins with room above it, like the bar on a sample page. ---------- */
+#nav{margin:0;padding:30px 0 0;grid-template-columns:37fr repeat(5,12.6fr);border-bottom:0;background:var(--pg)}
+#nav>span,#nav>a{position:relative;z-index:1;padding:10px 8px 9px;border-left:1px solid var(--rule);border-bottom:1px solid var(--rule);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--g)}
+#nav>a:last-child{border-right:1px solid var(--rule)}
+#nav .nb{font-weight:600;letter-spacing:.06em;color:var(--g)}
+#nav a.here,#nav a:hover,#nav .nb:hover{color:var(--ink)}
+#nav .nwhere{color:var(--ink)}
+#nav .pfill{left:0;top:30px;bottom:1px;width:calc(var(--p,0)*100%)}
+.pth{top:61px}
+@media (max-width:820px){
+  #nav{margin:0;padding:16px 0 0;grid-template-columns:1fr 1fr 1.2fr 1fr 1.1fr}
+  #nav .nwhere{display:none}
+  #nav>span,#nav>a{padding:10px 5px 9px}
+  #nav>a[data-sec=samples]{border-left:1px solid var(--rule)}
+  #nav .pfill{left:0;top:16px;width:calc(var(--p,0)*100%)}
+  .pth{top:47px}
+}
+#nav{column-gap:0;row-gap:0}
+@media (max-width:820px){ #nav{grid-template-columns:1fr 1fr 1.15fr .9fr 1.3fr;font-size:11px;letter-spacing:.03em} #nav .nb{letter-spacing:.02em} }
