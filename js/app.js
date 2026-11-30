@@ -266,7 +266,10 @@ function route(){
   if (stopTool) { stopTool(); stopTool = null; }
   closeMenus();
   const sec = h === 'samples' || /^s\d+$/.test(h) ? 'samples' : /^m-|^methods$/.test(h) ? 'methods' : /^play/.test(h) ? 'play' : h === 'about' ? 'about' : '';
-  document.querySelectorAll('.pnav [data-sec]').forEach(b => b.classList.toggle('here', b.dataset.sec === sec));
+  document.querySelectorAll('.gnav [data-sec]').forEach(b => b.classList.toggle('here', b.dataset.sec === sec));
+  // the nav rests on one row, the current section (Samples on the home page); the rest stack under it on hover
+  const rows = [...document.querySelectorAll('.gnav .grow')], cur = rows.find(r => r.dataset.sec === sec) || rows[0];
+  [cur, ...rows.filter(r => r !== cur)].forEach((r, i) => { r.style.gridRow = String(i + 1); r.classList.toggle('top', i === 0); });
   const PAGES = { '': home, samples: samplesPage, methods: methodsPage, about: aboutPage };
   if (PAGES[h]) { $('arch').classList.add('hide'); $('home').classList.remove('hide'); PAGES[h](); scrollTo(0,0); return; }
   $('home').classList.add('hide'); $('arch').classList.remove('hide');
