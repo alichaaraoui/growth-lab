@@ -325,3 +325,7 @@ body.onhome .pnav{margin-top:0}
 }
 #nav{column-gap:0;row-gap:0}
 @media (max-width:820px){ #nav{grid-template-columns:1fr 1fr 1.15fr .9fr 1.3fr;font-size:11px;letter-spacing:.03em} #nav .nb{letter-spacing:.02em} }
+/* sample page: no own bar; the method's other samples drop from the nav */
+#nav .psw{grid-column:1/-1;top:100%}
+#nav:hover .psw{display:grid}
+.psample .phead{margin-top:0}

@@ -170,11 +170,10 @@ function openMenu(id, on, sub){
 function sample(s){
   const m = M[s.src], meth = methOf(s), st = s.stages.map((x, k) => ({ label: x.label, at: s.stageAt?.[k] })).concat([{ label: s.src === 'sim' ? 'Final state' : 'Output' }]);
   const sib = S.filter(x => meth.src.includes(x.src)), i = sib.indexOf(s), near = sib.slice(Math.max(0, i - 6), i + 7);
+  $('nav').insertAdjacentHTML('beforeend', `<div class="psw">${near.map(x => `<a href="#s${x.n}" class="${x === s ? 'on' : ''}"><span class="pimg">${spec(x, null, ownLook(x))}</span>${x.n}</a>`).join('')}</div>`);
   $('home').className = 'pdoc';
   $('home').innerHTML = `<article class="psample">
-    <div class="pstick">${sbar(s).replace('<span>' + meth.name + '</span>', `<span><a href="#m-${meth.k}">${meth.name}</a></span>`)}
-      <div class="psw">${near.map(x => `<a href="#s${x.n}" class="${x === s ? 'on' : ''}"><span class="pimg">${spec(x, null, ownLook(x))}</span>${x.n}</a>`).join('')}</div></div>
-    ${phead(`Sample ${s.n}`, `${cap(s.shape)} start · ${m.name}`)}
+    ${phead(`Sample ${s.n}`, `${cap(s.shape)} start · ${m.name}${s.run ? ` · ${s.run}` : ''}`)}
     <p class="pintro c">${m.desc.replace('{s}', s.shape)}${s.aged ? '' : ' No growth frames were saved for this output, so it is drawn in one colour, not by age.'}</p>
     <div class="pstages">${st.map((x, k) => `<figure${st.length === 1 ? ' class="one"' : ''}><div class="pimg">${spec(s, x.at, { stain: 'ink', view: s.aged ? 'overlay' : 'line' })}</div><figcaption>${String(k + 1).padStart(2, '0')} · ${x.label}</figcaption></figure>`).join('')}</div>
     <nav class="pnext">${sib[i - 1] ? `<a href="#s${sib[i - 1].n}">← Sample ${sib[i - 1].n}</a>` : '<span></span>'}<a href="#m-${meth.k}">${meth.name}</a>${sib[i + 1] ? `<a href="#s${sib[i + 1].n}">Sample ${sib[i + 1].n} →</a>` : '<span></span>'}</nav></article>`;
@@ -292,6 +291,7 @@ function route(){
   closeMenus();
   const sec = h === 'samples' || /^s\d+$/.test(h) ? 'samples' : /^m-|^methods$/.test(h) ? 'methods' : /^play/.test(h) ? 'play' : h === 'about' ? 'about' : '';
   document.querySelectorAll('.pnav [data-sec]').forEach(b => b.classList.toggle('here', b.dataset.sec === sec));
+  $('nav').querySelector('.psw')?.remove();
   const isHome = h === '';
   // the wide first cell of the nav says where you are
   const wm = h.match(/^s(\d+)$/), mm = h.match(/^m-(\w+)$/);
