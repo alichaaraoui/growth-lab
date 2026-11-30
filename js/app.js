@@ -25,34 +25,55 @@ const L = [
  'x x i x g x x x i',
  'i x x x i x g x x'];
 const ORDER = [0,48,4,33,9,13,22,6,51,16,12];   // 7 simulator runs (aged) + 4 model outputs
-// the home page as an index (ref: Prada Index, 2×4): a giant grey title with a count box, then one ruled list of
-// every method and every sample. Tiny label columns sit on each rule; hovering a row floats its specimen in the middle.
-const WHEN = { sim: 'Nov 2026', v42: 'Oct 2026', v5: 'Nov 2026', mask: 'Nov 2026', g65: 'Nov 2026', v9: '29 Nov 2026' };
-const idxRow = (href, n, labels, title, sub) => `<a class="ixr" href="${href}" data-n="${n || ''}">
-  <span class="ixl">${labels.map(l => `<span>${l}</span>`).join('')}</span>
-  <span class="ixt"><b>${title}</b><span>${sub}</span></span></a>`;
+// Pages in the Prada Index language (pradaindex.com/projects): every entry opens with a six-cell ruled bar,
+// then a two-tone headline (title in ink, description in grey, same size), then a row of captioned images.
+const WHEN = { sim: 'Nov 2026', v42: 'Oct 2026', v5: 'Nov 2026', mask: 'Nov 2026', rep: 'Nov 2026', g65: 'Nov 2026', v9: '29 Nov 2026' };
+const GROUP_DESC = {
+  sim: 'Real differential-growth runs: a line that lengthens, pushes against itself and folds.',
+  v42: 'Patterns the v4.2 CVAE invents from its own learned prior.',
+  v5: 'The V5 prior writes the code grid square by square; the kept ones come out as one clean line.',
+  mask: 'The masked prior fills the whole code grid in a few fast passes.',
+  rep: 'Masked-prior patterns after repair passes join broken pieces back on.',
+  g65: 'Grown step by step by the V6.5 growth network, from images alone.',
+  v9: 'The 99 kept patterns: invented by the CVAE, then joined into one piece by the nearest-neighbour bridge.' };
+const firstSentence = t => (t || '').split(/(?<=\.)\s/)[0];
+const pbar = cells => `<div class="pbar">${cells.map(c => `<span>${c}</span>`).join('')}</div>`;
+const phead = (title, desc) => `<h2 class="phead"><b>${title}</b>${desc ? `<span>${desc}</span>` : ''}</h2>`;
+const ownLook = x => ({ stain: MIX_STAIN[+x.n % 4], view: x.aged ? MIX_VIEW[+x.n % 2] : 'line' });   // each specimen in its own stain
+const pcard = x => `<a class="pcard" href="#s${x.n}"><span class="pimg">${spec(x, null, ownLook(x))}</span>
+  <b>Sample ${x.n}</b><span>${cap(x.shape)}</span><i>${x.pieces != null ? `${x.pieces} pc` : (x.run || M[x.src].name)}</i></a>`;
+// home: the samples, one entry per method group
 function home(){
-  const methods = METH.map(m => idxRow(`#m-${m.k}`, m.rep, [m.type, WHEN[m.k] || '', m.by, `${S.filter(x => m.src.includes(x.src)).length} samples`,
-    TOOL_OF[m.k] ? 'In the playground' : 'Samples only'], `${m.n} · ${m.name}`, m.res.map(([k, v]) => `${k} ${v}`).slice(0, 2).join(' · ')));
-  const samples = S.map(x => idxRow(`#s${x.n}`, x.n, ['Sample', M[x.src].name, cap(x.shape), x.run || '—', x.pieces != null ? `${x.pieces} pc` : ''],
-    `Sample ${x.n} · ${cap(x.shape)}`, M[x.src].name));
-  $('home').innerHTML = `<section class="ixcover"><div class="ixrule"></div>
-      <h1 class="ixtitle">Growth Lab</h1><div class="ixnum">${S.length}</div>
-      <p class="ixsub">A Differential Growth Archive</p></section>
-    <div class="ixhead">Methods</div>${methods.join('')}
-    <div class="ixhead">Samples</div>${samples.join('')}
-    <div class="ixfloat" id="ixFloat" aria-hidden="true"></div>`;
+  $('home').className = 'pdoc';
+  $('home').innerHTML = GROUPS.map(([k, name, srcs]) => {
+    const all = S.filter(x => srcs.includes(x.src)), meth = METH.find(m => m.src.some(q => srcs.includes(q))) || {};
+    const live = TOOL_OF[meth.k];
+    return `<section class="pentry">
+      ${pbar([name, meth.type || '', 'Ali Chaaraoui & Jay Anupoju', `${all.length} samples`, WHEN[k] || '', live ? 'In the playground' : 'Samples only'])}
+      ${phead(name, GROUP_DESC[k] || firstSentence(meth.desc))}
+      <div class="prow">${all.map(pcard).join('')}</div>
+      ${meth.k ? `<a class="pmore" href="#m-${meth.k}">About the method →</a>` : ''}</section>`;
+  }).join('');
 }
-// hover a row: its specimen floats large in the middle of the index (the Prada sun)
-let ixShown = '';
-document.addEventListener('mouseover', e => {
-  const r = e.target.closest('#home .ixr'), f = $('ixFloat'); if (!f) return;
-  const n = r?.dataset.n;
-  if (!n) { f.classList.remove('on'); ixShown = ''; return; }
-  if (n !== ixShown) { const x = byN(n); if (x) { f.innerHTML = spec(x, null, { stain: MIX_STAIN[+x.n % 4], view: 'line' }); ixShown = n; } }
-  f.classList.add('on');
-});
-document.addEventListener('mouseleave', () => $('ixFloat')?.classList.remove('on'), true);
+// methods: one entry per method, its results as the grey line
+function methodsPage(){
+  $('home').className = 'pdoc';
+  $('home').innerHTML = METH.map(m => `<section class="pentry">
+    ${pbar([`${m.n} · ${m.name}`, m.type, m.by, `${S.filter(x => m.src.includes(x.src)).length} samples`, WHEN[m.k] || '', TOOL_OF[m.k] ? 'In the playground' : 'Samples only'])}
+    <a href="#m-${m.k}">${phead(m.name, firstSentence(m.desc))}</a>
+    <p class="pres">${m.res.map(([k, v]) => `<span><i>${k}</i> ${v}</span>`).join('')}</p></section>`).join('');
+}
+function aboutPage(){
+  $('home').className = 'pdoc';
+  $('home').innerHTML = `<section class="pentry">
+    ${pbar(['Growth Lab', 'Research archive', 'Ali Chaaraoui & Jay Anupoju', `${S.length} samples`, '2026', 'UNC Charlotte'])}
+    ${phead('Growth Lab', 'Differential growth, the rule behind coral, brain folds and lettuce leaves, learned by machines.')}
+    <div class="ptext"><p>Every pattern here is kept as a sample: grown by the simulator, or invented by one of our models. Each method shows its redraw of real patterns next to the new patterns it invents. The models with a live tool run in the Playground.</p>
+    <p><b>Data</b> 2,500 simulator runs · 21 start shapes · 2,000 / 250 / 250 split</p>
+    <p><b>Team</b> Ali Chaaraoui &amp; Jay Anupoju · Dr. Ferdousi, advisor · a research project at UNC Charlotte</p>
+    <p><b>Contact</b> <a href="https://alichaaraoui.com" target="_blank" rel="noopener">alichaaraoui.com</a></p>
+    <p class="pgrey">© 2026 Growth Lab</p></div></section>`;
+}
 
 /* ---------- helpers ---------- */
 const spec = (s, at, own) => `<canvas class="glow" aria-hidden="true"></canvas><canvas class="spec" data-n="${s.n}"${at != null ? ` data-at="${at}"` : ''}${own ? ` data-stain="${own.stain}" data-view="${own.view}"` : ''} role="img" aria-label="Sample ${s.n}"></canvas>`;
@@ -67,7 +88,7 @@ const stainBox = () => { const { stain, view } = specState(); return `<div class
 const dl = rows => `<dl>${rows.map(([a,b]) => `<dt>${a}:</dt><dd>${b}</dd>`).join('')}</dl>`;
 const head2 = (name, right) => `<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><div class="pill">${name}</div>${right}</div>`;
 // a pill that opens the one Menu at a section (samples | methods | colours | about)
-const menuPill = (sub, label) => `<button type="button" class="pill dim" data-menu="mMenu" data-open-sub="${sub}">${label}<span class="tri">▼</span></button>`;
+const menuPill = (sub, label) => `<a class="pill dim" href="${sub === 'methods' ? '#methods' : '#'}">${label}<span>→</span></a>`;
 function showPane(html){ $('pane').innerHTML = html; }
 
 /* ---------- menus (Samples, Methods, About): dropdowns over the page ---------- */
@@ -102,7 +123,7 @@ function openSub(k, on){   // one section of the menu open at a time
 }
 function openMenu(id, on, sub){
   const m = $(id), o = on ?? (sub ? true : !m.classList.contains('open'));
-  if (o) { fillSamples(); fillMethods(); $('stainSlot').innerHTML = stainBox(); }
+  if (o && $('lib')) { fillSamples(); fillMethods(); $('stainSlot').innerHTML = stainBox(); }
   m.classList.toggle('open', o); closeMenus(o ? id : null);
   if (o && sub) openSub(sub, true);
 }
@@ -214,17 +235,18 @@ function drawTray(){
 }
 
 /* ---------- routing ---------- */
-const OLD = { index: ['', 'samples'], samples: ['', 'samples'], methods: ['', 'methods'], tools: ['', 'methods'], about: ['', 'about'],
-  't-sim': ['play-sim'], 't-cvae': ['play-cvae'], 't-neural': ['play-neural'], 't-compare': ['play-compare'], 't-archive': ['', 'samples'],
+const OLD = { index: [''], samples: [''], tools: ['methods'],
+  't-sim': ['play-sim'], 't-cvae': ['play-cvae'], 't-neural': ['play-neural'], 't-compare': ['play-compare'], 't-archive': [''],
   'm-g65:compare': ['play-compare'] };
 function route(){
   let h = location.hash.slice(1);
-  if (OLD[h]) { const [to, menu] = OLD[h]; history.replaceState(null, '', '#' + to); h = to; if (menu) setTimeout(() => openMenu('mMenu', true, menu)); }
+  if (OLD[h]) { const [to] = OLD[h]; history.replaceState(null, '', '#' + to); h = to; }
   if (stopTool) { stopTool(); stopTool = null; }
   closeMenus();
-  const sec = /^s\d+$/.test(h) ? 'mSamples' : /^m-/.test(h) ? 'mMethods' : /^play/.test(h) ? 'play' : '';
-  document.querySelectorAll('.top [data-menu], .top [data-sec]').forEach(b => b.classList.toggle('here', (b.dataset.menu || b.dataset.sec) === sec));
-  if (!h) { $('arch').classList.add('hide'); $('home').classList.remove('hide'); $('home').classList.add('index'); home(); scrollTo(0,0); return; }
+  const sec = !h || /^s\d+$/.test(h) ? 'samples' : /^m-|^methods$/.test(h) ? 'methods' : /^play/.test(h) ? 'play' : h === 'about' ? 'about' : '';
+  document.querySelectorAll('.pnav [data-sec]').forEach(b => b.classList.toggle('here', b.dataset.sec === sec));
+  const PAGES = { '': home, methods: methodsPage, about: aboutPage };
+  if (PAGES[h]) { $('arch').classList.add('hide'); $('home').classList.remove('hide'); PAGES[h](); scrollTo(0,0); return; }
   $('home').classList.add('hide'); $('arch').classList.remove('hide');
   let m;
   if ((m = h.match(/^s(\d+)$/)) && byN(m[1])) sample(byN(m[1]));
