@@ -54,20 +54,6 @@ function home(){
   $('home').innerHTML = h;
   const cells = [...document.querySelectorAll('#home .cell.i')];
   cells.forEach((c, i) => setTimeout(() => c.classList.add('on'), 120 + ((i * 7919) % cells.length) * 55));
-  // one well opens into the featured specimen as you scroll
-  const f = byN('57'), fm = methOf(f);
-  $('feat').innerHTML = `<div class="fstick"><div class="fclip"><a class="fimg" href="#s${f.n}">${spec(f, null, { stain: 'ink', view: 'line' })}</a>
-    <div class="ftxt">${sbar(f)}<a href="#s${f.n}">${phead(`Sample ${f.n}`, `Invented by the V9 CVAE from ${f.shape}, then joined into one line by the nearest-neighbour bridge.`)}</a></div></div></div>`;
-  const cards = ['01','23','45','34','49','57','03','26','46','36','52','61','10','21','70'].map(byN).filter(Boolean);
-  $('after').innerHTML = `<p class="pintro">${S.length} samples of differential growth, grown by a simulator or invented by our models. Every one is kept, labelled and drawn from its saved geometry.</p>
-    <div class="pgrid">${cards.map(pcard).join('')}</div>
-    <section class="pband"><div><p>Growth Lab is a research archive of differential growth, the rule behind coral, brain folds and lettuce leaves, and of the machine-learning models we trained to learn it.</p>
-      <a class="pbtn" href="#about">ABOUT</a></div><a class="pbandimg" href="#s01">${spec(byN('01'), null, { stain: 'ink', view: 'line' })}</a></section>
-    <section class="pindex"><input class="psearch" type="search" placeholder="TYPE TO SEARCH" aria-label="Search samples">
-      <div class="ptable"><div class="ptr pth"><span>Sample</span><span>Method</span><span>Start shape</span><span>Run</span><span>Pieces</span><span>Kept</span><span>Date</span><span>Method mark</span></div>
-      ${S.map(x => { const mm = methOf(x); return `<a class="ptr" href="#s${x.n}" data-n="${x.n}"><span>Sample ${x.n}</span><span>${M[x.src].name}</span><span>${cap(x.shape)}</span><span>${x.run || '—'}</span><span>${x.pieces ?? '—'}</span><span>${/kept/i.test(x.run || '') || x.src === 'kept' || x.src === 'v9' ? 'Kept' : '—'}</span><span>${WHEN[groupOf(x)] || ''}</span><span class="pmk">${mm.n}</span></a>`; }).join('')}</div></section>`;
-  $('after').querySelector('.psearch').oninput = e => { const q = e.target.value.trim().toLowerCase();
-    $('after').querySelectorAll('.ptr:not(.pth)').forEach(r => r.classList.toggle('hide', !!q && !r.textContent.toLowerCase().includes(q))); };
 }
 const methOf = x => METH.find(m => m.src.includes(x.src));
 const groupOf = x => (GROUPS.find(g => g[2].includes(x.src)) || [''])[0];
@@ -297,7 +283,7 @@ function route(){
   const wm = h.match(/^s(\d+)$/), mm = h.match(/^m-(\w+)$/);
   $('where').textContent = isHome ? 'A Differential Growth Archive' : h === 'samples' ? 'Samples · well table' : h === 'methods' ? 'Methods'
     : h === 'about' ? 'About' : /^play/.test(h) ? 'Playground' : wm && byN(wm[1]) ? `Sample ${wm[1]} · ${M[byN(wm[1]).src].name}` : mm && mBy(mm[1]) ? mBy(mm[1]).name : '';
-  ['feat', 'after'].forEach(id => $(id).classList.toggle('hide', !isHome));
+  
   document.body.classList.toggle('onhome', isHome);
   const PAGES = { '': home, samples: samplesPage, methods: methodsPage, about: aboutPage };
   let m;
@@ -309,13 +295,7 @@ function route(){
   else { location.hash = ''; return; }
   scrollTo(0,0); onScroll();
 }
-// scroll: the opening well on the home page, the reading fill on a sample's bar
 function onScroll(){
-  const fe = $('feat'), fc = fe.querySelector('.fclip');
-  if (fc && !fe.classList.contains('hide')) {
-    const r = fe.getBoundingClientRect(), t = Math.min(1, Math.max(0, -r.top / (r.height - innerHeight) * 1.6));
-    fc.style.setProperty('--r', (5 + t * 95) + 'vmax'); fe.classList.toggle('open', t > .55);
-  }
   // the nav bar fills grey from left to right as you move down the page
   const d = document.documentElement; $('nav').style.setProperty('--p', Math.min(1, scrollY / Math.max(1, d.scrollHeight - innerHeight)));
 }
