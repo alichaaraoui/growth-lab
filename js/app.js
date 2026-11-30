@@ -297,7 +297,7 @@ function route(){
   const wm = h.match(/^s(\d+)$/), mm = h.match(/^m-(\w+)$/);
   $('where').textContent = isHome ? 'A Differential Growth Archive' : h === 'samples' ? 'Samples · well table' : h === 'methods' ? 'Methods'
     : h === 'about' ? 'About' : /^play/.test(h) ? 'Playground' : wm && byN(wm[1]) ? `Sample ${wm[1]} · ${M[byN(wm[1]).src].name}` : mm && mBy(mm[1]) ? mBy(mm[1]).name : '';
-  ['cover', 'feat', 'after'].forEach(id => $(id).classList.toggle('hide', !isHome));
+  ['feat', 'after'].forEach(id => $(id).classList.toggle('hide', !isHome));
   document.body.classList.toggle('onhome', isHome);
   const PAGES = { '': home, samples: samplesPage, methods: methodsPage, about: aboutPage };
   let m;
