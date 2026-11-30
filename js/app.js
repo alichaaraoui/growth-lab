@@ -75,11 +75,17 @@ function samplesPage(){
     }
   });
   $('home').innerHTML = h;
+  // under the well table: every sample as one row, filtered as you type
+  $('sindex').innerHTML = `<input class="psearch" type="search" placeholder="TYPE TO SEARCH" aria-label="Search samples">
+    <div class="ptable"><div class="ptr pth"><span>Sample</span><span>Method</span><span>Start shape</span><span>Run</span><span>Pieces</span><span>Kept</span><span>Date</span><span>Method mark</span></div>
+    ${S.map(x => `<a class="ptr" href="#s${x.n}" data-n="${x.n}"><span>Sample ${x.n}</span><span>${M[x.src].name}</span><span>${cap(x.shape)}</span><span>${x.run || '—'}</span><span>${x.pieces ?? '—'}</span><span>${/kept/i.test(x.run || '') || x.src === 'kept' || x.src === 'v9' ? 'Kept' : '—'}</span><span>${WHEN[groupOf(x)] || ''}</span><span class="pmk">${methOf(x).n}</span></a>`).join('')}</div>`;
+  $('sindex').querySelector('.psearch').oninput = e => { const q = e.target.value.trim().toLowerCase();
+    $('sindex').querySelectorAll('.ptr:not(.pth)').forEach(r => r.classList.toggle('hide', !!q && !r.textContent.toLowerCase().includes(q))); };
 }
 document.addEventListener('click', e => {
   const b = e.target.closest('[data-wp]'); if (!b) return;
   const k = b.dataset.wp, n = S.filter(x => GROUPS.find(g => g[0] === k)[2].includes(x.src)).length;
-  wellPage[k] = Math.max(0, Math.min(n - 1, (wellPage[k] || 0) + +b.dataset.d)); samplesPage();
+  wellPage[k] = Math.max(0, Math.min(n - 1, (wellPage[k] || 0) + +b.dataset.d)); const q = $('sindex').querySelector('.psearch')?.value || ''; samplesPage(); const si = $('sindex').querySelector('.psearch'); si.value = q; si.oninput({ target: si });
 });
 // methods: one entry per method, its results as the grey line
 function methodsPage(){
@@ -278,6 +284,7 @@ function route(){
   const sec = h === 'samples' || /^s\d+$/.test(h) ? 'samples' : /^m-|^methods$/.test(h) ? 'methods' : /^play/.test(h) ? 'play' : h === 'about' ? 'about' : '';
   document.querySelectorAll('.pnav [data-sec]').forEach(b => b.classList.toggle('here', b.dataset.sec === sec));
   $('nav').querySelector('.psw')?.remove();
+  $('sindex').classList.toggle('hide', h !== 'samples');
   const isHome = h === '';
   // the wide first cell of the nav says where you are
   const wm = h.match(/^s(\d+)$/), mm = h.match(/^m-(\w+)$/);
