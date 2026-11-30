@@ -172,7 +172,7 @@ function sample(s){
   const sib = S.filter(x => meth.src.includes(x.src)), i = sib.indexOf(s), near = sib.slice(Math.max(0, i - 6), i + 7);
   $('home').className = 'pdoc';
   $('home').innerHTML = `<article class="psample">
-    <div class="pstick">${sbar(s).replace('<span>' + meth.name + '</span>', `<span><a href="#m-${meth.k}">${meth.name}</a></span>`)}<i class="pfill"></i>
+    <div class="pstick">${sbar(s).replace('<span>' + meth.name + '</span>', `<span><a href="#m-${meth.k}">${meth.name}</a></span>`)}
       <div class="psw">${near.map(x => `<a href="#s${x.n}" class="${x === s ? 'on' : ''}"><span class="pimg">${spec(x, null, ownLook(x))}</span>${x.n}</a>`).join('')}</div></div>
     ${phead(`Sample ${s.n}`, `${cap(s.shape)} start · ${m.name}`)}
     <p class="pintro c">${m.desc.replace('{s}', s.shape)}${s.aged ? '' : ' No growth frames were saved for this output, so it is drawn in one colour, not by age.'}</p>
@@ -295,8 +295,6 @@ function route(){
   const isHome = h === '';
   ['cover', 'feat', 'after'].forEach(id => $(id).classList.toggle('hide', !isHome));
   document.body.classList.toggle('onhome', isHome);
-  // on the home page the nav comes in after the cover and the opening well, then sticks
-  if (isHome) $('after').before($('nav')); else $('cover').after($('nav'));
   const PAGES = { '': home, samples: samplesPage, methods: methodsPage, about: aboutPage };
   let m;
   const inHome = PAGES[h] || ((m = h.match(/^s(\d+)$/)) && byN(m[1])) || ((m = h.match(/^m-(\w+)$/)) && mBy(m[1]));
@@ -314,8 +312,8 @@ function onScroll(){
     const r = fe.getBoundingClientRect(), t = Math.min(1, Math.max(0, -r.top / (r.height - innerHeight) * 1.6));
     fc.style.setProperty('--r', (5 + t * 95) + 'vmax'); fe.classList.toggle('open', t > .55);
   }
-  const ps = document.querySelector('.pstick');
-  if (ps) { const d = document.documentElement, t = Math.min(1, scrollY / Math.max(1, d.scrollHeight - innerHeight)); ps.style.setProperty('--p', t); ps.classList.toggle('stuck', ps.getBoundingClientRect().top < 80); }
+  // the nav bar fills grey from left to right as you move down the page
+  const d = document.documentElement; $('nav').style.setProperty('--p', Math.min(1, scrollY / Math.max(1, d.scrollHeight - innerHeight)));
 }
 addEventListener('scroll', onScroll, { passive: true });
 addEventListener('hashchange', route);

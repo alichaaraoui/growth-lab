@@ -281,3 +281,26 @@ a.ptr:hover{background:#fff}
 }
 .pstages figure.one{width:100%}
 @media (max-width:820px){ .pnext a:nth-child(2){display:none} .pnext{grid-template-columns:1fr 1fr} }
+
+/* ---------- nav = one ruled bar; grey fills across it as you scroll (11/30) ---------- */
+.pnav{position:sticky;top:0;z-index:30;display:grid;grid-template-columns:37fr repeat(4,12.6fr);margin:0;padding:0;background:var(--pg);border-bottom:1px solid var(--rule);
+  font-size:13px;line-height:1;letter-spacing:.11em;color:var(--g)}
+body.onhome .pnav{margin-top:0}
+.pnav a{position:relative;z-index:1;padding:10px 8px 9px;border-left:1px solid var(--rule);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--g)}
+.pnav a:last-child{border-right:1px solid var(--rule)}
+.pnav .nb{font-weight:600;color:var(--ink)}
+.pnav a.here,.pnav a:hover{color:var(--ink)}
+.pnav .pfill{position:absolute;left:0;top:0;bottom:0;width:calc(var(--p,0)*100%);background:#e2e2e2;z-index:0;pointer-events:none}
+#shell{padding-top:0}
+#nav{margin-left:-36px;margin-right:-36px;padding:0 36px}
+.pnav .pfill{left:36px;width:calc(var(--p,0)*(100% - 72px))}
+.pstick{position:relative;top:auto}
+.pth{top:32px}
+@media (max-width:820px){
+  .pnav{grid-template-columns:1.4fr 1fr 1fr 1.25fr .9fr;font-size:11px;letter-spacing:.04em}
+  .pnav a{padding:10px 5px 9px}
+  #nav{margin-left:-14px;margin-right:-14px;padding:0 14px}
+  .pnav .pfill{left:14px;width:calc(var(--p,0)*(100% - 28px))}
+  .pth,.pstick{top:auto}
+  .pth{top:30px}
+}
