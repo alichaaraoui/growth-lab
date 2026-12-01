@@ -1,0 +1,992 @@
+[
+ {
+  "i": 0,
+  "shape": "star (5-point)",
+  "pieces_before": 15,
+  "bridges": 11,
+  "pieces_after": 1,
+  "line": 1.13,
+  "copying": 0.378,
+  "kept": true
+ },
+ {
+  "i": 1,
+  "shape": "rectangle",
+  "pieces_before": 12,
+  "bridges": 9,
+  "pieces_after": 1,
+  "line": 0.886,
+  "copying": 0.667,
+  "kept": true
+ },
+ {
+  "i": 5,
+  "shape": "cross",
+  "pieces_before": 7,
+  "bridges": 5,
+  "pieces_after": 1,
+  "line": 1.058,
+  "copying": 0.48,
+  "kept": true
+ },
+ {
+  "i": 8,
+  "shape": "random points",
+  "pieces_before": 5,
+  "bridges": 4,
+  "pieces_after": 1,
+  "line": 0.865,
+  "copying": 0.503,
+  "kept": true
+ },
+ {
+  "i": 14,
+  "shape": "triangle",
+  "pieces_before": 13,
+  "bridges": 10,
+  "pieces_after": 1,
+  "line": 0.748,
+  "copying": 0.379,
+  "kept": true
+ },
+ {
+  "i": 16,
+  "shape": "pentagon",
+  "pieces_before": 8,
+  "bridges": 7,
+  "pieces_after": 1,
+  "line": 1.016,
+  "copying": 0.555,
+  "kept": true
+ },
+ {
+  "i": 22,
+  "shape": "U-shape",
+  "pieces_before": 5,
+  "bridges": 4,
+  "pieces_after": 1,
+  "line": 0.715,
+  "copying": 0.499,
+  "kept": true
+ },
+ {
+  "i": 23,
+  "shape": "zigzag",
+  "pieces_before": 5,
+  "bridges": 3,
+  "pieces_after": 1,
+  "line": 1.123,
+  "copying": 0.501,
+  "kept": true
+ },
+ {
+  "i": 27,
+  "shape": "triangle",
+  "pieces_before": 16,
+  "bridges": 11,
+  "pieces_after": 1,
+  "line": 1.298,
+  "copying": 0.487,
+  "kept": true
+ },
+ {
+  "i": 28,
+  "shape": "ellipse",
+  "pieces_before": 8,
+  "bridges": 7,
+  "pieces_after": 1,
+  "line": 0.712,
+  "copying": 0.55,
+  "kept": true
+ },
+ {
+  "i": 30,
+  "shape": "random points",
+  "pieces_before": 9,
+  "bridges": 5,
+  "pieces_after": 1,
+  "line": 0.941,
+  "copying": 0.429,
+  "kept": true
+ },
+ {
+  "i": 35,
+  "shape": "circle",
+  "pieces_before": 15,
+  "bridges": 10,
+  "pieces_after": 1,
+  "line": 0.782,
+  "copying": 0.394,
+  "kept": true
+ },
+ {
+  "i": 36,
+  "shape": "random points",
+  "pieces_before": 15,
+  "bridges": 12,
+  "pieces_after": 1,
+  "line": 1.229,
+  "copying": 0.549,
+  "kept": true
+ },
+ {
+  "i": 40,
+  "shape": "random blob",
+  "pieces_before": 6,
+  "bridges": 4,
+  "pieces_after": 1,
+  "line": 0.747,
+  "copying": 0.601,
+  "kept": true
+ },
+ {
+  "i": 43,
+  "shape": "random points",
+  "pieces_before": 15,
+  "bridges": 8,
+  "pieces_after": 1,
+  "line": 1.197,
+  "copying": 0.504,
+  "kept": true
+ },
+ {
+  "i": 48,
+  "shape": "random points",
+  "pieces_before": 5,
+  "bridges": 3,
+  "pieces_after": 1,
+  "line": 1.224,
+  "copying": 0.503,
+  "kept": true
+ },
+ {
+  "i": 50,
+  "shape": "random points",
+  "pieces_before": 13,
+  "bridges": 10,
+  "pieces_after": 1,
+  "line": 0.803,
+  "copying": 0.312,
+  "kept": true
+ },
+ {
+  "i": 53,
+  "shape": "heptagon",
+  "pieces_before": 21,
+  "bridges": 16,
+  "pieces_after": 1,
+  "line": 0.887,
+  "copying": 0.338,
+  "kept": true
+ },
+ {
+  "i": 55,
+  "shape": "U-shape",
+  "pieces_before": 10,
+  "bridges": 9,
+  "pieces_after": 1,
+  "line": 0.735,
+  "copying": 0.466,
+  "kept": true
+ },
+ {
+  "i": 57,
+  "shape": "pentagon",
+  "pieces_before": 6,
+  "bridges": 3,
+  "pieces_after": 1,
+  "line": 0.921,
+  "copying": 0.461,
+  "kept": true
+ },
+ {
+  "i": 62,
+  "shape": "ellipse",
+  "pieces_before": 18,
+  "bridges": 8,
+  "pieces_after": 1,
+  "line": 1.001,
+  "copying": 0.366,
+  "kept": true
+ },
+ {
+  "i": 63,
+  "shape": "U-shape",
+  "pieces_before": 11,
+  "bridges": 8,
+  "pieces_after": 1,
+  "line": 1.14,
+  "copying": 0.449,
+  "kept": true
+ },
+ {
+  "i": 64,
+  "shape": "random points",
+  "pieces_before": 14,
+  "bridges": 10,
+  "pieces_after": 1,
+  "line": 0.988,
+  "copying": 0.528,
+  "kept": true
+ },
+ {
+  "i": 67,
+  "shape": "rectangle",
+  "pieces_before": 21,
+  "bridges": 13,
+  "pieces_after": 1,
+  "line": 0.986,
+  "copying": 0.536,
+  "kept": true
+ },
+ {
+  "i": 69,
+  "shape": "rectangle",
+  "pieces_before": 5,
+  "bridges": 4,
+  "pieces_after": 1,
+  "line": 0.917,
+  "copying": 0.512,
+  "kept": true
+ },
+ {
+  "i": 72,
+  "shape": "random points",
+  "pieces_before": 12,
+  "bridges": 10,
+  "pieces_after": 1,
+  "line": 0.759,
+  "copying": 0.486,
+  "kept": true
+ },
+ {
+  "i": 75,
+  "shape": "triangle",
+  "pieces_before": 8,
+  "bridges": 6,
+  "pieces_after": 1,
+  "line": 0.835,
+  "copying": 0.478,
+  "kept": true
+ },
+ {
+  "i": 78,
+  "shape": "cross",
+  "pieces_before": 15,
+  "bridges": 11,
+  "pieces_after": 1,
+  "line": 1.108,
+  "copying": 0.4,
+  "kept": true
+ },
+ {
+  "i": 79,
+  "shape": "crescent",
+  "pieces_before": 14,
+  "bridges": 8,
+  "pieces_after": 1,
+  "line": 1.135,
+  "copying": 0.282,
+  "kept": true
+ },
+ {
+  "i": 82,
+  "shape": "ellipse",
+  "pieces_before": 14,
+  "bridges": 11,
+  "pieces_after": 1,
+  "line": 1.214,
+  "copying": 0.509,
+  "kept": true
+ },
+ {
+  "i": 85,
+  "shape": "star (8-point)",
+  "pieces_before": 13,
+  "bridges": 12,
+  "pieces_after": 1,
+  "line": 0.857,
+  "copying": 0.387,
+  "kept": true
+ },
+ {
+  "i": 89,
+  "shape": "random points",
+  "pieces_before": 15,
+  "bridges": 10,
+  "pieces_after": 1,
+  "line": 1.08,
+  "copying": 0.416,
+  "kept": true
+ },
+ {
+  "i": 98,
+  "shape": "random points",
+  "pieces_before": 18,
+  "bridges": 14,
+  "pieces_after": 1,
+  "line": 1.106,
+  "copying": 0.485,
+  "kept": true
+ },
+ {
+  "i": 99,
+  "shape": "star (8-point)",
+  "pieces_before": 12,
+  "bridges": 10,
+  "pieces_after": 1,
+  "line": 0.996,
+  "copying": 0.513,
+  "kept": true
+ },
+ {
+  "i": 100,
+  "shape": "star (8-point)",
+  "pieces_before": 22,
+  "bridges": 13,
+  "pieces_after": 1,
+  "line": 0.724,
+  "copying": 0.454,
+  "kept": true
+ },
+ {
+  "i": 101,
+  "shape": "zigzag",
+  "pieces_before": 17,
+  "bridges": 13,
+  "pieces_after": 1,
+  "line": 1.105,
+  "copying": 0.497,
+  "kept": true
+ },
+ {
+  "i": 103,
+  "shape": "random points",
+  "pieces_before": 13,
+  "bridges": 8,
+  "pieces_after": 1,
+  "line": 0.93,
+  "copying": 0.59,
+  "kept": true
+ },
+ {
+  "i": 107,
+  "shape": "random polygon",
+  "pieces_before": 10,
+  "bridges": 8,
+  "pieces_after": 1,
+  "line": 1.09,
+  "copying": 0.427,
+  "kept": true
+ },
+ {
+  "i": 109,
+  "shape": "star (5-point)",
+  "pieces_before": 11,
+  "bridges": 9,
+  "pieces_after": 1,
+  "line": 1.287,
+  "copying": 0.496,
+  "kept": true
+ },
+ {
+  "i": 110,
+  "shape": "random blob",
+  "pieces_before": 8,
+  "bridges": 6,
+  "pieces_after": 1,
+  "line": 0.751,
+  "copying": 0.371,
+  "kept": true
+ },
+ {
+  "i": 113,
+  "shape": "square",
+  "pieces_before": 7,
+  "bridges": 5,
+  "pieces_after": 1,
+  "line": 0.793,
+  "copying": 0.518,
+  "kept": true
+ },
+ {
+  "i": 115,
+  "shape": "L-shape",
+  "pieces_before": 18,
+  "bridges": 15,
+  "pieces_after": 1,
+  "line": 1.11,
+  "copying": 0.39,
+  "kept": true
+ },
+ {
+  "i": 117,
+  "shape": "ellipse",
+  "pieces_before": 9,
+  "bridges": 5,
+  "pieces_after": 1,
+  "line": 0.879,
+  "copying": 0.447,
+  "kept": true
+ },
+ {
+  "i": 124,
+  "shape": "random points",
+  "pieces_before": 19,
+  "bridges": 12,
+  "pieces_after": 1,
+  "line": 1.08,
+  "copying": 0.46,
+  "kept": true
+ },
+ {
+  "i": 126,
+  "shape": "zigzag",
+  "pieces_before": 9,
+  "bridges": 6,
+  "pieces_after": 1,
+  "line": 0.739,
+  "copying": 0.543,
+  "kept": true
+ },
+ {
+  "i": 129,
+  "shape": "random points",
+  "pieces_before": 23,
+  "bridges": 20,
+  "pieces_after": 1,
+  "line": 0.916,
+  "copying": 0.392,
+  "kept": true
+ },
+ {
+  "i": 130,
+  "shape": "zigzag",
+  "pieces_before": 12,
+  "bridges": 7,
+  "pieces_after": 1,
+  "line": 0.808,
+  "copying": 0.48,
+  "kept": true
+ },
+ {
+  "i": 131,
+  "shape": "L-shape",
+  "pieces_before": 15,
+  "bridges": 11,
+  "pieces_after": 1,
+  "line": 1.051,
+  "copying": 0.521,
+  "kept": true
+ },
+ {
+  "i": 143,
+  "shape": "random points",
+  "pieces_before": 14,
+  "bridges": 11,
+  "pieces_after": 1,
+  "line": 0.714,
+  "copying": 0.444,
+  "kept": true
+ },
+ {
+  "i": 145,
+  "shape": "star (6-point)",
+  "pieces_before": 8,
+  "bridges": 6,
+  "pieces_after": 1,
+  "line": 0.812,
+  "copying": 0.364,
+  "kept": true
+ },
+ {
+  "i": 148,
+  "shape": "random points",
+  "pieces_before": 20,
+  "bridges": 14,
+  "pieces_after": 1,
+  "line": 1.246,
+  "copying": 0.432,
+  "kept": true
+ },
+ {
+  "i": 149,
+  "shape": "square",
+  "pieces_before": 17,
+  "bridges": 14,
+  "pieces_after": 1,
+  "line": 1.131,
+  "copying": 0.461,
+  "kept": true
+ },
+ {
+  "i": 152,
+  "shape": "star (8-point)",
+  "pieces_before": 7,
+  "bridges": 5,
+  "pieces_after": 1,
+  "line": 0.976,
+  "copying": 0.41,
+  "kept": true
+ },
+ {
+  "i": 155,
+  "shape": "random points",
+  "pieces_before": 7,
+  "bridges": 5,
+  "pieces_after": 1,
+  "line": 0.734,
+  "copying": 0.447,
+  "kept": true
+ },
+ {
+  "i": 156,
+  "shape": "square",
+  "pieces_before": 16,
+  "bridges": 15,
+  "pieces_after": 1,
+  "line": 1.006,
+  "copying": 0.436,
+  "kept": true
+ },
+ {
+  "i": 160,
+  "shape": "random points",
+  "pieces_before": 16,
+  "bridges": 11,
+  "pieces_after": 1,
+  "line": 0.986,
+  "copying": 0.423,
+  "kept": true
+ },
+ {
+  "i": 161,
+  "shape": "random points",
+  "pieces_before": 11,
+  "bridges": 9,
+  "pieces_after": 1,
+  "line": 0.762,
+  "copying": 0.51,
+  "kept": true
+ },
+ {
+  "i": 165,
+  "shape": "pentagon",
+  "pieces_before": 11,
+  "bridges": 10,
+  "pieces_after": 1,
+  "line": 1.278,
+  "copying": 0.52,
+  "kept": true
+ },
+ {
+  "i": 170,
+  "shape": "star (8-point)",
+  "pieces_before": 11,
+  "bridges": 9,
+  "pieces_after": 1,
+  "line": 1.04,
+  "copying": 0.349,
+  "kept": true
+ },
+ {
+  "i": 172,
+  "shape": "cross",
+  "pieces_before": 9,
+  "bridges": 8,
+  "pieces_after": 1,
+  "line": 0.932,
+  "copying": 0.521,
+  "kept": true
+ },
+ {
+  "i": 173,
+  "shape": "random points",
+  "pieces_before": 14,
+  "bridges": 12,
+  "pieces_after": 1,
+  "line": 0.892,
+  "copying": 0.403,
+  "kept": true
+ },
+ {
+  "i": 176,
+  "shape": "heptagon",
+  "pieces_before": 11,
+  "bridges": 5,
+  "pieces_after": 1,
+  "line": 0.813,
+  "copying": 0.48,
+  "kept": true
+ },
+ {
+  "i": 177,
+  "shape": "hexagon",
+  "pieces_before": 17,
+  "bridges": 14,
+  "pieces_after": 1,
+  "line": 1.296,
+  "copying": 0.51,
+  "kept": true
+ },
+ {
+  "i": 179,
+  "shape": "random points",
+  "pieces_before": 3,
+  "bridges": 1,
+  "pieces_after": 1,
+  "line": 0.959,
+  "copying": 0.397,
+  "kept": true
+ },
+ {
+  "i": 180,
+  "shape": "random points",
+  "pieces_before": 22,
+  "bridges": 16,
+  "pieces_after": 1,
+  "line": 1.13,
+  "copying": 0.335,
+  "kept": true
+ },
+ {
+  "i": 182,
+  "shape": "random points",
+  "pieces_before": 20,
+  "bridges": 13,
+  "pieces_after": 1,
+  "line": 0.901,
+  "copying": 0.597,
+  "kept": true
+ },
+ {
+  "i": 185,
+  "shape": "random points",
+  "pieces_before": 5,
+  "bridges": 4,
+  "pieces_after": 1,
+  "line": 0.933,
+  "copying": 0.508,
+  "kept": true
+ },
+ {
+  "i": 186,
+  "shape": "random polygon",
+  "pieces_before": 12,
+  "bridges": 8,
+  "pieces_after": 1,
+  "line": 0.775,
+  "copying": 0.395,
+  "kept": true
+ },
+ {
+  "i": 187,
+  "shape": "hexagon",
+  "pieces_before": 13,
+  "bridges": 10,
+  "pieces_after": 1,
+  "line": 1.101,
+  "copying": 0.479,
+  "kept": true
+ },
+ {
+  "i": 189,
+  "shape": "heptagon",
+  "pieces_before": 15,
+  "bridges": 11,
+  "pieces_after": 1,
+  "line": 1.042,
+  "copying": 0.46,
+  "kept": true
+ },
+ {
+  "i": 192,
+  "shape": "random polygon",
+  "pieces_before": 10,
+  "bridges": 8,
+  "pieces_after": 1,
+  "line": 0.793,
+  "copying": 0.521,
+  "kept": true
+ },
+ {
+  "i": 193,
+  "shape": "triangle",
+  "pieces_before": 11,
+  "bridges": 9,
+  "pieces_after": 1,
+  "line": 0.883,
+  "copying": 0.526,
+  "kept": true
+ },
+ {
+  "i": 194,
+  "shape": "rectangle",
+  "pieces_before": 8,
+  "bridges": 6,
+  "pieces_after": 1,
+  "line": 0.909,
+  "copying": 0.515,
+  "kept": true
+ },
+ {
+  "i": 195,
+  "shape": "star (6-point)",
+  "pieces_before": 10,
+  "bridges": 7,
+  "pieces_after": 1,
+  "line": 0.942,
+  "copying": 0.532,
+  "kept": true
+ },
+ {
+  "i": 199,
+  "shape": "random polygon",
+  "pieces_before": 13,
+  "bridges": 11,
+  "pieces_after": 1,
+  "line": 0.746,
+  "copying": 0.424,
+  "kept": true
+ },
+ {
+  "i": 200,
+  "shape": "zigzag",
+  "pieces_before": 9,
+  "bridges": 7,
+  "pieces_after": 1,
+  "line": 1.226,
+  "copying": 0.536,
+  "kept": true
+ },
+ {
+  "i": 201,
+  "shape": "hexagon",
+  "pieces_before": 14,
+  "bridges": 11,
+  "pieces_after": 1,
+  "line": 1.226,
+  "copying": 0.584,
+  "kept": true
+ },
+ {
+  "i": 202,
+  "shape": "L-shape",
+  "pieces_before": 14,
+  "bridges": 9,
+  "pieces_after": 1,
+  "line": 0.926,
+  "copying": 0.492,
+  "kept": true
+ },
+ {
+  "i": 205,
+  "shape": "random points",
+  "pieces_before": 9,
+  "bridges": 5,
+  "pieces_after": 1,
+  "line": 0.809,
+  "copying": 0.474,
+  "kept": true
+ },
+ {
+  "i": 208,
+  "shape": "L-shape",
+  "pieces_before": 10,
+  "bridges": 5,
+  "pieces_after": 1,
+  "line": 0.838,
+  "copying": 0.401,
+  "kept": true
+ },
+ {
+  "i": 209,
+  "shape": "random points",
+  "pieces_before": 20,
+  "bridges": 16,
+  "pieces_after": 1,
+  "line": 0.703,
+  "copying": 0.221,
+  "kept": true
+ },
+ {
+  "i": 210,
+  "shape": "random points",
+  "pieces_before": 9,
+  "bridges": 5,
+  "pieces_after": 1,
+  "line": 1.061,
+  "copying": 0.503,
+  "kept": true
+ },
+ {
+  "i": 211,
+  "shape": "pentagon",
+  "pieces_before": 2,
+  "bridges": 1,
+  "pieces_after": 1,
+  "line": 0.892,
+  "copying": 0.556,
+  "kept": true
+ },
+ {
+  "i": 216,
+  "shape": "random points",
+  "pieces_before": 12,
+  "bridges": 8,
+  "pieces_after": 1,
+  "line": 0.905,
+  "copying": 0.385,
+  "kept": true
+ },
+ {
+  "i": 218,
+  "shape": "random points",
+  "pieces_before": 7,
+  "bridges": 6,
+  "pieces_after": 1,
+  "line": 1.091,
+  "copying": 0.498,
+  "kept": true
+ },
+ {
+  "i": 219,
+  "shape": "random points",
+  "pieces_before": 7,
+  "bridges": 4,
+  "pieces_after": 1,
+  "line": 0.812,
+  "copying": 0.623,
+  "kept": true
+ },
+ {
+  "i": 220,
+  "shape": "cross",
+  "pieces_before": 3,
+  "bridges": 1,
+  "pieces_after": 1,
+  "line": 0.714,
+  "copying": 0.539,
+  "kept": true
+ },
+ {
+  "i": 221,
+  "shape": "star (5-point)",
+  "pieces_before": 12,
+  "bridges": 9,
+  "pieces_after": 1,
+  "line": 0.978,
+  "copying": 0.572,
+  "kept": true
+ },
+ {
+  "i": 222,
+  "shape": "random points",
+  "pieces_before": 8,
+  "bridges": 3,
+  "pieces_after": 1,
+  "line": 0.959,
+  "copying": 0.629,
+  "kept": true
+ },
+ {
+  "i": 223,
+  "shape": "random points",
+  "pieces_before": 10,
+  "bridges": 7,
+  "pieces_after": 1,
+  "line": 1.271,
+  "copying": 0.494,
+  "kept": true
+ },
+ {
+  "i": 225,
+  "shape": "triangle",
+  "pieces_before": 6,
+  "bridges": 3,
+  "pieces_after": 1,
+  "line": 0.735,
+  "copying": 0.632,
+  "kept": true
+ },
+ {
+  "i": 227,
+  "shape": "L-shape",
+  "pieces_before": 16,
+  "bridges": 13,
+  "pieces_after": 1,
+  "line": 0.9,
+  "copying": 0.338,
+  "kept": true
+ },
+ {
+  "i": 228,
+  "shape": "hexagon",
+  "pieces_before": 7,
+  "bridges": 5,
+  "pieces_after": 1,
+  "line": 1.184,
+  "copying": 0.541,
+  "kept": true
+ },
+ {
+  "i": 237,
+  "shape": "random points",
+  "pieces_before": 5,
+  "bridges": 2,
+  "pieces_after": 1,
+  "line": 0.98,
+  "copying": 0.607,
+  "kept": true
+ },
+ {
+  "i": 238,
+  "shape": "U-shape",
+  "pieces_before": 9,
+  "bridges": 5,
+  "pieces_after": 1,
+  "line": 0.782,
+  "copying": 0.531,
+  "kept": true
+ },
+ {
+  "i": 243,
+  "shape": "random polygon",
+  "pieces_before": 5,
+  "bridges": 4,
+  "pieces_after": 1,
+  "line": 1.057,
+  "copying": 0.413,
+  "kept": true
+ },
+ {
+  "i": 244,
+  "shape": "random points",
+  "pieces_before": 13,
+  "bridges": 7,
+  "pieces_after": 1,
+  "line": 0.992,
+  "copying": 0.362,
+  "kept": true
+ },
+ {
+  "i": 246,
+  "shape": "U-shape",
+  "pieces_before": 8,
+  "bridges": 6,
+  "pieces_after": 1,
+  "line": 0.736,
+  "copying": 0.505,
+  "kept": true
+ },
+ {
+  "i": 247,
+  "shape": "rectangle",
+  "pieces_before": 2,
+  "bridges": 1,
+  "pieces_after": 1,
+  "line": 0.707,
+  "copying": 0.498,
+  "kept": true
+ }
+]

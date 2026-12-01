@@ -79,7 +79,7 @@ for s in data['samples']:
         elif s['src'] == 'kept': path = os.path.join(HERE, 'crops', s['run'] + '.png')
         else:                    path = os.path.join(ROOT, s['img'])
         dark = lum(path) < 170
-        filled = s['src'] in ('v42', 'v5', 'mask', 'rep')     # these models draw the filled inside
+        filled = s['src'] in ('v42', 'v5', 'mask', 'rep', 'v9')     # these models draw the filled inside
         body = dark if filled else binary_fill_holes(dark)
         polys = contours(body, sigma=1.2 if body.shape[0] < 400 else 0.8)
         spec['frames'] = [{'t': 1, 'd': svg(polys)}]
